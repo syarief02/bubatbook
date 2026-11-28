@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-11-29',
+    items: [
+      {
+        kind: 'data',
+        title: 'Records: workshop bills for the Vellfire, NV200 WA 5202 F and Gran Max VEY 3830',
+        text: 'Three expenses paid on WhatsApp are now on record, each with its invoice or receipt and the payment slip on the car’s History. The Vellfire VJC 5290 had an engine and CVT oil service on 23 Nov. The NV200 WA 5202 F had its ABS, gear cable and rear wheel bearing repaired on 27 Nov. For the Gran Max VEY 3830, a renter topped up the engine oil during his rental on 24 Nov and was refunded. The Vellfire’s last service date is updated on the maintenance list.',
+        link: '/admin/expenses',
+      },
+    ],
+  },
+  {
     date: '2026-11-27',
     items: [
       {
