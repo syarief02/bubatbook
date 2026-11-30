@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-11-30',
+    items: [
+      {
+        kind: 'data',
+        title: 'Booking: Vellfire VJC 5290 for Hari Raya 2027',
+        text: 'The Vellfire is booked from Tue 9 Mar to Sun 14 Mar 2027 for a customer the partner brought in, with the deposit slip attached. Those dates are no longer open online. The customer’s details and the agreement follow once the partner sends them.',
+        link: '/admin/bookings/144a8975-63b7-46b9-8c88-97a4a97ed5a9',
+      },
+    ],
+  },
+  {
     date: '2026-11-29',
     items: [
       {
