@@ -15,6 +15,23 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-01',
+    items: [
+      {
+        kind: 'data',
+        title: 'NV200 WA 5202 F is back for rent',
+        text: 'The NV200 WA 5202 F can be booked online again, at the usual panel van rates (GDL needed). Its aircond was repaired today with a new compressor; the bill and payment slip are on its Expenses. Its road tax, insurance, Puspakom and GPS are all valid.',
+        link: '/cars/wa5202f',
+      },
+      {
+        kind: 'data',
+        title: 'Booking: Veloz VQB 5567, 9 to 10 Dec',
+        text: 'The Veloz is booked from Wed 9 Dec to Thu 10 Dec 2026 for a customer the partner brought in, with the deposit slip attached. The customer is added from their IC, so the agreement shows their name. Times and the agreed price follow once the partner sends them.',
+        link: '/admin/bookings/622a91bb-5187-4317-b6d6-854366545e06',
+      },
+    ],
+  },
+  {
     date: '2026-11-30',
     items: [
       {
