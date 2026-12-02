@@ -1907,7 +1907,9 @@ export default function UserManual() {
               <B>Available for selected dates!</B> or <B>Not Available</B>, and the button shows the
               deposit to pay. Not signed in or not verified: <B>Sign in to Book</B> or{' '}
               <B>Verify Now</B> instead. <B>Chat on WhatsApp</B> messages the car&apos;s contact
-              (section 4), and <B>Rental terms (Terma &amp; Syarat)</B> opens rent2go.my/terms.
+              (section 4), and <B>Rental terms (Terma &amp; Syarat)</B> opens rent2go.my/terms. Sent
+              on WhatsApp, Facebook or Telegram, the link shows the car&apos;s name, photo, plate
+              and price a day (the plate link and the older id link alike).
             </li>
           </Bullets>
           <Sub>Booking and paying the deposit</Sub>

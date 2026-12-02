@@ -5,6 +5,8 @@
 // the car and its photo, the dates picked, or which booking page it is.
 // Visitors never come here: they get the app as before.
 
+import { carSlug, isCarId } from '../src/utils/carLinks.js';
+
 const SITE = 'https://www.rent2go.my';
 const DEFAULT_IMAGE = `${SITE}/og-image.jpg`;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -103,13 +105,19 @@ const absolute = (url) =>
       ? url
       : `${SITE}${url.startsWith('/') ? '' : '/'}${url}`;
 
+// Car pages are /cars/<plate> (e.g. /cars/vey3830), or the car's id for old links.
+// Plates are stored with spaces ("VEY 3830"), so look them up the way useCar does.
 async function getCar(id) {
   const url = process.env.VITE_SUPABASE_URL;
   const key = process.env.VITE_SUPABASE_ANON_KEY;
-  if (!url || !key || !UUID.test(id)) return null;
+  const byId = isCarId(id);
+  if (!url || !key || (!byId && !/^[a-z0-9]+$/i.test(id))) return null;
+  const filter = byId
+    ? `id=eq.${id}`
+    : `plate_number=ilike.${encodeURIComponent(id.split('').join('*'))}`;
   try {
     const res = await fetch(
-      `${url}/rest/v1/bubatrent_booking_cars?id=eq.${id}&select=name,plate_number,price_per_day,seats,transmission,fuel_type,image_url,is_available`,
+      `${url}/rest/v1/bubatrent_booking_cars?${filter}&select=name,plate_number,price_per_day,seats,transmission,fuel_type,image_url,is_available`,
       {
         headers: { apikey: key, Authorization: `Bearer ${key}` },
         signal: AbortSignal.timeout(2500),
@@ -117,7 +125,7 @@ async function getCar(id) {
     );
     if (!res.ok) return null;
     const rows = await res.json();
-    return rows[0] || null;
+    return rows.find((c) => byId || carSlug(c) === id.toLowerCase()) || null;
   } catch {
     return null;
   }

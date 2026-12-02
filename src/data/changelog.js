@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-02',
+    items: [
+      {
+        kind: 'fixed',
+        title: 'Car links show the car again on WhatsApp and Facebook',
+        text: 'A car link with the plate (e.g. rent2go.my/cars/vey3830), the kind every ad and reply uses, showed only "Car for rent · Rent2Go" when sent on WhatsApp, Facebook or Telegram. It now shows the car’s name, photo, plate and price a day, like the older id links did. WhatsApp keeps the preview of a link it has seen before, so a link sent earlier may still show the old one for a while.',
+        link: '/cars/vey3830',
+      },
+    ],
+  },
+  {
     date: '2026-12-01',
     items: [
       {
