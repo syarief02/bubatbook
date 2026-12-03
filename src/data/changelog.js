@@ -26,7 +26,7 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Booking: Gran Max VEY 3830, 4 to 5 Dec',
-        text: 'The Gran Max VEY 3830 is booked from Fri 4 Dec, 6pm, to Sat 5 Dec 2026 for a customer the partner brought in, with the deposit receipt attached. It is linked to the customer already on file, so the agreement shows their name and IC. The agreed price follows once the partner sends it.',
+        text: 'The Gran Max VEY 3830 is booked from Fri 4 Dec, 6pm, to Sat 5 Dec 2026 for a customer the partner brought in, with the deposit receipt attached. The customer is added from their IC, so the agreement shows their name. The agreed price and their current licence follow once the partner sends them.',
         link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
       },
     ],
