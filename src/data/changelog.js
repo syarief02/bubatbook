@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-03',
+    items: [
+      {
+        kind: 'data',
+        title: 'Gran Max VEY 3830: workshop repair recorded',
+        text: 'The Gran Max VEY 3830’s repair at its workshop is on its Expenses, with the invoice and payment slip: a new valve cover gasket, front and rear absorbers, front brake discs and pads, and wheel bearings.',
+        link: '/admin/expenses',
+      },
+    ],
+  },
+  {
     date: '2026-12-02',
     items: [
       {
