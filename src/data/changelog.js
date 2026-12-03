@@ -29,6 +29,12 @@ export const CHANGELOG = [
         text: 'The Gran Max VEY 3830 is booked from Fri 4 Dec, 6pm, to Sat 5 Dec 2026 for a customer the partner brought in, with the deposit receipt attached. The customer is added from their IC, so the agreement shows their name. The agreed price and their current licence follow once the partner sends them.',
         link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
       },
+      {
+        kind: 'data',
+        title: 'Gran Max VEY 3830: renter’s deposit refunded',
+        text: 'The deposit from the Gran Max VEY 3830’s 23 to 26 Nov rental has been paid back to the renter by bank transfer. The slip is in the booking’s Records, and the renter’s credit is cleared.',
+        link: '/admin/bookings/9cfedf69-9835-4573-a0b2-4d80d82033ac',
+      },
     ],
   },
   {
