@@ -20,7 +20,13 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Booking: Gran Max VEY 3830 pick-up moved to 11am',
-        text: 'The partner’s customer now collects the Gran Max VEY 3830 at 11am on Fri 4 Dec and returns it on Sat 5 Dec 2026 at 6pm. The rent is now the price the partner agreed, including the early pick-up, and her chat with the customer is in the booking’s Records. The customer has the booking details, the agreement link and the terms on WhatsApp.',
+        text: 'The partner’s customer now collects the Gran Max VEY 3830 at 11am on Fri 4 Dec and returns it on Sat 5 Dec 2026 at 6pm. The rent is now the price the partner agreed, and her chat with the customer is in the booking’s Records. The customer has the booking details, the agreement link and the terms on WhatsApp.',
+        link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
+      },
+      {
+        kind: 'data',
+        title: 'Gran Max VEY 3830: rent paid, invoice sent',
+        text: 'The customer renting the Gran Max VEY 3830 from 4 to 5 Dec has paid the rent. Part of the payment goes to the deposit, which comes back after the van is returned. The booking’s invoice shows the rent and deposit as paid, and the customer has it on WhatsApp.',
         link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
       },
     ],
