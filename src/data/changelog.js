@@ -29,6 +29,18 @@ export const CHANGELOG = [
         text: 'The customer renting the Gran Max VEY 3830 from 4 to 5 Dec has paid the rent. Part of the payment goes to the deposit, which comes back after the van is returned. The booking’s invoice shows the rent and deposit as paid, and the customer has it on WhatsApp.',
         link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
       },
+      {
+        kind: 'data',
+        title: 'Gran Max VEY 3830: payment slip and mileage before pick-up',
+        text: 'The 4 to 5 Dec booking’s payment now has its slip, and its notes show the odometer reading and fuel level from the van’s photos taken before pick-up.',
+        link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
+      },
+      {
+        kind: 'data',
+        title: 'NV200 VEY 3516: monthly rent paid for 13 Nov to 14 Dec',
+        text: 'The monthly renter’s rent for 13 Nov to 14 Dec 2026 on the NV200 VEY 3516 is paid. The payment slip and the bank confirmation are in the booking’s Records.',
+        link: '/admin/bookings/9a49889f-4840-4b2a-a329-25cf41511bf8',
+      },
     ],
   },
   {
