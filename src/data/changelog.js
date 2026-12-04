@@ -26,7 +26,7 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Gran Max VEY 3830: rent paid, invoice sent',
-        text: 'The customer renting the Gran Max VEY 3830 from 4 to 5 Dec has paid the rent. Part of the payment goes to the deposit, which comes back after the van is returned. The booking’s invoice shows the rent and deposit as paid, and the customer has it on WhatsApp.',
+        text: 'The customer renting the Gran Max VEY 3830 from 4 to 5 Dec has paid the rent, which includes extra hours for a late return. The deposit paid when booking comes back after the van is returned. The booking’s invoice shows the rent and deposit as paid, and the customer has it on WhatsApp.',
         link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
       },
       {
