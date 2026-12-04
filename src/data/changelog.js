@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Booking: Alza PRE 4166, 10 to 13 Dec',
+        text: 'The Perodua Alza PRE 4166 is booked from Thu 10 Dec to Sun 13 Dec 2026 for a customer who booked on WhatsApp, with the deposit slip attached. The customer is added from their IC and licence, so the agreement shows their name. They have the booking details, the agreement link and the invoice on WhatsApp; pick-up and return times follow.',
+        link: '/admin/bookings/632704b1-a335-4170-9df1-46b75dc31ff1',
+      },
+      {
+        kind: 'data',
         title: 'Booking: Gran Max VEY 3830 pick-up moved to 11am',
         text: 'The partner’s customer now collects the Gran Max VEY 3830 at 11am on Fri 4 Dec and returns it on Sat 5 Dec 2026 at 6pm. The rent is now the price the partner agreed, and her chat with the customer is in the booking’s Records. The customer has the booking details, the agreement link and the terms on WhatsApp.',
         link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
