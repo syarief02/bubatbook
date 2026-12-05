@@ -11,6 +11,7 @@ import WhatsAppButton from './components/WhatsAppButton';
 import ErrorBoundary from './components/ErrorBoundary';
 import LoadingSpinner from './components/LoadingSpinner';
 import ScrollToTop from './components/ScrollToTop';
+import WalkInLinkPrompt from './components/WalkInLinkPrompt';
 import { ToastProvider } from './components/Toast';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -86,6 +87,7 @@ function AppRoutes() {
       <ViewAsBanner />
       <Navbar />
       <ScrollToTop />
+      <WalkInLinkPrompt />
       <main className={`min-h-screen ${isViewMode ? 'pt-[7rem]' : 'pt-16'} print:pt-0`}>
         <Suspense fallback={<LoadingSpinner fullScreen />}>
           <Routes>

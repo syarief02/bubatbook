@@ -15,6 +15,23 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-05',
+    items: [
+      {
+        kind: 'improved',
+        title: 'Counter customers who signed in first are asked for their IC later',
+        text: 'A customer can sign in on rent2go.my before you add their mobile number to the record you made for them at the counter. The site now notices once the number is on that record and asks them for their IC the next time they visit (at most once a day; they can skip it). When the IC matches, their bookings, credit and verified status move into their own account. Before, the two accounts stayed apart until an admin joined them.',
+        link: '/admin/manual#walk-in',
+      },
+      {
+        kind: 'data',
+        title: 'Alza PRE 4166 customer: accounts joined',
+        text: 'The customer booked on the Alza PRE 4166 for 10 to 13 Dec signed in with Google before his mobile number was on his counter record, so he showed twice in Customers. His counter record is now joined to his Google account: one customer, with the booking, deposit, documents and full name from his IC.',
+        link: '/admin/bookings/632704b1-a335-4170-9df1-46b75dc31ff1',
+      },
+    ],
+  },
+  {
     date: '2026-12-04',
     items: [
       {

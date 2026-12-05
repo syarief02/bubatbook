@@ -130,6 +130,13 @@ function report(ok, name, detail) {
   });
   report(!!contactsErr, 'anon cannot list fleet contacts', contactsErr ? 'denied' : 'allowed');
 
+  const { error: linkWaitErr } = await anon.rpc('bubatrent_walk_in_link_waiting');
+  report(
+    !!linkWaitErr,
+    'anon cannot check for counter records',
+    linkWaitErr ? 'denied' : 'allowed'
+  );
+
   for (const [fn, args] of [
     [
       'bubatrent_admin_record_rental',

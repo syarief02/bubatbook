@@ -17,10 +17,13 @@ export default function CompleteProfile() {
   const { t } = useTranslation();
   const returnTo = safeReturnTo(searchParams.get('returnTo'));
   const changing = searchParams.get('change') === '1';
+  // ?link=1: a counter record got this customer's number after they saved it
+  // (WalkInLinkPrompt), so go straight to the IC step.
+  const linking = searchParams.get('link') === '1' && !!profile?.phone;
   // Decided once: saving the number updates `profile`, and later steps must still show.
-  const [alreadyDone] = useState(() => !!profile?.phone && !changing);
+  const [alreadyDone] = useState(() => !!profile?.phone && !changing && !linking);
 
-  const [step, setStep] = useState('phone'); // 'phone' | 'ic'
+  const [step, setStep] = useState(linking ? 'ic' : 'phone'); // 'phone' | 'ic'
   const [phone, setPhone] = useState(profile?.phone || '');
   const [icNumber, setIcNumber] = useState('');
   const [busy, setBusy] = useState(false);

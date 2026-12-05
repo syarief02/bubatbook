@@ -903,6 +903,12 @@ export default function UserManual() {
             also set a password with <B>Forgot password</B> on the sign-in page and use the counter
             record directly.
           </p>
+          <p>
+            If they signed in before you added their mobile number to the counter record, the site
+            asks for their IC the next time they visit, once the numbers match (at most once a day;
+            they can press <B>Skip for now</B>). So add the number they use as soon as you have it.
+            A customer who already has an IC on their account is only asked when it is the same IC.
+          </p>
           <Note title="Counter customers sign the agreement on your device">
             Pickup needs a signed rental agreement. A counter customer doesn&apos;t need an account
             for it: on the booking page press <B>Sign at Counter</B>, check their IC, and hand them
@@ -2056,7 +2062,7 @@ export default function UserManual() {
               ],
               [
                 'A walk-in customer can’t sign in',
-                'If you entered their email, they use Forgot password on the sign-in page. Otherwise they sign up, enter the same mobile number and confirm their IC to link the counter record (section 6).',
+                'If you entered their email, they use Forgot password on the sign-in page. Otherwise they sign up, enter the same mobile number and confirm their IC to link the counter record (section 6). If they signed in before you added their number, they are asked for the IC on their next visit.',
               ],
               [
                 'A counter booking shows no Verify button for the deposit',
