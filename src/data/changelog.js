@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-05',
     items: [
       {
+        kind: 'data',
+        title: 'Gran Max VEY 3830: returned',
+        text: 'The customer brought the Gran Max VEY 3830 back at 6:28pm on Sat 5 Dec and left the key on the dashboard, so the booking is now Returned, with no extra charges. The notes have the odometer and fuel at return, and the booking’s Records have a screenshot of his return messages and photos. His deposit is in his rent2go credit until it is refunded.',
+        link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
+      },
+      {
         kind: 'improved',
         title: 'Counter customers who signed in first are asked for their IC later',
         text: 'A customer can sign in on rent2go.my before you add their mobile number to the record you made for them at the counter. The site now notices once the number is on that record and asks them for their IC the next time they visit (at most once a day; they can skip it). When the IC matches, their bookings, credit and verified status move into their own account. Before, the two accounts stayed apart until an admin joined them.',
