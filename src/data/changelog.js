@@ -19,8 +19,8 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
-        title: 'Toyota Veloz VQB 5567: prices for the 9 Dec and 11 Dec bookings',
-        text: 'KkWana confirmed RM200 a day for both Veloz customers. The 9 to 10 Dec customer pays the RM200 rent at pick-up; her deposit is already in, and she can sign the agreement online now. The 11 Dec customer has a RM100 deposit: RM50 paid, RM50 at pick-up, so RM250 is due then for 1 day (RM450 if he takes 2 days). His days, times, name, IC and licence are still to come from KkWana.',
+        title: 'Toyota Veloz VQB 5567: rates confirmed for the 9 Dec and 11 Dec bookings',
+        text: 'KkWana confirmed the daily rate for both Veloz customers. The 9 to 10 Dec customer has paid her deposit, pays the rent at pick-up and can sign the agreement online now. The 11 Dec customer has paid part of his deposit and pays the rest with the rent at pick-up. His number of days, times, name, IC and licence are still to come from KkWana.',
         link: '/admin/bookings/c3e8d7ce-ec88-458b-8ca9-555ba7a0e469',
       },
       {
