@@ -415,7 +415,7 @@ export default function UserManual() {
             </li>
             <li>
               deposits on hold to settle: returned cars whose deposit you held until the damage cost
-              is known (opens Bookings with <B>Deposit on hold</B>);
+              is known (opens Bookings → <B>Completed</B> with <B>Deposit on hold</B>);
             </li>
             <li>
               credit your fleet owes customers: deposits that went back to their credit, to refund
@@ -960,6 +960,30 @@ export default function UserManual() {
             </p>
           </Note>
 
+          <Sub>The Bookings page</Sub>
+          <p>
+            <B>Bookings</B> has two sections, each with its count:
+          </p>
+          <Bullets>
+            <li>
+              <B>In progress</B>: Hold, Deposit Paid, Confirmed and Picked Up. Cars out now come
+              first under <B>With the customer now</B>, due back soonest at the top. The rest are
+              under <B>Coming up</B>, next pick-up at the top.
+            </li>
+            <li>
+              <B>Completed</B>: Returned, Cancelled and Expired, newest first and grouped by month.
+              The list shows 50 at a time; press <B>Show more</B> for older ones.{' '}
+              <B>Deposit on hold</B> narrows it to returned cars whose deposit still waits to be
+              settled.
+            </li>
+          </Bullets>
+          <p>
+            A booking moves to Completed by itself as soon as it is marked Returned, cancelled or
+            expired. The buttons under each section narrow it to one status. Search looks through
+            both sections: the counts show where the matches are. When you open a booking and go
+            back, you return to the same section and filter.
+          </p>
+
           <Sub>Where customers pay</Sub>
           <p>
             At checkout (the deposit) and in My Bookings (the rental), customers see the
@@ -976,7 +1000,7 @@ export default function UserManual() {
           <Steps>
             <li>
               Open the booking from <B>Deposits to Check</B> on the Dashboard, or from{' '}
-              <B>Bookings</B> → <B>DEPOSIT_PAID</B>.
+              <B>Bookings</B> → <B>In progress</B> → <B>Deposit Paid</B>.
             </li>
             <li>
               Under <B>Payment Receipts</B> → <B>Deposit Receipt</B>, click <B>View Receipt</B>.

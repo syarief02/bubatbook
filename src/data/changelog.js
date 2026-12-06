@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-06',
     items: [
       {
+        kind: 'improved',
+        title: 'Bookings: In progress and Completed',
+        text: 'Bookings now has two sections, each with a count. In progress shows bookings on hold, waiting for or with a deposit, confirmed and picked up: cars out now first, due back soonest at the top, then the coming pick-ups in date order. Completed shows returned, cancelled and expired bookings, newest first and grouped by month, 50 at a time. A booking moves to Completed by itself as soon as it is marked Returned. Search looks through both sections, and going back from a booking returns to the same section.',
+        link: '/admin/bookings',
+      },
+      {
         kind: 'fixed',
         title: 'Returned bookings no longer ask for a signature',
         text: 'A returned booking that was never signed online, such as a past rental entered from the records, used to show the amber Rental Agreement Not Signed card, as if the customer still had to sign before pick-up. It now shows a grey No Signed Agreement on File card with the return date and no links to send. A booking with no deposit now says so, instead of saying the deposit was refunded and to refund by hand.',
