@@ -1045,6 +1045,14 @@ export default function UserManual() {
               car link.
             </li>
             <li>
+              A <B>returned</B> booking that was never signed online (for example a past rental
+              entered from the records) shows a grey <B>No Signed Agreement on File</B> card with
+              the return date instead, and no links to send: the rental is over, so there is nothing
+              to sign. A booking with no deposit says so under Payment Receipts, with no refund
+              line. Once the car is picked up, an unsigned booking says the car is already with the
+              customer, and you can still send the link or sign at the counter.
+            </li>
+            <li>
               <B>Sign at Counter</B> opens the agreement with the customer&apos;s name, IC and phone
               and a note that you are signing in person. Check their IC, then hand over your device:
               they read, sign and tick the box. It is saved as the customer&apos;s own agreement,

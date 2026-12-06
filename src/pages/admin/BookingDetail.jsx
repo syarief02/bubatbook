@@ -562,71 +562,89 @@ export default function AdminBookingDetail() {
         </div>
       </div>
 
-      {/* Rental Agreement Status Card (online customers sign at checkout) */}
-      {['DEPOSIT_PAID', 'CONFIRMED', 'PICKUP', 'RETURNED'].includes(booking.status) && (
-        <div
-          className={`glass-card mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 ${agreement ? 'border-green-500/20 bg-green-500/5' : 'border-amber-500/20 bg-amber-500/5'}`}
-        >
-          <div className="flex items-center gap-3 flex-1">
-            <FileSignature
-              className={`w-6 h-6 shrink-0 ${agreement ? 'text-green-400' : 'text-amber-400'}`}
-            />
-            <div>
-              <p
-                className={`text-sm font-medium ${agreement ? 'text-green-300' : 'text-amber-300'}`}
-              >
-                {agreement ? 'Rental Agreement Signed' : 'Rental Agreement Not Signed'}
-              </p>
-              <p className="text-xs text-slate-500">
-                {agreement
-                  ? `Signed by ${agreement.customer_name} on ${formatDateTime(agreement.agreed_at)}${agreement.signed_in_person_by ? ', in person at the counter' : ''}`
-                  : 'Customer must sign the agreement before vehicle pickup: send them the link, or let them sign here on your device.'}
-              </p>
-            </div>
+      {/* A finished rental recorded without an online agreement: nothing left to sign */}
+      {booking.status === 'RETURNED' && !agreement && (
+        <div className="glass-card mb-6 flex items-center gap-3 border-slate-500/20">
+          <FileSignature className="w-6 h-6 shrink-0 text-slate-500" />
+          <div>
+            <p className="text-sm font-medium text-slate-300">No Signed Agreement on File</p>
+            <p className="text-xs text-slate-500">
+              This rental is over (returned{' '}
+              {formatDate(booking.actual_return_date || booking.return_date)}). It was recorded
+              without an online agreement, so there is nothing to sign now.
+            </p>
           </div>
-          {!agreement && (
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={copyAgreementLink}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-violet-500/10 text-violet-400 hover:bg-violet-500/20 transition-colors whitespace-nowrap"
-              >
-                <ClipboardCopy className="w-4 h-4" />
-                Copy Agreement + Terms Links
-              </button>
-              {booking.status !== 'RETURNED' && (
-                <Link
-                  to={`/booking/${id}/agreement`}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-colors whitespace-nowrap"
-                >
-                  <FileSignature className="w-4 h-4" />
-                  Sign at Counter
-                </Link>
-              )}
-            </div>
-          )}
-          {agreement && (
-            <div className="flex items-center gap-3">
-              {agreement.signature_data && (
-                <div className="bg-white rounded-lg p-2 w-32 h-16">
-                  <img
-                    src={agreement.signature_data}
-                    alt="Signature"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              )}
-              <a
-                href={`/booking/${id}/agreement`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-green-500/10 text-green-400 hover:bg-green-500/20 transition-colors whitespace-nowrap"
-              >
-                <Eye className="w-3.5 h-3.5" /> View Full Agreement
-              </a>
-            </div>
-          )}
         </div>
       )}
+
+      {/* Rental Agreement Status Card (online customers sign at checkout) */}
+      {['DEPOSIT_PAID', 'CONFIRMED', 'PICKUP', 'RETURNED'].includes(booking.status) &&
+        (booking.status !== 'RETURNED' || agreement) && (
+          <div
+            className={`glass-card mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 ${agreement ? 'border-green-500/20 bg-green-500/5' : 'border-amber-500/20 bg-amber-500/5'}`}
+          >
+            <div className="flex items-center gap-3 flex-1">
+              <FileSignature
+                className={`w-6 h-6 shrink-0 ${agreement ? 'text-green-400' : 'text-amber-400'}`}
+              />
+              <div>
+                <p
+                  className={`text-sm font-medium ${agreement ? 'text-green-300' : 'text-amber-300'}`}
+                >
+                  {agreement ? 'Rental Agreement Signed' : 'Rental Agreement Not Signed'}
+                </p>
+                <p className="text-xs text-slate-500">
+                  {agreement
+                    ? `Signed by ${agreement.customer_name} on ${formatDateTime(agreement.agreed_at)}${agreement.signed_in_person_by ? ', in person at the counter' : ''}`
+                    : booking.status === 'PICKUP'
+                      ? 'The car is already with the customer: send them the link, or let them sign here on your device.'
+                      : 'Customer must sign the agreement before vehicle pickup: send them the link, or let them sign here on your device.'}
+                </p>
+              </div>
+            </div>
+            {!agreement && (
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={copyAgreementLink}
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-violet-500/10 text-violet-400 hover:bg-violet-500/20 transition-colors whitespace-nowrap"
+                >
+                  <ClipboardCopy className="w-4 h-4" />
+                  Copy Agreement + Terms Links
+                </button>
+                {booking.status !== 'RETURNED' && (
+                  <Link
+                    to={`/booking/${id}/agreement`}
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-colors whitespace-nowrap"
+                  >
+                    <FileSignature className="w-4 h-4" />
+                    Sign at Counter
+                  </Link>
+                )}
+              </div>
+            )}
+            {agreement && (
+              <div className="flex items-center gap-3">
+                {agreement.signature_data && (
+                  <div className="bg-white rounded-lg p-2 w-32 h-16">
+                    <img
+                      src={agreement.signature_data}
+                      alt="Signature"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                )}
+                <a
+                  href={`/booking/${id}/agreement`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-green-500/10 text-green-400 hover:bg-green-500/20 transition-colors whitespace-nowrap"
+                >
+                  <Eye className="w-3.5 h-3.5" /> View Full Agreement
+                </a>
+              </div>
+            )}
+          </div>
+        )}
 
       {receivingDeposit && (
         <ReceiveDepositDialog
@@ -876,7 +894,10 @@ export default function AdminBookingDetail() {
               )}
 
               {/* Where to refund the deposit, without looking the customer up */}
-              {(!booking.user_id || customerProfile) && (
+              {((!booking.user_id &&
+                Number(booking.deposit_amount) > 0 &&
+                !booking.deposit_credited_at) ||
+                customerProfile) && (
                 <div className="flex items-start gap-2 pt-1">
                   <Landmark className="w-4 h-4 text-violet-400 mt-0.5" />
                   {!booking.user_id ? (
@@ -1006,15 +1027,17 @@ export default function AdminBookingDetail() {
                 {booking.deposit_status === 'verified' && (
                   <p className="text-xs text-slate-400 mt-2">
                     {/* Without a customer account there is no credit: staff refund it by hand (Counter) */}
-                    {booking.deposit_credited_at
-                      ? booking.user_id
-                        ? `Added to the customer's credit on ${formatDateTime(booking.deposit_credited_at)}${Number(booking.charges_total) > 0 ? ', less charges (see Return & Charges)' : ''}.`
-                        : `Settled on ${formatDateTime(booking.deposit_credited_at)} (refunded to the customer).`
-                      : booking.deposit_on_hold
-                        ? 'On hold after the return. Settle it under Return & Charges.'
-                        : booking.user_id
-                          ? "Held until the car is returned, then added to the customer's credit less any charges."
-                          : 'Held until the car is returned, then refunded by hand (Counter → Deposit refunded).'}
+                    {Number(booking.deposit_amount) === 0
+                      ? 'No deposit for this booking, so nothing to refund.'
+                      : booking.deposit_credited_at
+                        ? booking.user_id
+                          ? `Added to the customer's credit on ${formatDateTime(booking.deposit_credited_at)}${Number(booking.charges_total) > 0 ? ', less charges (see Return & Charges)' : ''}.`
+                          : `Settled on ${formatDateTime(booking.deposit_credited_at)} (refunded to the customer).`
+                        : booking.deposit_on_hold
+                          ? 'On hold after the return. Settle it under Return & Charges.'
+                          : booking.user_id
+                            ? "Held until the car is returned, then added to the customer's credit less any charges."
+                            : 'Held until the car is returned, then refunded by hand (Counter → Deposit refunded).'}
                   </p>
                 )}
               </div>

@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-06',
     items: [
       {
+        kind: 'fixed',
+        title: 'Returned bookings no longer ask for a signature',
+        text: 'A returned booking that was never signed online, such as a past rental entered from the records, used to show the amber Rental Agreement Not Signed card, as if the customer still had to sign before pick-up. It now shows a grey No Signed Agreement on File card with the return date and no links to send. A booking with no deposit now says so, instead of saying the deposit was refunded and to refund by hand.',
+        link: '/admin/manual#bookings',
+      },
+      {
         kind: 'data',
         title: 'Toyota Veloz VQB 5567: booked 11 to 12 Dec',
         text: 'The Veloz is booked from Fri 11 Dec to Sat 12 Dec for a customer KkWana found, so those dates are no longer open on rent2go.my. The deposit slip is on the booking. The price, pick-up and return times and the customer’s details are still to come from KkWana; the booking will be updated when they arrive.',
