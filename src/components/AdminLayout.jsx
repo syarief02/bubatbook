@@ -19,6 +19,7 @@ import {
   UserSearch,
   Store,
   Sparkles,
+  ChevronDown,
 } from 'lucide-react';
 import FleetSelector from './FleetSelector';
 import ViewAsSelector from './ViewAsSelector';
@@ -49,16 +50,40 @@ const governanceItems = [
   { to: '/admin/change-requests', label: 'Change Requests', icon: FileCheck },
 ];
 
+// The menu entry for this page: the exact path, else the closest parent (a booking's page → Bookings)
+function currentItem(items, pathname) {
+  const exact = items.find((i) => i.to === pathname);
+  if (exact) return exact;
+  return items
+    .filter((i) => i.to !== '/admin' && pathname.startsWith(`${i.to}/`))
+    .sort((a, b) => b.to.length - a.to.length)[0];
+}
+
 export default function AdminLayout({ children, title }) {
   const location = useLocation();
   const { isSuperGroup } = useFleet();
   const { isSuperAdmin, realIsSuperAdmin } = useAuth();
   const [showViewAs, setShowViewAs] = useState(false);
+  // Phones: the menu folds into one bar showing this page; tap it to see every page
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const allItems =
     isSuperAdmin && isSuperGroup
       ? [...navItems, ...governanceItems]
       : [...navItems, { to: '/admin/change-requests', label: 'My Requests', icon: FileCheck }];
+  const current = currentItem(allItems, location.pathname);
+  const CurrentIcon = current?.icon || LayoutDashboard;
+  const unseen = hasUnseenChanges();
+
+  const viewAsButton = realIsSuperAdmin && (
+    <button
+      onClick={() => setShowViewAs(true)}
+      className="flex items-center gap-2.5 w-full px-3 py-2.5 rounded-xl text-sm font-medium text-amber-400 hover:bg-amber-500/10 transition-all"
+    >
+      <Eye className="w-4 h-4" />
+      View As...
+    </button>
+  );
 
   return (
     <div className="min-h-screen">
@@ -66,22 +91,71 @@ export default function AdminLayout({ children, title }) {
         {/* Back to site */}
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-white transition-colors mb-6"
+          className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-white transition-colors mb-4 lg:mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to site
         </Link>
 
-        <div className="flex flex-col lg:flex-row gap-6">
-          {/* Sidebar */}
-          <aside className="lg:w-56 shrink-0">
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-6">
+          {/* Phone and tablet menu: one bar, opens into a grid */}
+          <div className="lg:hidden glass-card !p-3">
+            <div className="flex items-center gap-2">
+              <div className="min-w-0 shrink">
+                <FleetSelector />
+              </div>
+              <button
+                onClick={() => setMenuOpen((o) => !o)}
+                aria-expanded={menuOpen}
+                className="ml-auto flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium bg-violet-500/15 text-violet-300 border border-violet-500/20 min-w-0"
+              >
+                <CurrentIcon className="w-4 h-4 shrink-0" />
+                <span className="truncate">{current?.label || 'Menu'}</span>
+                {unseen && current?.to !== '/admin/whats-new' && (
+                  <span className="w-2 h-2 rounded-full bg-violet-400 shrink-0" />
+                )}
+                <ChevronDown
+                  className={`w-4 h-4 shrink-0 transition-transform ${menuOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+            </div>
+            {menuOpen && (
+              <nav className="grid grid-cols-2 gap-1 mt-3 pt-3 border-t border-white/5">
+                {allItems.map(({ to, label, icon: Icon }) => {
+                  const active = current?.to === to;
+                  return (
+                    <Link
+                      key={to}
+                      to={to}
+                      onClick={() => setMenuOpen(false)}
+                      className={`flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium transition-all ${
+                        active
+                          ? 'bg-violet-500/15 text-violet-300 border border-violet-500/20'
+                          : 'text-slate-400 hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span className="truncate">{label}</span>
+                      {to === '/admin/whats-new' && !active && unseen && (
+                        <span className="ml-auto w-2 h-2 rounded-full bg-violet-400 shrink-0" />
+                      )}
+                    </Link>
+                  );
+                })}
+                {viewAsButton && <div className="col-span-2">{viewAsButton}</div>}
+              </nav>
+            )}
+          </div>
+
+          {/* Desktop sidebar */}
+          <aside className="hidden lg:block lg:w-56 shrink-0">
             <div className="glass-card !p-3 lg:sticky lg:top-24">
               <div className="px-1 py-2 mb-2">
                 <FleetSelector />
               </div>
               <nav className="space-y-1">
                 {allItems.map(({ to, label, icon: Icon }) => {
-                  const active = location.pathname === to;
+                  const active = current?.to === to;
                   return (
                     <Link
                       key={to}
@@ -95,7 +169,7 @@ export default function AdminLayout({ children, title }) {
                       <Icon className="w-4 h-4" />
                       {label}
                       {/* Something new since this browser last opened What's New */}
-                      {to === '/admin/whats-new' && !active && hasUnseenChanges() && (
+                      {to === '/admin/whats-new' && !active && unseen && (
                         <span className="ml-auto w-2 h-2 rounded-full bg-violet-400" />
                       )}
                     </Link>
@@ -113,16 +187,8 @@ export default function AdminLayout({ children, title }) {
               )}
 
               {/* View As — only for REAL super admin (not viewAs-overridden) */}
-              {realIsSuperAdmin && (
-                <div className="mt-3 pt-3 border-t border-white/5">
-                  <button
-                    onClick={() => setShowViewAs(true)}
-                    className="flex items-center gap-2.5 w-full px-3 py-2.5 rounded-xl text-sm font-medium text-amber-400 hover:bg-amber-500/10 transition-all"
-                  >
-                    <Eye className="w-4 h-4" />
-                    View As...
-                  </button>
-                </div>
+              {viewAsButton && (
+                <div className="mt-3 pt-3 border-t border-white/5">{viewAsButton}</div>
               )}
             </div>
           </aside>

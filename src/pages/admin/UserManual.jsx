@@ -200,6 +200,12 @@ export default function UserManual() {
             Sign in on rent2go.my with your admin account and click <B>Admin</B> in the top bar.{' '}
             <B>Back to site</B> (top left) returns to the customer website.
           </p>
+          <p>
+            On a computer the menu is down the left side. On a phone it is a single bar at the top:
+            the fleet on the left and the page you are on on the right. Tap the page name to open
+            every page in a grid, then tap one to go there; the grid closes by itself. A dot on the
+            bar means What&apos;s New has something you haven&apos;t seen.
+          </p>
           <Sub>What&apos;s New</Sub>
           <p>
             <B>What&apos;s New</B> (bottom of the menu) lists every update to the website, newest

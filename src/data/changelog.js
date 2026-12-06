@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'improved',
+        title: 'Shorter admin menu on phones',
+        text: 'On a phone, the admin menu no longer fills the screen above every page. It is now one bar at the top with the fleet and the page you are on. Tap the page name to see every page in a grid, and tap one to go there. On a computer the menu stays down the left side, and on a booking’s page Bookings is now highlighted.',
+        link: '/admin/manual#start',
+      },
+      {
+        kind: 'improved',
         title: 'Bookings: In progress and Completed',
         text: 'Bookings now has two sections, each with a count. In progress shows bookings on hold, waiting for or with a deposit, confirmed and picked up: cars out now first, due back soonest at the top, then the coming pick-ups in date order. Completed shows returned, cancelled and expired bookings, newest first and grouped by month, 50 at a time. A booking moves to Completed by itself as soon as it is marked Returned. Search looks through both sections, and going back from a booking returns to the same section.',
         link: '/admin/bookings',
