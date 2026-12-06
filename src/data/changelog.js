@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-06',
     items: [
       {
+        kind: 'data',
+        title: 'Toyota Veloz VQB 5567: prices for the 9 Dec and 11 Dec bookings',
+        text: 'KkWana confirmed RM200 a day for both Veloz customers. The 9 to 10 Dec customer pays the RM200 rent at pick-up; her deposit is already in, and she can sign the agreement online now. The 11 Dec customer has a RM100 deposit: RM50 paid, RM50 at pick-up, so RM250 is due then for 1 day (RM450 if he takes 2 days). His days, times, name, IC and licence are still to come from KkWana.',
+        link: '/admin/bookings/c3e8d7ce-ec88-458b-8ca9-555ba7a0e469',
+      },
+      {
         kind: 'improved',
         title: 'Shorter admin menu on phones',
         text: 'On a phone, the admin menu no longer fills the screen above every page. It is now one bar at the top with the fleet and the page you are on. Tap the page name to see every page in a grid, and tap one to go there. On a computer the menu stays down the left side, and on a booking’s page Bookings is now highlighted.',
