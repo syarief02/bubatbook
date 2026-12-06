@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-06',
+    items: [
+      {
+        kind: 'data',
+        title: 'Toyota Veloz VQB 5567: booked 11 to 12 Dec',
+        text: 'The Veloz is booked from Fri 11 Dec to Sat 12 Dec for a customer KkWana found, so those dates are no longer open on rent2go.my. The deposit slip is on the booking. The price, pick-up and return times and the customer’s details are still to come from KkWana; the booking will be updated when they arrive.',
+        link: '/admin/bookings/c3e8d7ce-ec88-458b-8ca9-555ba7a0e469',
+      },
+    ],
+  },
+  {
     date: '2026-12-05',
     items: [
       {
