@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Nissan NV200 WA 5202 F booked for 12 to 13 Dec',
+        text: 'A WhatsApp customer booked the NV200 WA 5202 F from 8am Sat 12 Dec to 8am Sun 13 Dec, picking up at Villaria. His deposit slip is on the booking and the deposit is verified, so the booking is Confirmed. He was added as a walk-in customer from his IC, licence and GDL. On WhatsApp he has the booking details, the steps and link to sign the agreement online (or he signs at pick-up), the terms link and the invoice as a PDF. The rent is paid at pick-up.',
+        link: '/admin/bookings/91688510-f8b0-44ce-8429-fc46d245d790',
+      },
+      {
+        kind: 'data',
         title: 'Gran Max VEY 3830: out with the customer until 8 Dec',
         text: 'The customer who asked on WhatsApp on Monday morning collected the Gran Max VEY 3830 at 1pm on 7 Dec. It is due back by 1pm on Tue 8 Dec. The rent and deposit are paid, and the month’s sheet has the rent. The booking stays Confirmed until he signs the rental agreement, because the site only marks a booking picked up once it is signed.',
         link: '/admin/bookings/341f851c-4edf-47b1-a33f-f476b3a3f083',
