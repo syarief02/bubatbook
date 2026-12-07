@@ -32,7 +32,7 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Gran Max VEY 3830: out with the customer until 8 Dec',
-        text: 'The customer who asked on WhatsApp on Monday morning collected the Gran Max VEY 3830 at 1pm on 7 Dec. It is due back by 1pm on Tue 8 Dec. The rent and deposit are paid, and the month’s sheet has the rent. The booking stays Confirmed until he signs the rental agreement, because the site only marks a booking picked up once it is signed.',
+        text: 'The customer who asked on WhatsApp on Monday morning collected the Gran Max VEY 3830 at 1pm on 7 Dec. It is due back by 1pm on Tue 8 Dec. The rent and deposit are paid, and the month’s sheet has the rent. The booking is now marked Picked Up with the new before-signing reason, and he can still sign the rental agreement online or at the return.',
         link: '/admin/bookings/341f851c-4edf-47b1-a33f-f476b3a3f083',
       },
     ],
