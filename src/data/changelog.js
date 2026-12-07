@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-07',
     items: [
       {
+        kind: 'improved',
+        title: 'Mark Picked Up when the car went out before the agreement was signed',
+        text: 'When a customer drives off before signing the rental agreement, an admin can now still mark the booking Picked Up. Mark Picked Up asks why the car went out unsigned, and the reason shows in the booking history. The customer can still sign afterwards, online or at the counter. The full rental payment must still be verified first.',
+        link: '/admin/manual#bookings',
+      },
+      {
         kind: 'data',
         title: 'Nissan NV200 WA 5202 F booked for 12 to 13 Dec',
         text: 'A WhatsApp customer booked the NV200 WA 5202 F from 8am Sat 12 Dec to 8am Sun 13 Dec, picking up at Villaria. His deposit slip is on the booking and the deposit is verified, so the booking is Confirmed. He was added as a walk-in customer from his IC, licence and GDL. On WhatsApp he has the booking details, the steps and link to sign the agreement online (or he signs at pick-up), the terms link and the invoice as a PDF. The rent is paid at pick-up.',

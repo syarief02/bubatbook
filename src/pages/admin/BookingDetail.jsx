@@ -89,6 +89,7 @@ const AUDIT_LABELS = {
   VERIFY_FULL_PAYMENT: 'Full payment verified',
   CHANGE_FULL_PAYMENT_STATUS: 'Full payment to pay again',
   MARK_PICKED_UP: 'Car picked up',
+  PICKUP_BEFORE_SIGNING: 'Picked up before the agreement was signed',
   MARK_RETURNED: 'Car returned',
   CANCEL_BOOKING: 'Booking cancelled',
   REACTIVATE_EXPIRED: 'Expired booking reactivated',
@@ -112,7 +113,8 @@ function auditDetail({ action, details = {} }) {
   const d = details || {};
   if (action === 'CHANGE_DATES') return `${d.from} → ${d.to}`;
   if (action === 'CHANGE_PRICE') return `${formatMYR(d.total_from)} → ${formatMYR(d.total_to)}`;
-  if (action === 'REACTIVATE_EXPIRED') return d.reason || null;
+  if (action === 'REACTIVATE_EXPIRED' || action === 'PICKUP_BEFORE_SIGNING')
+    return d.reason || null;
   if (action === 'CHARGE_ADDED')
     return `${d.label}${d.description ? ` (${d.description})` : ''} ${formatMYR(d.amount)}`;
   if (action === 'CHARGE_REMOVED') return `${formatMYR(d.amount)} — ${d.reason}`;
@@ -147,6 +149,10 @@ export default function AdminBookingDetail() {
   const [editReturn, setEditReturn] = useState('');
   const [reactivateReason, setReactivateReason] = useState('');
   const [showReactivate, setShowReactivate] = useState(false);
+  // Mark Picked Up when the car went out before the agreement was signed
+  const [showUnsignedPickup, setShowUnsignedPickup] = useState(false);
+  const [unsignedPickupReason, setUnsignedPickupReason] = useState('');
+  const [markingUnsignedPickup, setMarkingUnsignedPickup] = useState(false);
   const [reactivating, setReactivating] = useState(false);
   const [savingDates, setSavingDates] = useState(false);
   const [showReturn, setShowReturn] = useState(false);
@@ -269,17 +275,16 @@ export default function AdminBookingDetail() {
       );
       return;
     }
-    if (newStatus === 'PICKUP' && !agreement) {
-      toast.error(
-        'Cannot mark as Picked Up — rental agreement has not been signed yet. Send the customer the agreement link, or use Sign at Counter.'
-      );
-      return;
-    }
     // Only the rental payment counts; the security deposit is not rent.
     if (newStatus === 'PICKUP' && booking.full_payment_status !== 'verified') {
       toast.error(
         `Cannot mark as Picked Up — the full rental payment (${formatMYR(rentDue(booking))}) has not been verified yet.`
       );
+      return;
+    }
+    // Not signed yet: the admin says why the car went out anyway
+    if (newStatus === 'PICKUP' && !agreement) {
+      setShowUnsignedPickup(true);
       return;
     }
 
@@ -666,6 +671,64 @@ export default function AdminBookingDetail() {
             reloadBooking();
           }}
         />
+      )}
+
+      {/* Picked up before the agreement was signed */}
+      {showUnsignedPickup && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          onClick={() => setShowUnsignedPickup(false)}
+        >
+          <div
+            className="glass-card w-full max-w-md animate-fade-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-lg font-semibold text-white mb-2">
+              Mark Picked Up Without a Signed Agreement
+            </h3>
+            <p className="text-sm text-slate-400 mb-4">
+              The customer has not signed the rental agreement yet. Mark it picked up only if the
+              car is already with them. They can still sign afterwards, online or at the counter.
+              Say why the car went out unsigned; it goes into the booking history.
+            </p>
+            <textarea
+              value={unsignedPickupReason}
+              onChange={(e) => setUnsignedPickupReason(e.target.value)}
+              className="input-field mb-4"
+              rows={3}
+              placeholder="e.g. Collected at 1pm before signing; signs online or at the return (required)"
+            />
+            <div className="flex flex-col sm:flex-row gap-2">
+              <button onClick={() => setShowUnsignedPickup(false)} className="btn-secondary flex-1">
+                Cancel
+              </button>
+              <button
+                disabled={!unsignedPickupReason.trim() || markingUnsignedPickup}
+                onClick={async () => {
+                  setMarkingUnsignedPickup(true);
+                  try {
+                    const { error: pickupErr } = await supabase.rpc(
+                      'bubatrent_admin_pickup_before_signing',
+                      { p_booking_id: booking.id, p_reason: unsignedPickupReason.trim() }
+                    );
+                    if (pickupErr) throw pickupErr;
+                    await reloadBooking();
+                    toast.success('Marked as Picked Up. The agreement is still to be signed.');
+                    setShowUnsignedPickup(false);
+                    setUnsignedPickupReason('');
+                  } catch (err) {
+                    toast.error(friendlyDbError(err));
+                  } finally {
+                    setMarkingUnsignedPickup(false);
+                  }
+                }}
+                className="btn-primary flex-1"
+              >
+                {markingUnsignedPickup ? 'Saving...' : 'Mark Picked Up'}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Reactivation Modal */}

@@ -959,7 +959,9 @@ export default function UserManual() {
             </p>
             <p>
               • <B>Mark Picked Up</B> only after the rental agreement is signed <em>and</em> the
-              full rental payment is verified. The deposit does not count towards the rent.
+              full rental payment is verified. The deposit does not count towards the rent. If the
+              car has already gone out before the customer signed, an admin can still mark it picked
+              up by giving a reason (7.5). The payment rule has no such exception.
             </p>
             <p>
               • <B>Mark Returned</B> only after the car was picked up.
@@ -1138,8 +1140,18 @@ export default function UserManual() {
           <Sub>7.5 Pickup</Sub>
           <p>
             When the customer collects the car, check their IC and licence in person, then press{' '}
-            <B>Mark Picked Up</B>. If the agreement isn&apos;t signed or the full payment isn&apos;t
-            verified, you get a message saying what is missing.
+            <B>Mark Picked Up</B>. If the full payment isn&apos;t verified, you get a message saying
+            what is missing.
+          </p>
+          <p className="mt-2">
+            If the agreement isn&apos;t signed, <B>Mark Picked Up</B> opens{' '}
+            <B>Mark Picked Up Without a Signed Agreement</B>. Before the handover, cancel it and
+            have the customer sign first: send <B>Copy Agreement + Terms Links</B> or use{' '}
+            <B>Sign at Counter</B> (7.3). If the car is already with the customer, type why (for
+            example &quot;Collected at 1pm before signing; signs at the return&quot;) and press{' '}
+            <B>Mark Picked Up</B>. The reason shows in the booking history as &quot;Picked up before
+            the agreement was signed&quot;. The booking keeps the Rental Agreement Not Signed card,
+            so the customer can still sign online or at the counter.
           </p>
 
           <Sub>7.6 Return, late return and damage</Sub>
@@ -2075,8 +2087,8 @@ export default function UserManual() {
                 'Verify the deposit receipt first (7.1), or use ✓ Mark Deposit Received for cash.',
               ],
               [
-                '"Cannot mark as Picked Up — rental agreement has not been signed yet"',
-                'Press Copy Agreement + Terms Links on the booking page and send that message (agreement link and rent2go.my/terms together), or use Sign at Counter with the customer present (7.3).',
+                'Mark Picked Up asks why the car goes out without a signed agreement',
+                'The customer hasn’t signed yet. Before the handover, press Cancel, then Copy Agreement + Terms Links on the booking page and send that message (agreement link and rent2go.my/terms together), or use Sign at Counter with the customer present (7.3). If the car is already with them, type why and press Mark Picked Up (7.5); they can still sign afterwards.',
               ],
               [
                 '"Cannot mark as Picked Up — the full rental payment (RM …) has not been verified yet"',
