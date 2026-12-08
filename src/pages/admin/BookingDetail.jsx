@@ -111,7 +111,7 @@ function auditLabel(action) {
 
 function auditDetail({ action, details = {} }) {
   const d = details || {};
-  if (action === 'CHANGE_DATES') return `${d.from} → ${d.to}`;
+  if (action === 'CHANGE_DATES') return `${d.from}, now ${d.to}`;
   if (action === 'CHANGE_PRICE') return `${formatMYR(d.total_from)} → ${formatMYR(d.total_to)}`;
   if (action === 'REACTIVATE_EXPIRED' || action === 'PICKUP_BEFORE_SIGNING')
     return d.reason || null;
