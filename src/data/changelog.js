@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-08',
     items: [
       {
+        kind: 'new',
+        title: 'Pick-up and return times on every booking',
+        text: 'Customers now choose a pick-up time on the car page (every half hour, 7am to 11pm), and the car is due back at the same time on the return day. Admins set or change times with Edit Dates & Times on the booking (Edit Times once the car is out). With both times known, a car can come back and go out again on the same day, for example back at 2am and out at 10am. A rental with times counts in hours: 2pm to 2am the day after next shows as 1 hari 12 jam on the agreement and invoice, with the rent for that time instead of a price per day. Times also show at checkout, in My Bookings, Bookings, the booking history and the Counter. Bookings without times work as before, taking whole days.',
+        link: '/admin/manual#bookings',
+      },
+      {
         kind: 'data',
         title: 'Toyota Veloz VQB 5567: 9 Dec booking re-priced for a day and a half',
         text: 'KkWana sent the final deal for the Veloz customer picking up at 2pm on Wed 9 Dec: one day plus a half day. The booking’s rent now matches it, so the agreement (not signed yet) shows the new total, and the rent is paid at pick-up. KkWana has the update and the agreement link; the return time is still to come.',

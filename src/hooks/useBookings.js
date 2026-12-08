@@ -65,11 +65,13 @@ export async function expireStaleHolds() {
  * The server computes price and deposit from the car's daily rate and rejects
  * overlapping dates, so two customers can never hold the same car and day.
  */
-export async function createHoldBooking(carId, pickupDate, returnDate) {
+export async function createHoldBooking(carId, pickupDate, returnDate, pickupTime = null) {
+  // The car is due back at the pick-up time on the return day (24-hour days)
   const { data, error } = await supabase.rpc('bubatrent_create_hold_booking', {
     p_car_id: carId,
     p_pickup: pickupDate,
     p_return: returnDate,
+    p_pickup_time: pickupTime || null,
   });
 
   if (error) throw error;

@@ -5,7 +5,7 @@ import { useToast } from './Toast';
 import { Modal } from './ReturnCharges';
 import { useLongRentalRates } from '../hooks/useCars';
 import { friendlyDbError } from '../utils/dbErrors';
-import { formatDate, formatDateTime, getTodayString } from '../utils/dates';
+import { formatDate, formatDateAndTime, formatDateTime, getTodayString } from '../utils/dates';
 import { calculatePrice, formatMYR } from '../utils/pricing';
 import { changeText, rentalAmount, rentalChanges, rentDue } from '../utils/rent';
 import { termsVersion } from '../utils/terms';
@@ -203,7 +203,7 @@ function ExtendDialog({ booking, onClose, onDone }) {
               className="input-field !py-1.5 text-sm"
             />
             <p className="text-xs text-slate-500 mt-1">
-              Booked return: {formatDate(booking.return_date)}
+              Booked return: {formatDateAndTime(booking.return_date, booking.return_time)}
             </p>
           </div>
           <div>
@@ -346,7 +346,7 @@ function EndEarlyDialog({ booking, onClose, onDone }) {
               className="input-field !py-1.5 text-sm"
             />
             <p className="text-xs text-slate-500 mt-1">
-              Booked return: {formatDate(booking.return_date)}
+              Booked return: {formatDateAndTime(booking.return_date, booking.return_time)}
             </p>
           </div>
           <div>

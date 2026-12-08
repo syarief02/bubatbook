@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { supabase } from '../lib/supabase';
 import { formatMYR } from '../utils/pricing';
-import { formatDate, formatDateTime } from '../utils/dates';
+import { formatDate, formatDateAndTime, formatDateTime } from '../utils/dates';
 import { compactPlate, documentTitle, realEmail } from '../utils/format';
 import { RENTAL_CHANGES_SELECT, changeText, rentalChanges } from '../utils/rent';
 import RentalAgreementForm from '../components/RentalAgreementForm';
@@ -165,13 +165,13 @@ export default function RentalAgreement() {
               <div>
                 <p className="text-slate-500 text-xs mb-0.5">Tarikh Mula / Pickup</p>
                 <p className="text-white font-medium">
-                  {formatDate(existingAgreement.pickup_date)}
+                  {formatDateAndTime(existingAgreement.pickup_date, existingAgreement.pickup_time)}
                 </p>
               </div>
               <div>
                 <p className="text-slate-500 text-xs mb-0.5">Tarikh Tamat / Return</p>
                 <p className="text-white font-medium">
-                  {formatDate(existingAgreement.return_date)}
+                  {formatDateAndTime(existingAgreement.return_date, existingAgreement.return_time)}
                 </p>
               </div>
               <div>

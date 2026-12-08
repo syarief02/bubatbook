@@ -13,7 +13,7 @@ import { isCurrentRental } from '../utils/carDocuments';
 import { paymentAccountFor, bookingReference } from '../data/paymentAccounts';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
-import { formatDate, formatDateTime } from '../utils/dates';
+import { formatDate, formatDateAndTime, formatDateTime } from '../utils/dates';
 import { formatMYR } from '../utils/pricing';
 import { chargeLabel } from '../utils/charges';
 import { workshopPayments, workshopSplit } from '../utils/workshop';
@@ -157,11 +157,15 @@ export default function MyBookings() {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-3">
                       <div>
                         <p className="text-slate-500">{t('Pick-up')}</p>
-                        <p className="text-slate-200">{formatDate(booking.pickup_date)}</p>
+                        <p className="text-slate-200">
+                          {formatDateAndTime(booking.pickup_date, booking.pickup_time)}
+                        </p>
                       </div>
                       <div>
                         <p className="text-slate-500">{t('Return')}</p>
-                        <p className="text-slate-200">{formatDate(booking.return_date)}</p>
+                        <p className="text-slate-200">
+                          {formatDateAndTime(booking.return_date, booking.return_time)}
+                        </p>
                       </div>
                       <div>
                         <p className="text-slate-500">{t('Rental')}</p>

@@ -4,7 +4,7 @@
 export function friendlyDbError(err) {
   // exclusion_violation from bubatrent_bookings_no_overlap
   if (err?.code === '23P01') {
-    return 'Those dates overlap with another booking for this car. If it is an unpaid online checkout (Hold), it frees up within 24 hours, or you can cancel it in Bookings.';
+    return 'Those dates overlap with another booking for this car. If one rental ends and the next starts on the same day, set the return time of the first and the pick-up time of the next (both are needed). If it is an unpaid online checkout (Hold), it frees up within 24 hours, or you can cancel it in Bookings.';
   }
   // foreign_key_violation when deleting a car that has history
   if (err?.code === '23503' && /bubatrent_booking_car_documents/.test(err.message || '')) {

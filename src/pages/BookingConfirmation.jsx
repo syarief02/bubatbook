@@ -6,7 +6,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../components/Toast';
 import LoadingSpinner from '../components/LoadingSpinner';
 import BookingStatusBadge from '../components/BookingStatusBadge';
-import { formatDate, formatDateTime } from '../utils/dates';
+import { formatDateAndTime, formatDateTime } from '../utils/dates';
 import { formatMYR } from '../utils/pricing';
 import { formatPhone } from '../utils/format';
 import { carLabel, carUrl } from '../utils/carLinks';
@@ -147,8 +147,8 @@ export default function BookingConfirmation() {
     </div>
     <div class="section">
       <div class="section-title">Rental Period</div>
-      <div class="row"><span class="label">Pick-up</span><span class="value">${formatDate(booking.pickup_date)}</span></div>
-      <div class="row"><span class="label">Return</span><span class="value">${formatDate(booking.return_date)}</span></div>
+      <div class="row"><span class="label">Pick-up</span><span class="value">${formatDateAndTime(booking.pickup_date, booking.pickup_time)}</span></div>
+      <div class="row"><span class="label">Return</span><span class="value">${formatDateAndTime(booking.return_date, booking.return_time)}</span></div>
     </div>
     <div class="divider"></div>
     <div class="section">
@@ -282,11 +282,15 @@ export default function BookingConfirmation() {
         <div className="grid grid-cols-2 gap-4 text-sm mb-6">
           <div>
             <p className="text-xs text-slate-500 mb-1">{t('Pick-up')}</p>
-            <p className="text-white">{formatDate(booking.pickup_date)}</p>
+            <p className="text-white">
+              {formatDateAndTime(booking.pickup_date, booking.pickup_time)}
+            </p>
           </div>
           <div>
             <p className="text-xs text-slate-500 mb-1">{t('Return')}</p>
-            <p className="text-white">{formatDate(booking.return_date)}</p>
+            <p className="text-white">
+              {formatDateAndTime(booking.return_date, booking.return_time)}
+            </p>
           </div>
           <div>
             <p className="text-xs text-slate-500 mb-1">{t('Total Price')}</p>

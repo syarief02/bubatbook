@@ -74,6 +74,67 @@ export function getDaysDifference(start, end) {
   return differenceInDays(parseISO(end), parseISO(start));
 }
 
+/**
+ * A booking time ("14:00" or "14:00:00", Malaysia time) as "2:00pm"; '' when
+ * not set. Malay uses the same format ("2:00pm" reads the same in BM).
+ */
+export function formatTime(time) {
+  if (!time) return '';
+  const [h, m] = String(time).split(':').map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return '';
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return `${hour12}:${String(m).padStart(2, '0')}${h < 12 ? 'am' : 'pm'}`;
+}
+
+/** A booking date with its time when set: "09 Dec 2026, 2:00pm". */
+export function formatDateAndTime(dateStr, time) {
+  const day = formatDate(dateStr);
+  const at = formatTime(time);
+  return at ? `${day}, ${at}` : day;
+}
+
+/**
+ * The pick-up times customers can choose: every half hour, 7:00am to 11:00pm
+ * (the database accepts the same).
+ */
+export const PICKUP_TIMES = Array.from({ length: 33 }, (_, i) => {
+  const minutes = 7 * 60 + i * 30;
+  return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${minutes % 60 ? '30' : '00'}`;
+});
+
+/**
+ * How long a booking lasts. With both times set it counts in hours (2pm Wed to
+ * 2am Fri is 1 day 12 hours); otherwise in days by the dates, as before.
+ * `days` may be fractional (1.5); `whole` says it is a whole number of days.
+ */
+export function bookingDuration(booking) {
+  const dateDays = Math.max(0, getDaysDifference(booking?.pickup_date, booking?.return_date));
+  if (!booking?.pickup_time || !booking?.return_time) {
+    return { days: dateDays, fullDays: dateDays, hours: 0, whole: true };
+  }
+  const toMinutes = (t) => {
+    const [h, m] = String(t).split(':').map(Number);
+    return h * 60 + m;
+  };
+  const totalMinutes =
+    dateDays * 24 * 60 + toMinutes(booking.return_time) - toMinutes(booking.pickup_time);
+  const totalHours = Math.max(0, Math.round(totalMinutes / 60));
+  const fullDays = Math.floor(totalHours / 24);
+  const hours = totalHours % 24;
+  return { days: totalHours / 24, fullDays, hours, whole: hours === 0 };
+}
+
+/**
+ * A booking's length in Malay for the agreement and invoice: "2 hari",
+ * "1 hari 12 jam", "12 jam".
+ */
+export function formatDurationMs({ fullDays, hours }) {
+  const parts = [];
+  if (fullDays) parts.push(`${fullDays} hari`);
+  if (hours) parts.push(`${hours} jam`);
+  return parts.join(' ') || '0 hari';
+}
+
 export function isDateInPast(dateStr) {
   if (!dateStr) return false;
   return isBefore(parseISO(dateStr), new Date()) && !isToday(parseISO(dateStr));

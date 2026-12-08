@@ -498,5 +498,11 @@
   "Submit for Verification": "Hantar untuk Pengesahan",
   "Draw your signature here": "Lukis tandatangan anda di sini",
   "Undo": "Buat asal",
-  "Clear": "Padam"
+  "Clear": "Padam",
+  "Pick-up time": "Masa ambil",
+  "Choose a time": "Pilih masa",
+  "Return by {{time}} on {{date}}. A rental day is 24 hours.": "Pulang sebelum {{time}} pada {{date}}. Satu hari sewa ialah 24 jam.",
+  "Choose a Pick-up Time": "Pilih Masa Ambil",
+  "Choose a pick-up time": "Pilih masa ambil",
+  "Pick the time you will collect the car. It is due back at the same time on the return day.": "Pilih masa anda akan ambil kereta. Kereta perlu dipulangkan pada masa yang sama pada hari pulang."
 }

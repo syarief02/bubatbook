@@ -7,7 +7,7 @@ import { useToast } from '../../components/Toast';
 import BookingStatusBadge from '../../components/BookingStatusBadge';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import EmptyState from '../../components/EmptyState';
-import { formatDate } from '../../utils/dates';
+import { formatDate, formatDateAndTime } from '../../utils/dates';
 import { formatMYR } from '../../utils/pricing';
 import {
   CalendarDays,
@@ -328,7 +328,8 @@ function BookingRow({ booking, onStatusChange }) {
           <div>
             <p className="text-slate-500">Dates</p>
             <p className="text-slate-200">
-              {formatDate(booking.pickup_date)} → {formatDate(booking.return_date)}
+              {formatDateAndTime(booking.pickup_date, booking.pickup_time)} →{' '}
+              {formatDateAndTime(booking.return_date, booking.return_time)}
             </p>
             {returnedLate && (
               <p className="text-slate-500">Returned {formatDate(booking.actual_return_date)}</p>

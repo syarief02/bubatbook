@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { formatMYR } from '../utils/pricing';
-import { formatDate, getDaysDifference } from '../utils/dates';
+import { bookingDuration, formatDateAndTime, formatDurationMs } from '../utils/dates';
 import SignatureCanvas from './SignatureCanvas';
 import { useToast } from './Toast';
 import { FileText, AlertTriangle } from 'lucide-react';
@@ -19,8 +19,9 @@ export default function RentalAgreementForm({ booking, car, renter, disabled = f
   const [signatureData, setSignatureData] = useState(null);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   // The rate the customer actually pays: the booking's rent over its days, so
-  // an agreed price, a package or a long-rental discount shows as charged
-  const rentalDays = Math.max(1, getDaysDifference(booking.pickup_date, booking.return_date));
+  // an agreed price, a package or a long-rental discount shows as charged.
+  // With pick-up and return times the length counts in hours (1 hari 12 jam).
+  const duration = bookingDuration(booking);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -96,17 +97,22 @@ export default function RentalAgreementForm({ booking, car, renter, disabled = f
           </div>
           <div>
             <p className="text-slate-500 text-xs mb-0.5">Tarikh Mula / Pickup Date</p>
-            <p className="text-white font-medium">{formatDate(booking.pickup_date)}</p>
+            <p className="text-white font-medium">
+              {formatDateAndTime(booking.pickup_date, booking.pickup_time)}
+            </p>
           </div>
           <div>
             <p className="text-slate-500 text-xs mb-0.5">Tarikh Tamat / Return Date</p>
-            <p className="text-white font-medium">{formatDate(booking.return_date)}</p>
+            <p className="text-white font-medium">
+              {formatDateAndTime(booking.return_date, booking.return_time)}
+            </p>
           </div>
           <div>
-            <p className="text-slate-500 text-xs mb-0.5">Kadar Sewa / Daily Rate</p>
+            <p className="text-slate-500 text-xs mb-0.5">Kadar Sewa / Rate</p>
             <p className="text-white font-medium">
-              {formatMYR(rentalDays > 0 ? Number(booking.total_price || 0) / rentalDays : 0)}/hari ×{' '}
-              {rentalDays} hari
+              {duration.whole
+                ? `${formatMYR(Number(booking.total_price || 0) / Math.max(1, duration.days))}/hari × ${Math.max(1, duration.days)} hari`
+                : `${formatMYR(booking.total_price)} untuk ${formatDurationMs(duration)}`}
             </p>
           </div>
           <div>

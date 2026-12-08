@@ -30,7 +30,7 @@ import { useLongRentalRates } from '../../hooks/useCars';
 import { useFleet } from '../../hooks/useFleet';
 import { supabase } from '../../lib/supabase';
 import { uploadFileRobust } from '../../lib/uploadHelper';
-import { formatDate, getTodayString } from '../../utils/dates';
+import { formatDate, formatDateAndTime, getTodayString } from '../../utils/dates';
 import { friendlyDbError } from '../../utils/dbErrors';
 import { normalizePhone } from '../../utils/phoneUtils';
 import { calculatePrice, formatMYR } from '../../utils/pricing';
@@ -387,8 +387,8 @@ function CarSheet({ car, state, onClose, onRecord, onOpenBooking }) {
                 {b.status === 'PICKUP' ? 'On rent' : 'Booked'}: {b.customer_name || 'Customer'}
               </p>
               <p className="text-xs text-slate-400">
-                {formatDate(b.pickup_date)} – {formatDate(b.return_date)} · rent{' '}
-                {formatMYR(b.total_price)}
+                {formatDateAndTime(b.pickup_date, b.pickup_time)} –{' '}
+                {formatDateAndTime(b.return_date, b.return_time)} · rent {formatMYR(b.total_price)}
                 {rentDue(b) > 0 ? ` · ${formatMYR(rentDue(b))} to pay` : ' · paid'}
               </p>
               {depositToCollect(b) && (

@@ -17,7 +17,13 @@ import PaymentDetails from '../components/PaymentDetails';
 import { paymentAccountFor, bookingReference } from '../data/paymentAccounts';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { calculatePrice, formatMYR, longRentalLabel } from '../utils/pricing';
-import { formatDate, formatDateTime, formatTimeRemaining } from '../utils/dates';
+import {
+  PICKUP_TIMES,
+  formatDate,
+  formatDateAndTime,
+  formatDateTime,
+  formatTimeRemaining,
+} from '../utils/dates';
 import { hasBankDetails } from '../utils/banks';
 import {
   ArrowLeft,
@@ -57,6 +63,10 @@ export default function Checkout() {
 
   const pickupDate = searchParams.get('pickup');
   const returnDate = searchParams.get('return');
+  // Chosen on the car page; the return is at the same time
+  const pickupTime = PICKUP_TIMES.includes(searchParams.get('time'))
+    ? searchParams.get('time')
+    : '';
 
   const [step, setStep] = useState(0);
   const [booking, setBooking] = useState(null);
@@ -92,13 +102,14 @@ export default function Checkout() {
 
   // Create hold on mount
   useEffect(() => {
-    if (!car || !user || !pickupDate || !returnDate || booking || holdCreatedRef.current) return;
+    if (!car || !user || !pickupDate || !returnDate || !pickupTime) return;
+    if (booking || holdCreatedRef.current) return;
     if (isTooFarAdvance || needsBank || needsGdl) return;
     holdCreatedRef.current = true;
     async function createHold() {
       try {
         setLoading(true);
-        const hold = await createHoldBooking(car.id, pickupDate, returnDate);
+        const hold = await createHoldBooking(car.id, pickupDate, returnDate, pickupTime);
         // Back for a car they already hold: carry on where they left off
         if (hold.customer_name) {
           setCustomerInfo({
@@ -127,7 +138,7 @@ export default function Checkout() {
     createHold();
     // booking and holdCreatedRef guard against duplicate holds; isTooFarAdvance derives from returnDate
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [car, user, pickupDate, returnDate, needsBank, needsGdl]);
+  }, [car, user, pickupDate, returnDate, pickupTime, needsBank, needsGdl]);
 
   // Timer for hold expiry
   useEffect(() => {
@@ -159,6 +170,28 @@ export default function Checkout() {
         <Link to="/" className="text-violet-400 hover:underline mt-4 inline-block">
           {t('Back to fleet')}
         </Link>
+      </div>
+    );
+  }
+
+  // Older links (and "book again") have no pick-up time: choose it on the car page
+  if (!pickupTime) {
+    return (
+      <div className="page-container max-w-lg mx-auto text-center">
+        <div className="glass-card">
+          <p className="text-white font-medium mb-2">{t('Choose a pick-up time')}</p>
+          <p className="text-sm text-slate-400 mb-4">
+            {t(
+              'Pick the time you will collect the car. It is due back at the same time on the return day.'
+            )}
+          </p>
+          <Link
+            to={`${carPage}?pickup=${pickupDate}&return=${returnDate}`}
+            className="btn-primary inline-block"
+          >
+            {t('Choose a Pick-up Time')}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -461,7 +494,9 @@ export default function Checkout() {
                 {customerInfo?.notes && (
                   <div>
                     <p className="text-xs text-slate-500 mb-1">{t('Notes')}</p>
-                    <p className="text-sm text-slate-300 whitespace-pre-wrap break-words">{customerInfo.notes}</p>
+                    <p className="text-sm text-slate-300 whitespace-pre-wrap break-words">
+                      {customerInfo.notes}
+                    </p>
                   </div>
                 )}
                 <div className="border-t border-white/5 pt-4 flex gap-3">
@@ -733,11 +768,15 @@ export default function Checkout() {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-slate-400">{t('Pick-up')}</span>
-                <span className="text-white">{formatDate(pickupDate)}</span>
+                <span className="text-white">
+                  {formatDateAndTime(pickupDate, booking?.pickup_time || pickupTime)}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">{t('Return')}</span>
-                <span className="text-white">{formatDate(returnDate)}</span>
+                <span className="text-white">
+                  {formatDateAndTime(returnDate, booking?.return_time || pickupTime)}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">{t('Duration')}</span>

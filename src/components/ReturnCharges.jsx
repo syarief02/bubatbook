@@ -7,7 +7,7 @@ import { useToast } from './Toast';
 import ChargesEditor from './ChargesEditor';
 import { chargeLabel, chargesForSubmit, chargesTotal } from '../utils/charges';
 import { friendlyDbError } from '../utils/dbErrors';
-import { formatDate, formatDateTime, getTodayString } from '../utils/dates';
+import { formatDateAndTime, formatDateTime, getTodayString } from '../utils/dates';
 import { formatMYR } from '../utils/pricing';
 
 // Returning a car with charges, settling a held deposit, and what the
@@ -151,7 +151,7 @@ export function ReturnCarDialog({ booking, onClose, onDone }) {
             className="input-field !py-1.5 text-sm w-48"
           />
           <p className="text-xs text-slate-500 mt-1">
-            Booked return: {formatDate(booking.return_date)}
+            Booked return: {formatDateAndTime(booking.return_date, booking.return_time)}
           </p>
           {returnDate < booking.return_date && (
             <p className="text-xs text-amber-300 mt-1">

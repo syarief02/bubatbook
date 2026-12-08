@@ -21,8 +21,10 @@ import {
   Star,
   AlertCircle,
   Loader2,
+  Clock,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { PICKUP_TIMES, formatDate, formatTime } from '../utils/dates';
 
 export default function CarDetail() {
   const { id } = useParams();
@@ -37,6 +39,10 @@ export default function CarDetail() {
   const carId = car?.id;
   const [pickupDate, setPickupDate] = useState(searchParams.get('pickup') || '');
   const [returnDate, setReturnDate] = useState(searchParams.get('return') || '');
+  // Pick-up time; the car is due back at the same time (24-hour rental days)
+  const [pickupTime, setPickupTime] = useState(() =>
+    PICKUP_TIMES.includes(searchParams.get('time')) ? searchParams.get('time') : ''
+  );
   const [isAvailable, setIsAvailable] = useState(null);
   const [checkingAvailability, setCheckingAvailability] = useState(false);
   // Gallery photo being shown; back to the first one on another car's page
@@ -96,8 +102,8 @@ export default function CarDetail() {
   );
 
   function handleBookNow() {
-    if (!pickupDate || !returnDate || days <= 0 || tooLong || !isAvailable) return;
-    const checkoutUrl = `/checkout/${car.id}?pickup=${pickupDate}&return=${returnDate}`;
+    if (!pickupDate || !returnDate || !pickupTime || days <= 0 || tooLong || !isAvailable) return;
+    const checkoutUrl = `/checkout/${car.id}?pickup=${pickupDate}&return=${returnDate}&time=${pickupTime}`;
     if (!user) {
       navigate(`/login?returnTo=${encodeURIComponent(checkoutUrl)}`);
       return;
@@ -293,6 +299,34 @@ export default function CarDetail() {
                 className="mb-4"
               />
 
+              <div className="mb-4">
+                <label htmlFor="pickup-time" className="input-label flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-violet-400" />
+                  {t('Pick-up time')}
+                </label>
+                <select
+                  id="pickup-time"
+                  value={pickupTime}
+                  onChange={(e) => setPickupTime(e.target.value)}
+                  className="input-field"
+                >
+                  <option value="">{t('Choose a time')}</option>
+                  {PICKUP_TIMES.map((time) => (
+                    <option key={time} value={time}>
+                      {formatTime(time)}
+                    </option>
+                  ))}
+                </select>
+                {pickupTime && returnDate && days > 0 && (
+                  <p className="text-xs text-slate-500 mt-1.5">
+                    {t('Return by {{time}} on {{date}}. A rental day is 24 hours.', {
+                      time: formatTime(pickupTime),
+                      date: formatDate(returnDate),
+                    })}
+                  </p>
+                )}
+              </div>
+
               {car.requires_gdl && (
                 <div className="mb-4 flex items-start gap-2 px-3 py-2.5 rounded-xl bg-violet-500/10 border border-violet-500/20 text-xs text-violet-200">
                   <Truck className="w-4 h-4 shrink-0 mt-0.5 text-violet-400" />
@@ -352,6 +386,7 @@ export default function CarDetail() {
                     disabled={
                       !pickupDate ||
                       !returnDate ||
+                      !pickupTime ||
                       days <= 0 ||
                       tooLong ||
                       checkingAvailability ||
@@ -365,11 +400,13 @@ export default function CarDetail() {
                         ? t('Checking...')
                         : isAvailable === false
                           ? t('Not Available')
-                          : days > 0
-                            ? t('Book Now · Pay {{deposit}} Deposit', {
-                                deposit: formatMYR(deposit),
-                              })
-                            : t('Select Dates')}
+                          : days > 0 && !pickupTime
+                            ? t('Choose a Pick-up Time')
+                            : days > 0
+                              ? t('Book Now · Pay {{deposit}} Deposit', {
+                                  deposit: formatMYR(deposit),
+                                })
+                              : t('Select Dates')}
                   </button>
 
                   {!user && (

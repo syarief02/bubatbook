@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { supabase } from '../lib/supabase';
 import { formatMYR } from '../utils/pricing';
-import { formatDate } from '../utils/dates';
+import { bookingDuration, formatDate, formatDateAndTime, formatDurationMs } from '../utils/dates';
 import { compactPlate, documentTitle, formatPhone, realEmail } from '../utils/format';
 import { useCarContact } from '../hooks/useCars';
 import { chargeLabel } from '../utils/charges';
@@ -106,6 +106,10 @@ export default function Invoice() {
     1,
     Math.round((Date.parse(bookedReturn) - Date.parse(booking.pickup_date)) / 86400000)
   );
+  // With pick-up and return times the rental may be part days (1 hari 12 jam)
+  const timed = firstDateChange ? null : bookingDuration(booking);
+  const bookedLength =
+    timed && timed.days > 0 && !timed.whole ? formatDurationMs(timed) : `${bookedDays} hari`;
   const bookedPrice =
     Number(booking.total_price) - changes.reduce((sum, c) => sum + Number(c.amount || 0), 0);
   const bookedBase = bookedPrice + Number(booking.long_rental_discount || 0);
@@ -217,7 +221,8 @@ export default function Invoice() {
               <p className="text-xs text-gray-500">
                 Tempoh:{' '}
                 <span className="text-gray-800 font-medium">
-                  {formatDate(booking.pickup_date)} → {formatDate(booking.return_date)}
+                  {formatDateAndTime(booking.pickup_date, booking.pickup_time)} →{' '}
+                  {formatDateAndTime(booking.return_date, booking.return_time)}
                 </span>
               </p>
             </div>
@@ -252,9 +257,11 @@ export default function Invoice() {
                         : `${car?.brand} ${car?.model} (${car?.plate_number})`}
                     </p>
                   </td>
-                  <td className="py-3 text-center text-gray-600">{bookedDays} hari</td>
+                  <td className="py-3 text-center text-gray-600">{bookedLength}</td>
                   <td className="py-3 text-right text-gray-600">
-                    {formatMYR(Math.round((bookedBase / bookedDays) * 100) / 100)}
+                    {bookedLength === `${bookedDays} hari`
+                      ? formatMYR(Math.round((bookedBase / bookedDays) * 100) / 100)
+                      : '—'}
                   </td>
                   <td className="py-3 text-right font-medium text-gray-900">
                     {formatMYR(bookedBase)}

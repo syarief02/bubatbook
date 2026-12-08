@@ -11,7 +11,7 @@ import { uploadFileRobust } from '../../lib/uploadHelper';
 import { expireStaleHolds } from '../../hooks/useBookings';
 import { friendlyDbError } from '../../utils/dbErrors';
 import { useToast } from '../../components/Toast';
-import { formatDate, formatDateTime } from '../../utils/dates';
+import { formatDate, formatDateAndTime, formatDateTime } from '../../utils/dates';
 import { formatMYR } from '../../utils/pricing';
 import { maskSensitive } from '../../utils/format';
 import {
@@ -147,6 +147,9 @@ export default function AdminBookingDetail() {
   const [editingDates, setEditingDates] = useState(false);
   const [editPickup, setEditPickup] = useState('');
   const [editReturn, setEditReturn] = useState('');
+  // Times as HH:MM; '' = not set (the whole day counts as booked)
+  const [editPickupTime, setEditPickupTime] = useState('');
+  const [editReturnTime, setEditReturnTime] = useState('');
   const [reactivateReason, setReactivateReason] = useState('');
   const [showReactivate, setShowReactivate] = useState(false);
   // Mark Picked Up when the car went out before the agreement was signed
@@ -193,6 +196,8 @@ export default function AdminBookingDetail() {
         setBooking(bookingData);
         setEditPickup(bookingData.pickup_date);
         setEditReturn(bookingData.return_date);
+        setEditPickupTime(bookingData.pickup_time?.slice(0, 5) || '');
+        setEditReturnTime(bookingData.return_time?.slice(0, 5) || '');
 
         // Fetch docs, logs, and agreement in parallel
         try {
@@ -327,12 +332,17 @@ export default function AdminBookingDetail() {
       await expireStaleHolds();
       const { error } = await supabase
         .from('bubatrent_booking_bookings')
-        .update({ pickup_date: editPickup, return_date: editReturn })
+        .update({
+          pickup_date: editPickup,
+          return_date: editReturn,
+          pickup_time: editPickupTime || null,
+          return_time: editReturnTime || null,
+        })
         .eq('id', id);
       if (error) throw error;
       await reloadBooking();
       setEditingDates(false);
-      toast.success('Dates updated!');
+      toast.success('Dates and times updated');
     } catch (err) {
       toast.error(friendlyDbError(err));
     } finally {
@@ -825,14 +835,16 @@ export default function AdminBookingDetail() {
               <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider">
                 Rental Details
               </h3>
-              {!editingDates && ['HOLD', 'DEPOSIT_PAID', 'CONFIRMED'].includes(booking.status) && (
-                <button
-                  onClick={() => setEditingDates(true)}
-                  className="flex items-center gap-1 text-xs text-violet-400 hover:text-violet-300"
-                >
-                  <Edit3 className="w-3.5 h-3.5" /> Edit Dates
-                </button>
-              )}
+              {!editingDates &&
+                ['HOLD', 'DEPOSIT_PAID', 'CONFIRMED', 'PICKUP'].includes(booking.status) && (
+                  <button
+                    onClick={() => setEditingDates(true)}
+                    className="flex items-center gap-1 text-xs text-violet-400 hover:text-violet-300"
+                  >
+                    <Edit3 className="w-3.5 h-3.5" />{' '}
+                    {booking.status === 'PICKUP' ? 'Edit Times' : 'Edit Dates & Times'}
+                  </button>
+                )}
             </div>
             <div className="flex items-center gap-4 mb-4">
               {car?.image_url && (
@@ -860,27 +872,51 @@ export default function AdminBookingDetail() {
               <div>
                 <p className="text-xs text-slate-500 mb-1">Pick-up</p>
                 {editingDates ? (
-                  <input
-                    type="date"
-                    value={editPickup}
-                    onChange={(e) => setEditPickup(e.target.value)}
-                    className="input-field !py-1.5 text-sm"
-                  />
+                  <div className="space-y-1.5">
+                    <input
+                      type="date"
+                      value={editPickup}
+                      onChange={(e) => setEditPickup(e.target.value)}
+                      disabled={booking.status === 'PICKUP'}
+                      className="input-field !py-1.5 text-sm disabled:opacity-60"
+                    />
+                    <input
+                      type="time"
+                      value={editPickupTime}
+                      onChange={(e) => setEditPickupTime(e.target.value)}
+                      aria-label="Pick-up time"
+                      className="input-field !py-1.5 text-sm"
+                    />
+                  </div>
                 ) : (
-                  <p className="text-white">{formatDate(booking.pickup_date)}</p>
+                  <p className="text-white">
+                    {formatDateAndTime(booking.pickup_date, booking.pickup_time)}
+                  </p>
                 )}
               </div>
               <div>
                 <p className="text-xs text-slate-500 mb-1">Return</p>
                 {editingDates ? (
-                  <input
-                    type="date"
-                    value={editReturn}
-                    onChange={(e) => setEditReturn(e.target.value)}
-                    className="input-field !py-1.5 text-sm"
-                  />
+                  <div className="space-y-1.5">
+                    <input
+                      type="date"
+                      value={editReturn}
+                      onChange={(e) => setEditReturn(e.target.value)}
+                      disabled={booking.status === 'PICKUP'}
+                      className="input-field !py-1.5 text-sm disabled:opacity-60"
+                    />
+                    <input
+                      type="time"
+                      value={editReturnTime}
+                      onChange={(e) => setEditReturnTime(e.target.value)}
+                      aria-label="Return time"
+                      className="input-field !py-1.5 text-sm"
+                    />
+                  </div>
                 ) : (
-                  <p className="text-white">{formatDate(booking.return_date)}</p>
+                  <p className="text-white">
+                    {formatDateAndTime(booking.return_date, booking.return_time)}
+                  </p>
                 )}
               </div>
               <div>
@@ -892,6 +928,15 @@ export default function AdminBookingDetail() {
                 <p className="text-green-400 font-semibold">{formatMYR(booking.deposit_amount)}</p>
               </div>
             </div>
+            {editingDates && (
+              <p className="text-xs text-slate-500 mt-3">
+                {booking.status === 'PICKUP'
+                  ? 'The car is out: change the return date with Extend or End early below; times can change here.'
+                  : 'Leave a time empty if it is not known yet: the whole day then counts as booked.'}{' '}
+                With both times set, the car can go back and out again on the same day (e.g. back
+                2am, out 10am). The price doesn&apos;t change here; use Change price.
+              </p>
+            )}
             {editingDates && (
               <div className="flex gap-2 mt-4">
                 <button
@@ -906,6 +951,8 @@ export default function AdminBookingDetail() {
                     setEditingDates(false);
                     setEditPickup(booking.pickup_date);
                     setEditReturn(booking.return_date);
+                    setEditPickupTime(booking.pickup_time?.slice(0, 5) || '');
+                    setEditReturnTime(booking.return_time?.slice(0, 5) || '');
                   }}
                   className="btn-secondary !px-4 !py-2 text-sm flex items-center gap-1"
                 >

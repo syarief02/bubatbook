@@ -363,9 +363,9 @@ export default function UserManual() {
             The car page then greys out those days, and online checkout, the Counter and{' '}
             <B>Book for Customer</B> refuse them. At RM0 it adds nothing to Sales and gives no
             credit back when cancelled or deleted. Plans change: when the dates move, use{' '}
-            <B>Edit Dates</B> on the booking (7.9), and <B>Cancel</B> it if the trip is off so the
-            days open again. To take a car off the website with no end date (sold, long repair), set{' '}
-            <B>Available</B> to No in Cars instead (section 4).
+            <B>Edit Dates &amp; Times</B> on the booking (7.9), and <B>Cancel</B> it if the trip is
+            off so the days open again. To take a car off the website with no end date (sold, long
+            repair), set <B>Available</B> to No in Cars instead (section 4).
           </p>
           <Sub>Every day</Sub>
           <Steps>
@@ -1267,7 +1267,7 @@ export default function UserManual() {
             </li>
             <li>
               Moving the dates instead: free with 3 days&apos; notice, to dates within 1 month, if
-              the car is free. Use <B>Edit Dates</B> (7.9).
+              the car is free. Use <B>Edit Dates &amp; Times</B> (7.9).
             </li>
             <li>
               If <strong>you</strong> cancel (the car broke down, or you can&apos;t provide it), the
@@ -1283,11 +1283,37 @@ export default function UserManual() {
             released again by the 48-hour rule. Then verify the deposit as usual.
           </p>
 
-          <Sub>7.9 Changing dates</Sub>
+          <Sub>7.9 Changing dates and times</Sub>
           <p>
-            <B>Edit Dates</B> works while a booking is HOLD, DEPOSIT_PAID or CONFIRMED, and refuses
-            dates that overlap another booking for the same car.
+            <B>Edit Dates &amp; Times</B> works while a booking is HOLD, DEPOSIT_PAID or CONFIRMED,
+            and refuses dates that overlap another booking for the same car. Once the car is picked
+            up it becomes <B>Edit Times</B>: the dates are fixed (use Extend or End early), the
+            times can still change.
           </p>
+          <p className="mt-2">
+            <B>Times.</B> Each booking has a pick-up time and a return time (Malaysia time). Online
+            customers choose the pick-up time and their return time is the same. For bookings you
+            make, set them here when you know them. Leave a time empty if it isn&apos;t known: the
+            whole day then counts as booked, as before. With both times set:
+          </p>
+          <Bullets>
+            <li>
+              The car can go back and out again on the same day. For example, a rental back at 2am
+              on the 11th and the next one picked up at 10am on the 11th. Both the first
+              booking&apos;s return time and the next booking&apos;s pick-up time are needed, or the
+              site still treats the day as taken.
+            </li>
+            <li>
+              The rental is counted in hours. 2pm on the 9th to 2am on the 11th is{' '}
+              <B>1 hari 12 jam</B>, and the agreement shows the rent as &quot;RM340 untuk 1 hari 12
+              jam&quot; instead of a price per day. Whole days still show &quot;RM200/hari × 2
+              hari&quot;. The invoice does the same.
+            </li>
+            <li>
+              For a part day at a special price (for example RM220 for the day plus RM120 for half a
+              day), set the times here and the total with <B>Change price</B>.
+            </li>
+          </Bullets>
           <Note tone="warn">
             Edit Dates moves a booking and does not recalculate the price. To make a rental longer
             or shorter, use <B>Extend</B> or <B>End early</B> under <B>Change Rental</B> (7.14):
@@ -1480,7 +1506,7 @@ export default function UserManual() {
             </li>
             <li>
               To move a booking to other dates at the same price before pickup, use{' '}
-              <B>Edit Dates</B> (7.9) instead.
+              <B>Edit Dates &amp; Times</B> (7.9) instead.
             </li>
           </Bullets>
           <Note tone="info" title="Example: early return">
@@ -1960,12 +1986,17 @@ export default function UserManual() {
               rent2go.my/cars/vqb5567): photos, features, the price per day with the week and month
               prices or the packages, the deposit (30%, min RM100, or the car&apos;s fixed deposit),
               and a calendar with booked days greyed out. Once they pick dates it says{' '}
-              <B>Available for selected dates!</B> or <B>Not Available</B>, and the button shows the
-              deposit to pay. Not signed in or not verified: <B>Sign in to Book</B> or{' '}
-              <B>Verify Now</B> instead. <B>Chat on WhatsApp</B> messages the car&apos;s contact
-              (section 4), and <B>Rental terms (Terma &amp; Syarat)</B> opens rent2go.my/terms. Sent
-              on WhatsApp, Facebook or Telegram, the link shows the car&apos;s name, photo, plate
-              and price a day (the plate link and the older id link alike).
+              <B>Available for selected dates!</B> or <B>Not Available</B>. They also choose a{' '}
+              <B>Pick-up time</B> (every half hour, 7:00am to 11:00pm); the car is due back at the
+              same time on the return day, because a rental day is 24 hours. Until they choose one
+              the button says <B>Choose a Pick-up Time</B>, then it shows the deposit to pay. The
+              times show at checkout, on the agreement, the invoice and My Bookings. An older link
+              without a time asks them to choose one first. Not signed in or not verified:{' '}
+              <B>Sign in to Book</B> or <B>Verify Now</B> instead. <B>Chat on WhatsApp</B> messages
+              the car&apos;s contact (section 4), and <B>Rental terms (Terma &amp; Syarat)</B> opens
+              rent2go.my/terms. Sent on WhatsApp, Facebook or Telegram, the link shows the
+              car&apos;s name, photo, plate and price a day (the plate link and the older id link
+              alike).
             </li>
           </Bullets>
           <Sub>Booking and paying the deposit</Sub>
@@ -2124,7 +2155,7 @@ export default function UserManual() {
               ],
               [
                 '"Those dates overlap with another booking"',
-                'Another booking holds the car then. An unpaid online checkout (Hold) frees up within 24 hours; press Cancel on it in Bookings to free the car sooner.',
+                'Another booking holds the car then. If one rental ends and the next starts on the same day, set the first booking’s return time and the next booking’s pick-up time (7.9): with both times known the day can be shared. An unpaid online checkout (Hold) frees up within 24 hours; press Cancel on it in Bookings to free the car sooner.',
               ],
               [
                 'A customer asks which dates a car is free',
