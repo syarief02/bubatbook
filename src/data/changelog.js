@@ -25,6 +25,12 @@ export const CHANGELOG = [
       },
       {
         kind: 'data',
+        title: 'Records: engine endorsement for the NV200 W 9490 C',
+        text: 'The NV200 W 9490 C had its engine endorsement done at Puspakom and JPJ on 8 Dec through the MSR runner. The expense is on record with the JPJ vehicle record printout and the payment slip on the car’s History. The runner’s receipt will be added when it comes.',
+        link: '/admin/expenses',
+      },
+      {
+        kind: 'data',
         title: 'Toyota Veloz VQB 5567: 9 Dec booking re-priced for a day and a half',
         text: 'KkWana sent the final deal for the Veloz customer picking up at 2pm on Wed 9 Dec: one day plus a half day. The booking’s rent now matches it, so the agreement (not signed yet) shows the new total, and the rent is paid at pick-up. KkWana has the update and the agreement link; the return time is still to come.',
         link: '/admin/bookings/622a91bb-5187-4317-b6d6-854366545e06',
