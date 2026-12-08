@@ -13,7 +13,7 @@ import {
   changeText,
   depositDue,
   rentDue,
-  rentalChanges,
+  customerRentalChanges,
 } from '../utils/rent';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { useToast } from '../components/Toast';
@@ -105,7 +105,8 @@ export default function Invoice() {
   const workshopTotal = (key) => workshop.reduce((sum, w) => sum + Number(w[key] || 0), 0);
   // The rental as first booked, then each change (agreed price, extension,
   // early return, replacement car)
-  const changes = rentalChanges(booking);
+  // An agreed price isn't listed: the rental line shows the agreed rent
+  const changes = customerRentalChanges(booking);
   const firstDateChange = changes.find((c) => ['extension', 'early_return'].includes(c.kind));
   const bookedReturn = firstDateChange?.old_return || booking.return_date;
   const bookedDays = Math.max(

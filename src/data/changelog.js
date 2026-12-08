@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-09',
     items: [
       {
+        kind: 'rule',
+        title: 'Customers see only the agreed rent, never the earlier price',
+        text: 'A price changed with Change price (or an agreed price when booking for a customer) no longer shows the customer a "Rental change" line, the earlier price or the reason. The invoice’s rental line shows the agreed rent, and My Bookings and the agreement show only the rent as it stands. Extensions, early returns and replacement cars still show as before. The full history, with the earlier price and the reason, stays on the booking page for admins.',
+        link: '/admin/manual#bookings',
+      },
+      {
         kind: 'fixed',
         title: 'Invoices show clearly when only the deposit is paid',
         text: 'An invoice used to say PAYMENT VERIFIED as soon as the deposit was checked, so it looked fully paid. Now it is marked Paid in Full (green) or Not Fully Paid (red) under the invoice number. While anything is owed, the totals end with a red Balance Due, split into rent and deposit (a part-paid deposit counts too). The box at the bottom says Payment Not Complete, with the balance and, before pick-up, that it is due before the car is collected. Paid in Full appears only once the rent and deposit are both paid and no charges are owed.',

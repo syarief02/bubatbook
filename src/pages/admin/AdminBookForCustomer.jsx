@@ -570,7 +570,7 @@ export default function AdminBookForCustomer() {
               {agreed && (
                 <p className="text-xs text-amber-300">
                   Total {formatMYR(calcTotal())} ({formatMYR(calcTotal() - estimate.total)} on the
-                  normal price). The invoice shows the agreed price and the reason.
+                  normal price). The customer sees only the agreed price; the reason stays here.
                 </p>
               )}
             </div>

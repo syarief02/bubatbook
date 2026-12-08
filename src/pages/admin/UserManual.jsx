@@ -1456,13 +1456,16 @@ export default function UserManual() {
           <Sub>7.14 Changing a rental: price, extend, end early, replace car</Sub>
           <p>
             The <B>Change Rental</B> card on the booking page lists every change (the customer sees
-            them in My Bookings, on the invoice and on the agreement) and has four buttons:
+            extensions, early returns and replacement cars in My Bookings, on the invoice and on the
+            agreement; a price change only as the new rent) and has four buttons:
           </p>
           <Bullets>
             <li>
               <B>Change price</B> (Deposit Paid to Returned): a discount agreed with the customer,
-              or a correction. Any admin can do it, but a reason is required and it is shown to the
-              customer. If the customer already paid more than the new price, the difference goes to
+              or a correction. Any admin can do it, and a reason is required. The reason and the
+              earlier price stay on the admin pages only: the customer sees just the agreed rent, on
+              the invoice, the agreement and My Bookings, never what it was before (owner, 9 Dec
+              2026). If the customer already paid more than the new price, the difference goes to
               their credit; if the price goes up, the rest is to pay under <B>Full Payment</B>. The
               deposit doesn&apos;t change.
             </li>
@@ -1547,9 +1550,10 @@ export default function UserManual() {
             <li>
               Check the price and the <B>Deposit</B>. The price is days × the car&apos;s daily
               price, less the car&apos;s long-rental discount (section 4). For a price agreed with
-              the customer, enter the <B>Agreed price</B> and the <B>Reason</B>; the invoice shows
-              both. The deposit starts at the online rule (30% of the price, at least RM100); you
-              can change it, but not below RM100.
+              the customer, enter the <B>Agreed price</B> and the <B>Reason</B>; the customer sees
+              only the agreed price, the reason stays on the admin pages. The deposit starts at the
+              online rule (30% of the price, at least RM100); you can change it, but not below
+              RM100.
             </li>
             <li>
               If the customer has credit with your fleet, <B>Use the customer&apos;s credit</B> is
@@ -1717,11 +1721,12 @@ export default function UserManual() {
             <li>
               <B>Invoice</B>: available once the deposit or full payment is verified, from{' '}
               <B>View Invoice</B> on the booking page or <B>Invoice</B> in My Bookings. It lists the
-              rental as booked (with its long-rental discount), each change to it (agreed price with
-              the reason, extension, early return, replacement car), any rent given back to the
-              customer&apos;s credit, the refundable deposit, the amount paid, anything the customer
-              paid the workshop for us (and what it was taken off), and any charges after the rental
-              (what came off the deposit and what is still owed). Under the invoice number it says{' '}
+              rental at the agreed rent (with its long-rental discount), each change to it
+              (extension, early return, replacement car; a price change is not listed, the rental
+              line just shows the agreed rent), any rent given back to the customer&apos;s credit,
+              the refundable deposit, the amount paid, anything the customer paid the workshop for
+              us (and what it was taken off), and any charges after the rental (what came off the
+              deposit and what is still owed). Under the invoice number it says{' '}
               <B>Dibayar Penuh / Paid in Full</B> (green) or{' '}
               <B>Belum Dibayar Penuh / Not Fully Paid</B> (red). While anything is unpaid, the
               totals end with a red <B>Baki / Balance Due</B> (split into rent and deposit), and the

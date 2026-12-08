@@ -97,8 +97,8 @@ function PriceDialog({ booking, onClose, onDone }) {
     <Modal title="Change the rental price" onClose={onClose}>
       <div className="space-y-4 text-sm">
         <p className="text-slate-400">
-          For a price agreed with the customer, or a correction. The invoice shows the change and
-          the reason.
+          For a price agreed with the customer, or a correction. The customer sees only the new
+          rent; the earlier price and the reason stay on the admin pages.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>

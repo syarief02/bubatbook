@@ -17,7 +17,13 @@ import { formatDate, formatDateAndTime, formatDateTime } from '../utils/dates';
 import { formatMYR } from '../utils/pricing';
 import { chargeLabel } from '../utils/charges';
 import { workshopPayments, workshopSplit } from '../utils/workshop';
-import { changeText, rentDue, rentReceipts, rentalAmount, rentalChanges } from '../utils/rent';
+import {
+  changeText,
+  rentDue,
+  rentReceipts,
+  rentalAmount,
+  customerRentalChanges,
+} from '../utils/rent';
 import {
   CalendarDays,
   ExternalLink,
@@ -118,7 +124,7 @@ export default function MyBookings() {
               ['CONFIRMED', 'PICKUP'].includes(booking.status) &&
               !['verified', 'uploaded'].includes(booking.full_payment_status);
             const workshop = workshopPayments(booking);
-            const changes = rentalChanges(booking);
+            const changes = customerRentalChanges(booking);
             const rentPaid = Number(booking.rent_paid || 0);
             const fullPaymentPending = booking.full_payment_status === 'uploaded';
 

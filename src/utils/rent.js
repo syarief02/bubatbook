@@ -102,6 +102,16 @@ export function rentalChanges(booking) {
   );
 }
 
+/**
+ * The changes a customer sees (invoice, My Bookings, agreement): everything
+ * but agreed prices. A customer only ever sees the agreed rent, never the
+ * earlier price or the reason it changed (owner, 9 Dec 2026). Admin pages
+ * keep the full history.
+ */
+export function customerRentalChanges(booking) {
+  return rentalChanges(booking).filter((c) => c.kind !== 'price');
+}
+
 function daysBetween(from, to) {
   return Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
 }

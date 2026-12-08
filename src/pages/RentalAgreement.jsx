@@ -5,7 +5,12 @@ import { supabase } from '../lib/supabase';
 import { formatMYR } from '../utils/pricing';
 import { formatDate, formatDateAndTime, formatDateTime } from '../utils/dates';
 import { compactPlate, documentTitle, realEmail } from '../utils/format';
-import { RENTAL_CHANGES_SELECT, changeText, rentalChanges } from '../utils/rent';
+import {
+  RENTAL_CHANGES_SELECT,
+  changeText,
+  customerRentalChanges,
+  rentalChanges,
+} from '../utils/rent';
 import RentalAgreementForm from '../components/RentalAgreementForm';
 import { AgreementTerms } from '../components/AgreementTerms';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -187,7 +192,9 @@ export default function RentalAgreement() {
             </div>
           </div>
 
-          {/* Extensions, early return, replacement car agreed after signing */}
+          {/* Extensions, early return, replacement car or a new agreed price after
+              signing. An agreed price shows only as the rental now, never the
+              earlier price. */}
           {booking &&
             rentalChanges(booking).filter((c) => c.created_at > existingAgreement.agreed_at)
               .length > 0 && (
@@ -197,7 +204,7 @@ export default function RentalAgreement() {
                 </h2>
                 <p className="text-xs text-slate-500 mb-3">Changes after signing</p>
                 <ul className="text-sm text-slate-300 space-y-1 list-disc pl-5">
-                  {rentalChanges(booking)
+                  {customerRentalChanges(booking)
                     .filter((c) => c.created_at > existingAgreement.agreed_at)
                     .map((c) => (
                       <li key={c.id}>
