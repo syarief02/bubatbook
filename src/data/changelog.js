@@ -23,6 +23,12 @@ export const CHANGELOG = [
         text: 'An invoice used to say PAYMENT VERIFIED as soon as the deposit was checked, so it looked fully paid. Now it is marked Paid in Full (green) or Not Fully Paid (red) under the invoice number. While anything is owed, the totals end with a red Balance Due, split into rent and deposit (a part-paid deposit counts too). The box at the bottom says Payment Not Complete, with the balance and, before pick-up, that it is due before the car is collected. Paid in Full appears only once the rent and deposit are both paid and no charges are owed.',
         link: '/admin/manual#documents',
       },
+      {
+        kind: 'data',
+        title: 'Daihatsu Gran Max VEY 3830: 7 Dec rental returned',
+        text: 'The van came back around midnight on the night of 7 Dec, ahead of its 1pm due time on 8 Dec, and is now marked Returned. The deposit is on hold while the repair cost for the damage reported during the rental is worked out; settle it on the booking once that is decided.',
+        link: '/admin/bookings/341f851c-4edf-47b1-a33f-f476b3a3f083',
+      },
     ],
   },
   {
