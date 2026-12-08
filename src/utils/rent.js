@@ -18,6 +18,27 @@ export function rentDue(booking) {
 }
 
 /**
+ * Deposit still to pay: the deposit less its completed payments (a deposit
+ * payment includes any credit applied). A verified deposit with no payment
+ * recorded (older records) counts as paid in full; one not paid yet needs
+ * only the part not covered by credit. Nothing is due once the booking is
+ * returned, cancelled or expired. Needs bubatrent_booking_payments.
+ */
+export function depositDue(booking) {
+  if (['RETURNED', 'CANCELLED', 'EXPIRED'].includes(booking.status)) return 0;
+  const amount = Number(booking.deposit_amount || 0);
+  const payments = (booking.bubatrent_booking_payments || []).filter(
+    (p) => p.payment_type === 'deposit' && p.status === 'completed'
+  );
+  if (!payments.length) {
+    if (booking.deposit_status === 'verified') return 0;
+    return Math.max(amount - Number(booking.credit_applied || 0), 0);
+  }
+  const paid = payments.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+  return Math.max(amount - paid, 0);
+}
+
+/**
  * Every receipt for the rent, oldest first: one per rent payment that came
  * with a receipt (the first payment, then each extension's), then a receipt
  * sent but not checked yet. The booking itself keeps only the latest receipt

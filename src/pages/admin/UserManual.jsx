@@ -1721,11 +1721,17 @@ export default function UserManual() {
               the reason, extension, early return, replacement car), any rent given back to the
               customer&apos;s credit, the refundable deposit, the amount paid, anything the customer
               paid the workshop for us (and what it was taken off), and any charges after the rental
-              (what came off the deposit and what is still owed). The fleet name comes from Fleet
-              Settings; the phone number is the car&apos;s WhatsApp contact (section 4), the same
-              number its WhatsApp button opens. Under Bill To it prints the customer&apos;s name,
-              email and phone; a counter customer&apos;s placeholder login email (…@bubatrent.local)
-              is left out. <B>Print / Save PDF</B> makes a PDF named after the invoice, e.g.{' '}
+              (what came off the deposit and what is still owed). Under the invoice number it says{' '}
+              <B>Dibayar Penuh / Paid in Full</B> (green) or{' '}
+              <B>Belum Dibayar Penuh / Not Fully Paid</B> (red). While anything is unpaid, the
+              totals end with a red <B>Baki / Balance Due</B> (split into rent and deposit), and the
+              box at the bottom reads <B>Bayaran Belum Selesai / Payment Not Complete</B> with the
+              balance and, before pick-up, that it is due before the car is collected. A deposit on
+              its own is never shown as paid in full. The fleet name comes from Fleet Settings; the
+              phone number is the car&apos;s WhatsApp contact (section 4), the same number its
+              WhatsApp button opens. Under Bill To it prints the customer&apos;s name, email and
+              phone; a counter customer&apos;s placeholder login email (…@bubatrent.local) is left
+              out. <B>Print / Save PDF</B> makes a PDF named after the invoice, e.g.{' '}
               <i>Rent2Go Invoice INV-29CC0E1F VJC5290 Muhammad Ikram bin Roslan.pdf</i>. The Terms
               page saves as <i>Rent2Go Terms and Conditions.pdf</i>.
             </li>

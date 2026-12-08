@@ -8,7 +8,13 @@ import { compactPlate, documentTitle, formatPhone, realEmail } from '../utils/fo
 import { useCarContact } from '../hooks/useCars';
 import { chargeLabel } from '../utils/charges';
 import { workshopPayments } from '../utils/workshop';
-import { RENTAL_CHANGES_SELECT, changeText, rentalChanges } from '../utils/rent';
+import {
+  RENTAL_CHANGES_SELECT,
+  changeText,
+  depositDue,
+  rentDue,
+  rentalChanges,
+} from '../utils/rent';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { useToast } from '../components/Toast';
 import { Printer, ArrowLeft } from 'lucide-react';
@@ -132,6 +138,16 @@ export default function Invoice() {
   );
   const hasVerifiedPayment =
     booking.deposit_status === 'verified' || booking.full_payment_status === 'verified';
+  // What is still owed for the rent and deposit (charges after the rental are
+  // shown with the charges). A deposit alone is not payment in full.
+  const cancelled = ['CANCELLED', 'EXPIRED'].includes(booking.status);
+  const rentLeft = cancelled ? 0 : rentDue(booking);
+  const depositLeft = depositDue(booking);
+  const balanceDue = rentLeft + depositLeft;
+  const chargesOwed = Number(booking.amount_owed || 0);
+  const paidInFull = !cancelled && balanceDue === 0 && chargesOwed === 0;
+  const receiptInReview = booking.full_payment_status === 'uploaded';
+  const beforePickup = ['HOLD', 'DEPOSIT_PAID', 'PAID', 'CONFIRMED'].includes(booking.status);
 
   return (
     <div className="min-h-screen py-8 px-4">
@@ -188,6 +204,20 @@ export default function Invoice() {
               <p className="text-xs text-gray-400 mt-2">
                 Tarikh / Date: {new Date().toLocaleDateString('ms-MY')}
               </p>
+              {/* Paid or not, at a glance (also on the PDF) */}
+              {!cancelled && (
+                <p
+                  className={`inline-block mt-3 px-3 py-1 rounded-md border-2 text-xs font-bold uppercase tracking-wide ${
+                    paidInFull
+                      ? 'border-green-600 text-green-700 bg-green-50'
+                      : 'border-red-600 text-red-700 bg-red-50'
+                  }`}
+                >
+                  {paidInFull
+                    ? 'Dibayar Penuh / Paid in Full'
+                    : 'Belum Dibayar Penuh / Not Fully Paid'}
+                </p>
+              )}
             </div>
           </div>
 
@@ -358,6 +388,22 @@ export default function Invoice() {
                   </span>
                 </div>
               )}
+              {balanceDue > 0 && (
+                <div className="mt-2 rounded-lg bg-red-50 border border-red-200 px-3 py-2">
+                  <div className="flex justify-between text-base">
+                    <span className="font-bold text-red-700">BAKI / BALANCE DUE</span>
+                    <span className="font-bold text-red-700 text-lg">{formatMYR(balanceDue)}</span>
+                  </div>
+                  <p className="text-xs text-red-600 mt-0.5">
+                    {[
+                      rentLeft > 0 && `Sewa / Rent ${formatMYR(rentLeft)}`,
+                      depositLeft > 0 && `Deposit ${formatMYR(depositLeft)}`,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 
@@ -475,14 +521,42 @@ export default function Invoice() {
             </div>
           )}
 
-          {/* Payment Status Badge */}
-          {hasVerifiedPayment && (
+          {/* Payment Status Badge: paid in full, partly paid, or nothing yet */}
+          {hasVerifiedPayment && (paidInFull || cancelled) && (
             <div className="text-center p-4 rounded-xl bg-green-50 border border-green-200 mb-8">
               <p className="text-green-700 font-bold text-lg">
-                ✓ BAYARAN DISAHKAN / PAYMENT VERIFIED
+                {cancelled
+                  ? '✓ BAYARAN DISAHKAN / PAYMENT VERIFIED'
+                  : '✓ DIBAYAR PENUH / PAID IN FULL'}
               </p>
               <p className="text-green-600 text-xs mt-1">
                 Bayaran telah diterima dan disahkan oleh {companyName}.
+              </p>
+            </div>
+          )}
+
+          {hasVerifiedPayment && !paidInFull && !cancelled && (
+            <div className="text-center p-4 rounded-xl bg-red-50 border-2 border-red-300 mb-8">
+              <p className="text-red-700 font-bold text-lg">
+                ⚠ BAYARAN BELUM SELESAI / PAYMENT NOT COMPLETE
+              </p>
+              {balanceDue > 0 && (
+                <p className="text-red-700 text-sm font-semibold mt-1">
+                  Baki {formatMYR(balanceDue)} perlu dibayar
+                  {beforePickup ? ' sebelum kenderaan diambil' : ''}. / Balance of{' '}
+                  {formatMYR(balanceDue)} due{beforePickup ? ' before pick-up' : ''}.
+                </p>
+              )}
+              {chargesOwed > 0 && (
+                <p className="text-red-700 text-sm font-semibold mt-1">
+                  Caj selepas sewaan {formatMYR(chargesOwed)} belum dibayar. / Charges of{' '}
+                  {formatMYR(chargesOwed)} still due.
+                </p>
+              )}
+              <p className="text-red-600 text-xs mt-1">
+                Telah diterima / Received: {formatMYR(totalPaid)}
+                {receiptInReview &&
+                  ' · Resit bayaran sedang disemak / Payment receipt under review'}
               </p>
             </div>
           )}
