@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-09',
     items: [
       {
+        kind: 'data',
+        title: 'Toyota Veloz VQB 5567: 9 Dec rental picked up and paid in full',
+        text: 'The customer signed the agreement at the counter and took the car at 1pm, paying the rent in cash (a photo of the cash is attached as the receipt). The car is now due back by 1am on 11 Dec, still a day and a half, so the 7am rental that morning is not affected. The updated invoice, marked Paid in Full, went to the customer on WhatsApp.',
+        link: '/admin/bookings/622a91bb-5187-4317-b6d6-854366545e06',
+      },
+      {
         kind: 'rule',
         title: 'Customers see only the agreed rent, never the earlier price',
         text: 'A price changed with Change price (or an agreed price when booking for a customer) no longer shows the customer a "Rental change" line, the earlier price or the reason. The invoice’s rental line shows the agreed rent, and My Bookings and the agreement show only the rent as it stands. Extensions, early returns and replacement cars still show as before. The full history, with the earlier price and the reason, stays on the booking page for admins.',
