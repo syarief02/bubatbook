@@ -31,6 +31,18 @@ export const CHANGELOG = [
       },
       {
         kind: 'data',
+        title: 'Toyota Veloz VQB 5567: both December bookings complete, with times',
+        text: 'The 9 Dec rental now returns at 2am on 11 Dec, so its agreement and invoice show the agreed day and a half. The next rental, 11 Dec 7am to 13 Dec 7am, is confirmed for 2 days: the customer’s full name, IC and licence are on record and his agreement is ready to sign (his phone number is still to come). KkWana has the details to forward to him. The Alza booking on 27 Dec also has its 8pm pick-up and return times.',
+        link: '/admin/bookings/c3e8d7ce-ec88-458b-8ca9-555ba7a0e469',
+      },
+      {
+        kind: 'data',
+        title: 'Records: MSR invoice for the NV200 W 9490 C endorsement',
+        text: 'The runner’s invoice for the engine endorsement is now attached to the expense, next to the JPJ printout and the payment slip.',
+        link: '/admin/expenses',
+      },
+      {
+        kind: 'data',
         title: 'Daihatsu Gran Max VEY 3830: 7 Dec rental returned',
         text: 'The van came back around midnight on the night of 7 Dec, ahead of its 1pm due time on 8 Dec, and is now marked Returned. The deposit is on hold while the repair cost for the damage reported during the rental is worked out; settle it on the booking once that is decided.',
         link: '/admin/bookings/341f851c-4edf-47b1-a33f-f476b3a3f083',
