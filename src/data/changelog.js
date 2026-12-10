@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-11',
     items: [
       {
+        kind: 'data',
+        title: 'Toyota Veloz VQB 5567: 11 Dec rental picked up and paid in full',
+        text: "The customer picked the car up at Villaria at 7:22am on Fri 11 Dec and paid the RM400 rent plus the RM50 deposit balance by DuitNow QR (the bank screenshot is attached as the receipt). The booking is now On rent and fully paid, and the return time moved to 7:30am on Sun 13 Dec. His phone number is on his record, the booking and the signed agreement. The paid invoice and the agreement went to him and to KkWana on WhatsApp.",
+        link: '/admin/bookings/c3e8d7ce-ec88-458b-8ca9-555ba7a0e469',
+      },
+      {
         kind: 'new',
         title: 'Alternative number for a customer',
         text: 'A customer can now have a second WhatsApp on their record: another number, or a WhatsApp @username that hides their number. Add it in Customers with Edit Customer Details, and tick "Message them on the alternative number" when that is the chat to use (for example when their main number has disappearing messages on). It shows as Alt: next to their phone in Customers, on their bookings, in Counter and in Customer History, and the Customers search finds it. Only admins see it; agreements and invoices keep the main phone. See Customers in the User Manual.',
