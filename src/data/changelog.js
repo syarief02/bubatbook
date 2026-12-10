@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-10',
+    items: [
+      {
+        kind: 'data',
+        title: 'Perodua Alza PRE 4166: 10 Dec rental picked up and paid in full',
+        text: 'The customer paid the RM540 rent by DuitNow QR at the 10pm pick-up at Villaria (his slip is attached as the receipt), so the booking is now On rent and fully paid. The car is due back on Sun 13 Dec at 10pm. The updated invoice, marked Paid in Full, went to the customer on WhatsApp with the return details.',
+        link: '/admin/bookings/632704b1-a335-4170-9df1-46b75dc31ff1',
+      },
+    ],
+  },
+  {
     date: '2026-12-09',
     items: [
       {
