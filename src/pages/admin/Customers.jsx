@@ -12,6 +12,8 @@ import {
 } from '../../hooks/useAdmin';
 import AdminLayout from '../../components/AdminLayout';
 import WhatsAppPhone from '../../components/WhatsAppPhone';
+import AltPhone from '../../components/AltPhone';
+import { tidyAltPhone } from '../../utils/phoneUtils';
 import BookingStatusBadge from '../../components/BookingStatusBadge';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import EmptyState from '../../components/EmptyState';
@@ -363,6 +365,7 @@ export default function Customers() {
                         <WhatsAppPhone phone={customer.phone} iconClassName="w-3 h-3" />
                       </span>
                     )}
+                    {customer.alt_phone && <AltPhone profile={customer} iconClassName="w-3 h-3" />}
                   </div>
                 </div>
 
@@ -510,6 +513,11 @@ export default function Customers() {
                                 <p>
                                   <span className="text-slate-500">Phone:</span>{' '}
                                   <WhatsAppPhone phone={customer.phone} />
+                                </p>
+                              )}
+                              {customer.alt_phone && (
+                                <p>
+                                  <AltPhone profile={customer} />
                                 </p>
                               )}
                               <p>
@@ -800,6 +808,31 @@ export default function Customers() {
                                 className="input-field !py-1.5 text-xs"
                                 placeholder="Phone (e.g. +60191234567)"
                               />
+                              <input
+                                type="text"
+                                value={editForm.alt_phone || ''}
+                                onChange={(e) =>
+                                  setEditForm((f) => ({ ...f, alt_phone: e.target.value }))
+                                }
+                                className="input-field !py-1.5 text-xs"
+                                placeholder="Alternative number or WhatsApp @username (optional)"
+                              />
+                              {(editForm.alt_phone || '').trim() && (
+                                <label className="flex items-center gap-2 text-xs text-slate-400">
+                                  <input
+                                    type="checkbox"
+                                    checked={!!editForm.alt_phone_preferred}
+                                    onChange={(e) =>
+                                      setEditForm((f) => ({
+                                        ...f,
+                                        alt_phone_preferred: e.target.checked,
+                                      }))
+                                    }
+                                  />
+                                  Message them on the alternative number (e.g. disappearing messages
+                                  on the main one)
+                                </label>
+                              )}
                               <div>
                                 <label className="text-[10px] text-slate-500 mb-1 block">
                                   Licence Expiry
@@ -978,6 +1011,16 @@ export default function Customers() {
                                   // Categorize changes into sensitive vs non-sensitive
                                   if (editForm.phone && editForm.phone !== (customer.phone || ''))
                                     directUpdates.phone = editForm.phone;
+
+                                  // Alternative number: admins only, no approval step
+                                  const alt = tidyAltPhone(editForm.alt_phone);
+                                  if (alt.error) throw new Error(alt.error);
+                                  const altPreferred =
+                                    !!alt.value && !!editForm.alt_phone_preferred;
+                                  if (alt.value !== (customer.alt_phone || null))
+                                    directUpdates.alt_phone = alt.value;
+                                  if (altPreferred !== !!customer.alt_phone_preferred)
+                                    directUpdates.alt_phone_preferred = altPreferred;
 
                                   // Bank details: not an identity check, so no approval step
                                   const bankNow = bankForSave(editForm);
@@ -1237,6 +1280,8 @@ export default function Customers() {
                               setEditForm({
                                 ic_number: customer.ic_number || '',
                                 phone: customer.phone || '',
+                                alt_phone: customer.alt_phone || '',
+                                alt_phone_preferred: !!customer.alt_phone_preferred,
                                 licence_expiry: customer.licence_expiry || '',
                                 address_line1: customer.address_line1 || '',
                                 address_line2: customer.address_line2 || '',

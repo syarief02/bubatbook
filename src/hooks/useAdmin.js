@@ -375,7 +375,9 @@ export function useAdminCustomers(filters = {}) {
       // Search filter
       if (filters.search) {
         if (filters.search.trim()) {
-          query = query.or(ilikeAny(['display_name', 'username', 'phone'], filters.search));
+          query = query.or(
+            ilikeAny(['display_name', 'username', 'phone', 'alt_phone'], filters.search)
+          );
         }
       }
 

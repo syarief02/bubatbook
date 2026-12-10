@@ -6,6 +6,7 @@ import AdminLayout from '../../components/AdminLayout';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { SignedLink } from '../../components/SignedFile';
 import WhatsAppPhone from '../../components/WhatsAppPhone';
+import AltPhone from '../../components/AltPhone';
 import { useFleet } from '../../hooks/useFleet';
 import { supabase } from '../../lib/supabase';
 import { chargeLabel } from '../../utils/charges';
@@ -62,7 +63,7 @@ function useAllRentals(fleetId) {
       if (userIds.length) {
         const { data, error: pErr } = await supabase
           .from('bubatrent_booking_profiles')
-          .select('id, display_name, phone')
+          .select('id, display_name, phone, alt_phone, alt_phone_preferred')
           .in('id', userIds);
         if (pErr) throw pErr;
         profiles = data || [];
@@ -97,7 +98,10 @@ function groupCustomers(bookings, profiles) {
     const g = groups.get(key);
     g.bookings.push(b);
     if (name && !g.names.includes(name)) g.names.push(name);
-    if (b.user_id) g.userId = b.user_id;
+    if (b.user_id) {
+      g.userId = b.user_id;
+      if (profile) g.profile = profile;
+    }
   }
   return [...groups.values()].map((g) => {
     // Amounts are only ever this fleet's: other fleets' rentals come without them
@@ -154,6 +158,7 @@ export default function AdminCustomerHistory() {
         !q ||
         c.names.some((n) => n.toLowerCase().includes(q)) ||
         (qDigits.length >= 3 && (c.phone || '').replace(/\D/g, '').includes(qDigits)) ||
+        (c.profile?.alt_phone || '').toLowerCase().includes(q) ||
         c.cars.some((p) => p.toLowerCase().replace(/\s/g, '').includes(q.replace(/\s/g, '')))
     )
     .sort(SORTS[sort].fn);
@@ -279,6 +284,9 @@ export default function AdminCustomerHistory() {
                       {(c.phone || c.userId) && (
                         <p className="text-xs flex flex-wrap items-center gap-x-4 gap-y-1">
                           {c.phone && <WhatsAppPhone phone={c.phone} iconClassName="w-3 h-3" />}
+                          {c.profile?.alt_phone && (
+                            <AltPhone profile={c.profile} iconClassName="w-3 h-3" />
+                          )}
                           {c.userId && (
                             <Link
                               to={`/admin/customers?search=${encodeURIComponent(c.name || '')}`}

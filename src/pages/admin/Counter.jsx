@@ -20,6 +20,7 @@ import {
 import AdminLayout from '../../components/AdminLayout';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import WhatsAppPhone from '../../components/WhatsAppPhone';
+import AltPhone from '../../components/AltPhone';
 import { ReceiveDepositDialog } from '../../components/ReceiveDeposit';
 import { Modal, ReturnCarDialog } from '../../components/ReturnCharges';
 import { RentalChangesCard } from '../../components/RentalChanges';
@@ -921,8 +922,8 @@ function CustomerPicker({ value, onChange, mode }) {
     const [people, past] = await Promise.all([
       supabase
         .from('bubatrent_booking_profiles')
-        .select('id, display_name, phone, is_verified')
-        .or(ilikeAny(['display_name', 'phone', 'ic_number', 'username'], text))
+        .select('id, display_name, phone, alt_phone, alt_phone_preferred, is_verified')
+        .or(ilikeAny(['display_name', 'phone', 'alt_phone', 'ic_number', 'username'], text))
         .limit(6),
       supabase
         .from('bubatrent_booking_bookings')
@@ -944,6 +945,8 @@ function CustomerPicker({ value, onChange, mode }) {
         id: p.id,
         name: p.display_name,
         phone: p.phone,
+        alt_phone: p.alt_phone,
+        alt_phone_preferred: p.alt_phone_preferred,
         verified: p.is_verified,
       })),
       ...walkIns.slice(0, 6),
@@ -968,6 +971,11 @@ function CustomerPicker({ value, onChange, mode }) {
               <span>· no account</span>
             )}
           </p>
+          {value.alt_phone && (
+            <p className="text-xs mt-0.5">
+              <AltPhone profile={value} iconClassName="w-3 h-3" />
+            </p>
+          )}
           {mode === 'CONFIRMED' && !(value.id && value.verified) && (
             <p className="text-[11px] text-amber-300 mt-1">
               A new booking needs a verified account. Use On rent or Past rental, or verify them in

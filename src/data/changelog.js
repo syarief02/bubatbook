@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-11',
     items: [
       {
+        kind: 'new',
+        title: 'Alternative number for a customer',
+        text: 'A customer can now have a second WhatsApp on their record: another number, or a WhatsApp @username that hides their number. Add it in Customers with Edit Customer Details, and tick "Message them on the alternative number" when that is the chat to use (for example when their main number has disappearing messages on). It shows as Alt: next to their phone in Customers, on their bookings, in Counter and in Customer History, and the Customers search finds it. Only admins see it; agreements and invoices keep the main phone. See Customers in the User Manual.',
+        link: '/admin/customers',
+      },
+      {
         kind: 'data',
         title: 'Toyota Veloz VQB 5567: 9 Dec rental returned',
         text: 'The car came back at Villaria at 12:00am on Fri 11 Dec, an hour before its 1:00am return time, with no charges. The return dashboard photo (30,488 km, 769 km this rental) is in the booking\'s Records, and the customer got a return note on WhatsApp. The dashboard showed an oil maintenance warning, noted on the booking.',

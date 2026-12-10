@@ -36,6 +36,37 @@ export function whatsAppLink(raw) {
   return digits.length >= 9 ? `https://wa.me/${digits}` : null;
 }
 
+/** A WhatsApp username such as @mamaLong25 (shown instead of a hidden number). */
+export function isWhatsAppUsername(raw) {
+  return /^@[A-Za-z0-9._]{3,35}$/.test((raw || '').trim());
+}
+
+/**
+ * An admin's alternative number for a customer, tidied for saving: a WhatsApp
+ * @username as typed, or a phone number in +60 form. Returns { value } or
+ * { error }; an empty entry is { value: null }.
+ */
+export function tidyAltPhone(raw) {
+  const text = (raw || '').trim();
+  if (!text) return { value: null };
+  if (text.startsWith('@')) {
+    return isWhatsAppUsername(text)
+      ? { value: text }
+      : {
+          error:
+            'A WhatsApp username starts with @ and has 3 to 35 letters, numbers, dots or underscores.',
+        };
+  }
+  const phone = normalizePhone(text);
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 9 || digits.length > 15) {
+    return {
+      error: 'Enter the alternative number in full (e.g. 0191234567), or a WhatsApp @username.',
+    };
+  }
+  return { value: phone };
+}
+
 export function isValidMYPhone(normalized) {
   if (!normalized) return false;
   // Malaysian mobile: +60 1X-XXX XXXX (10-11 digits after +60)

@@ -770,7 +770,20 @@ export default function UserManual() {
             for you), plus <B>💰 Has Credit</B> for customers holding credit. Click a customer to
             open their details; each booking in their <B>Booking History</B> opens that booking, and
             one with a deposit on hold says so. A customer&apos;s phone number (in the list and in
-            their details) opens a WhatsApp chat with them.
+            their details) opens a WhatsApp chat with them. The search also finds their alternative
+            number.
+          </p>
+          <Sub>Alternative number</Sub>
+          <p>
+            Some customers use a second WhatsApp: another number, or a WhatsApp @username that hides
+            their number (for example when their main number has disappearing messages on, so what
+            you send there vanishes). Add it in <B>Edit Customer Details</B> under{' '}
+            <B>Alternative number or WhatsApp @username</B>, and tick{' '}
+            <B>Message them on the alternative number</B> if that is the chat to use. It shows as{' '}
+            <B>Alt:</B> next to their phone in Customers, on each of their bookings, in Counter and
+            in Customer History, with <B>Message here</B> when ticked. A number opens WhatsApp; a
+            @username is shown as text, so search it in WhatsApp. Only admins see and change it; the
+            agreement and invoice keep the main phone.
           </p>
           <Sub>Checking documents</Sub>
           <Steps>
@@ -845,9 +858,10 @@ export default function UserManual() {
           </p>
           <Sub>Editing a customer</Sub>
           <p>
-            <B>Edit Customer Details</B> changes the name, phone and bank account straight away
-            (every bank change is in the audit log, with the last 4 digits). The IC number, address,
-            licence and GDL expiry, and new IC, licence or GDL images are sensitive:
+            <B>Edit Customer Details</B> changes the name, phone, alternative number and bank
+            account straight away (every bank change is in the audit log, with the last 4 digits).
+            The IC number, address, licence and GDL expiry, and new IC, licence or GDL images are
+            sensitive:
           </p>
           <Bullets>
             <li>

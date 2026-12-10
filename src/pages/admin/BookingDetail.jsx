@@ -37,6 +37,7 @@ import {
 } from 'lucide-react';
 import { hasBankDetails } from '../../utils/banks';
 import WhatsAppPhone from '../../components/WhatsAppPhone';
+import AltPhone from '../../components/AltPhone';
 
 import { SignedLink, SignedImage } from '../../components/SignedFile';
 import { ChargesCard, ReturnCarDialog } from '../../components/ReturnCharges';
@@ -994,6 +995,12 @@ export default function AdminBookingDetail() {
                   <span className="text-slate-500">No phone</span>
                 )}
               </div>
+              {customerProfile?.alt_phone && (
+                <div className="flex items-center gap-2">
+                  <Phone className="w-4 h-4 text-violet-400" />
+                  <AltPhone profile={customerProfile} />
+                </div>
+              )}
               {booking.notes && (
                 <div className="flex items-start gap-2">
                   <FileText className="w-4 h-4 text-violet-400 mt-0.5" />
