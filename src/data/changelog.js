@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Gran Max VEY 3830: 4 Dec renter\'s deposit refunded',
+        text: 'The RM50 deposit from the 4 to 5 Dec rental was paid back to the customer by transfer. The transfer slip is in the booking\'s Records as a Deposit refund, the amount was taken off his rent2go credit, and he got a note with the slip on WhatsApp.',
+        link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
+      },
+      {
+        kind: 'data',
         title: 'Perodua Alza PRE 4166: 10 Dec rental picked up and paid in full',
         text: 'The customer paid the RM540 rent by DuitNow QR at the 10pm pick-up at Villaria (his slip is attached as the receipt), so the booking is now On rent and fully paid. The car is due back on Sun 13 Dec at 10pm. The updated invoice, marked Paid in Full, went to the customer on WhatsApp with the return details.',
         link: '/admin/bookings/632704b1-a335-4170-9df1-46b75dc31ff1',
