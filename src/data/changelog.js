@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-11',
+    items: [
+      {
+        kind: 'data',
+        title: 'Toyota Veloz VQB 5567: 9 Dec rental returned',
+        text: 'The car came back at Villaria at 12:00am on Fri 11 Dec, an hour before its 1:00am return time, with no charges. The return dashboard photo (30,488 km, 769 km this rental) is in the booking\'s Records, and the customer got a return note on WhatsApp. The dashboard showed an oil maintenance warning, noted on the booking.',
+        link: '/admin/bookings/622a91bb-5187-4317-b6d6-854366545e06',
+      },
+    ],
+  },
+  {
     date: '2026-12-10',
     items: [
       {
