@@ -19,8 +19,14 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Nissan NV200 WA 5202 F: rental moved to tonight, 10pm to 10pm',
+        text: "At the customer's request, the 1-day rental now starts at 10:00pm on Fri 11 Dec and ends at 10:00pm on Sat 12 Dec (it was 8:00am Sat 12 Dec to 8:00am Sun 13 Dec). The rent stays RM200 and the RM100 deposit is already in. The booking, the agreement he will sign and the invoice show the new times, and the updated invoice went to him on WhatsApp.",
+        link: '/admin/bookings/91688510-f8b0-44ce-8429-fc46d245d790',
+      },
+      {
+        kind: 'data',
         title: 'Toyota Veloz VQB 5567: 11 Dec rental picked up and paid in full',
-        text: "The customer picked the car up at Villaria at 7:22am on Fri 11 Dec and paid the RM400 rent plus the RM50 deposit balance by DuitNow QR (the bank screenshot is attached as the receipt). The booking is now On rent and fully paid, and the return time moved to 7:30am on Sun 13 Dec. His phone number is on his record, the booking and the signed agreement. The paid invoice and the agreement went to him and to KkWana on WhatsApp.",
+        text: 'The customer picked the car up at Villaria at 7:22am on Fri 11 Dec and paid the RM400 rent plus the RM50 deposit balance by DuitNow QR (the bank screenshot is attached as the receipt). The booking is now On rent and fully paid, and the return time moved to 7:30am on Sun 13 Dec. His phone number is on his record, the booking and the signed agreement. The paid invoice and the agreement went to him and to KkWana on WhatsApp.',
         link: '/admin/bookings/c3e8d7ce-ec88-458b-8ca9-555ba7a0e469',
       },
       {
@@ -32,7 +38,7 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Toyota Veloz VQB 5567: 9 Dec rental returned',
-        text: 'The car came back at Villaria at 12:00am on Fri 11 Dec, an hour before its 1:00am return time, with no charges. The return dashboard photo (30,488 km, 769 km this rental) is in the booking\'s Records, and the customer got a return note on WhatsApp. The dashboard showed an oil maintenance warning, noted on the booking.',
+        text: "The car came back at Villaria at 12:00am on Fri 11 Dec, an hour before its 1:00am return time, with no charges. The return dashboard photo (30,488 km, 769 km this rental) is in the booking's Records, and the customer got a return note on WhatsApp. The dashboard showed an oil maintenance warning, noted on the booking.",
         link: '/admin/bookings/622a91bb-5187-4317-b6d6-854366545e06',
       },
     ],
@@ -42,8 +48,8 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
-        title: 'Gran Max VEY 3830: 4 Dec renter\'s deposit refunded',
-        text: 'The RM50 deposit from the 4 to 5 Dec rental was paid back to the customer by transfer. The transfer slip is in the booking\'s Records as a Deposit refund, the amount was taken off his rent2go credit, and he got a note with the slip on WhatsApp.',
+        title: "Gran Max VEY 3830: 4 Dec renter's deposit refunded",
+        text: "The RM50 deposit from the 4 to 5 Dec rental was paid back to the customer by transfer. The transfer slip is in the booking's Records as a Deposit refund, the amount was taken off his rent2go credit, and he got a note with the slip on WhatsApp.",
         link: '/admin/bookings/95a05d84-0f82-417b-83ef-f0c7268709a0',
       },
       {
