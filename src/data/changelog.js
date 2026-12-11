@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Nissan NV200 WA 5202 F: picked up tonight and paid in full',
+        text: 'The customer took the van at Villaria at 10:40pm on Fri 11 Dec and paid the RM200 rent by DuitNow QR (the slip is attached as the receipt). He signed the agreement in person at 10:38pm. The booking is now On rent and fully paid, due back before 11:00pm on Sat 12 Dec, with the booking and agreement times set to match. The handover photo and the dashboard (173,757 km) are in Records. The paid invoice, the signed agreement and the return details went to him on WhatsApp.',
+        link: '/admin/bookings/91688510-f8b0-44ce-8429-fc46d245d790',
+      },
+      {
+        kind: 'data',
         title: 'Gran Max VEY 3830: RM250 dent repair charged to the 7 Dec renter',
         text: 'The dent from the 7 to 8 Dec rental is on the booking as a Damage charge of RM250, to be paid by transfer. Nothing was taken from his RM100 deposit, which stays on hold. The invoice with the charge and the transfer details went to him on WhatsApp. Record his payment on the booking when the slip comes in.',
         link: '/admin/bookings/341f851c-4edf-47b1-a33f-f476b3a3f083',
