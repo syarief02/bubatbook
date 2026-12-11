@@ -53,8 +53,12 @@ export const CAR_GALLERIES = {
     '/cars/pre4166/2.jpg',
     '/cars/pre4166/3.jpg',
     '/cars/pre4166/4.jpg',
+    '/cars/pre4166/7.jpg',
     '/cars/pre4166/5.jpg',
-    '/cars/pre4166/6.jpg',
+    '/cars/pre4166/8.jpg',
+    '/cars/pre4166/9.jpg',
+    '/cars/pre4166/10.jpg',
+    '/cars/pre4166/11.jpg',
   ],
   'VEY 3830': [
     '/cars/vey3830/1.jpg',

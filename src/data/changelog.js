@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Perodua Alza PRE 4166: new inside photos',
+        text: "The Alza's page now has 10 photos. The four outside photos stay first. Five new ones from 10 Dec show the dashboard, the front passenger side, the second row, the third row and the boot with the third row folded. The old night photo of the boot was taken out.",
+        link: '/cars/pre4166',
+      },
+      {
+        kind: 'data',
         title: 'Nissan NV200 WA 5202 F: picked up tonight and paid in full',
         text: 'The customer took the van at Villaria at 10:40pm on Fri 11 Dec and paid the RM200 rent by DuitNow QR (the slip is attached as the receipt). He signed the agreement in person at 10:38pm. The booking is now On rent and fully paid, due back before 11:00pm on Sat 12 Dec, with the booking and agreement times set to match. The handover photo and the dashboard (173,757 km) are in Records. The paid invoice, the signed agreement and the return details went to him on WhatsApp.',
         link: '/admin/bookings/91688510-f8b0-44ce-8429-fc46d245d790',
