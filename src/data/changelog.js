@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Gran Max VEY 3830: RM250 dent repair charged to the 7 Dec renter',
+        text: 'The dent from the 7 to 8 Dec rental is on the booking as a Damage charge of RM250, to be paid by transfer. Nothing was taken from his RM100 deposit, which stays on hold. The invoice with the charge and the transfer details went to him on WhatsApp. Record his payment on the booking when the slip comes in.',
+        link: '/admin/bookings/341f851c-4edf-47b1-a33f-f476b3a3f083',
+      },
+      {
+        kind: 'data',
         title: 'Nissan NV200 WA 5202 F: rental moved to tonight, 10pm to 10pm',
         text: "At the customer's request, the 1-day rental now starts at 10:00pm on Fri 11 Dec and ends at 10:00pm on Sat 12 Dec (it was 8:00am Sat 12 Dec to 8:00am Sun 13 Dec). The rent stays RM200 and the RM100 deposit is already in. The booking, the agreement he will sign and the invoice show the new times, and the updated invoice went to him on WhatsApp.",
         link: '/admin/bookings/91688510-f8b0-44ce-8429-fc46d245d790',
