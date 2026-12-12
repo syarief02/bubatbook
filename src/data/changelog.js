@@ -23,6 +23,11 @@ export const CHANGELOG = [
         text: 'The customer on rent since Fri 11 Dec asked to keep the Veloz until late Sunday. The owner agreed RM150 for the extra time, so the return is now 12:00am on Mon 14 Dec instead of 7:30am Sun 13 Dec. The booking shows the extension: rent RM550, RM400 paid, RM150 to pay. The invoice and agreement list it under the changes, and the car stays blocked until the new return.',
         link: '/admin/bookings/c3e8d7ce-ec88-458b-8ca9-555ba7a0e469',
       },
+      {
+        kind: 'improved',
+        title: 'Agreement: the new return shows its time after a change',
+        text: 'When a rental is extended or ended early after the agreement is signed, the line under "Changes after signing" now gives the new return with its time, for example "Return now 14 Dec 2026, 12:00am", not only the date.',
+      },
     ],
   },
   {

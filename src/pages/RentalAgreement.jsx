@@ -215,8 +215,8 @@ export default function RentalAgreement() {
                     ))}
                 </ul>
                 <p className="text-xs text-slate-500 mt-3">
-                  Return date now {formatDate(booking.return_date)}, rental now{' '}
-                  {formatMYR(booking.total_price)}. The terms above still apply.
+                  Return now {formatDateAndTime(booking.return_date, booking.return_time)}, rental
+                  now {formatMYR(booking.total_price)}. The terms above still apply.
                 </p>
               </div>
             )}
