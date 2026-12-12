@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-13',
+    items: [
+      {
+        kind: 'data',
+        title: 'Nissan NV200 WA 5202 F: returned, deposit on hold until the check',
+        text: 'The customer returned the van at Villaria at 12:30am on Sun 13 Dec, 1.5 hours after the 11:00pm return time. The owner did not charge for the late time. The booking is now Returned with the RM100 deposit on hold until the owner has checked the van. The handback photo is in Records.',
+        link: '/admin/bookings/91688510-f8b0-44ce-8429-fc46d245d790',
+      },
+    ],
+  },
+  {
     date: '2026-12-12',
     items: [
       {
