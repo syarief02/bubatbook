@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-14',
     items: [
       {
+        kind: 'fixed',
+        title: 'Nissan NV200 VEY 3516: monthly payments matched to the right months',
+        text: "The payment received on 4 Dec was for the 9 Oct – 13 Nov month, not 13 Nov – 14 Dec: it was posted under that month in the Van Sewa group. It has moved to the October booking with its slip and the owner's bank screenshot. The payment received on 13 Dec, posted under the 13 Nov – 14 Dec month, is now recorded on that booking with its own slip and screenshot. Both months now show as paid; July to September are still open.",
+        link: '/admin/bookings/fe75ccc9-dc75-4db6-bf7a-aba34f3728b0',
+      },
+      {
         kind: 'data',
         title: 'Toyota Veloz VQB 5567: extension paid, returned, deposit on hold',
         text: "The customer paid the RM150 extension on Sun 13 Dec (the owner's bank screenshot is the receipt), so the RM550 rental is paid in full. He returned the Veloz at 1:50am on Mon 14 Dec after heavy rain and traffic from Johor Bahru; the owner did not charge for the late time. The booking is Returned with the RM100 deposit on hold until the owner has checked the car. The return dashboard (32,126 km, oil warning still on) is in Records.",
