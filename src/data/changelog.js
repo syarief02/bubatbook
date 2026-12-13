@@ -15,6 +15,23 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-14',
+    items: [
+      {
+        kind: 'data',
+        title: 'Toyota Veloz VQB 5567: extension paid, returned, deposit on hold',
+        text: "The customer paid the RM150 extension on Sun 13 Dec (the owner's bank screenshot is the receipt), so the RM550 rental is paid in full. He returned the Veloz at 1:50am on Mon 14 Dec after heavy rain and traffic from Johor Bahru; the owner did not charge for the late time. The booking is Returned with the RM100 deposit on hold until the owner has checked the car. The return dashboard (32,126 km, oil warning still on) is in Records.",
+        link: '/admin/bookings/c3e8d7ce-ec88-458b-8ca9-555ba7a0e469',
+      },
+      {
+        kind: 'data',
+        title: 'Perodua Alza PRE 4166: returned on time, deposit on hold',
+        text: "The customer returned the Alza at Villaria at 10:00pm on Sun 13 Dec, on time, and left the key in the owner's postbox. The booking is Returned with the RM162 deposit on hold until the owner has checked the car. The return dashboard (94,882 km) is in Records.",
+        link: '/admin/bookings/632704b1-a335-4170-9df1-46b75dc31ff1',
+      },
+    ],
+  },
+  {
     date: '2026-12-13',
     items: [
       {
