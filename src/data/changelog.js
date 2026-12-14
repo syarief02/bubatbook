@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2026-12-14',
     items: [
       {
+        kind: 'data',
+        title: 'NV200 WA 5202 F: service and oil seal recorded',
+        text: 'The NV200 WA 5202 F’s service at its workshop is on its Expenses, with the invoice and payment slip: engine oil and oil filter, gear oil, and a new drive shaft oil seal for a leak. The engine oil sticker in the van shows the service at 173,751 km on 9 Dec, next change at 178,751 km.',
+        link: '/admin/expenses',
+      },
+      {
         kind: 'fixed',
         title: 'Nissan NV200 VEY 3516: monthly payments matched to the right months',
         text: "The payment received on 4 Dec was for the 9 Oct – 13 Nov month, not 13 Nov – 14 Dec: it was posted under that month in the Van Sewa group. It has moved to the October booking with its slip and the owner's bank screenshot. The payment received on 13 Dec, posted under the 13 Nov – 14 Dec month, is now recorded on that booking with its own slip and screenshot. Both months now show as paid; July to September are still open.",
