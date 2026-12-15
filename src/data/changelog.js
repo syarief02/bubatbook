@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-15',
+    items: [
+      {
+        kind: 'data',
+        title: 'Perodua Alza PRE 4166: booked for 22–27 Jul 2027',
+        text: "KkWana's customer has the Alza from Thu 22 Jul to Tue 27 Jul 2027, back before 6pm. The RM360 deposit he paid on 2 Oct 2026 is recorded as received, with the bank statement line as the receipt. The rent is the site rate for now, until KkWana's price and the pick-up time come in. He is added as a walk-in customer with his IC and licence, so he can sign the agreement online.",
+        link: '/admin/bookings/dd1e5def-6d73-4c2a-80a0-951b1bb9d986',
+      },
+    ],
+  },
+  {
     date: '2026-12-14',
     items: [
       {
