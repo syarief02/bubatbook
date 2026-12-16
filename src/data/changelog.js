@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Records: new air-con compressor for the NV200 W 9490 C',
+        text: 'The NV200 W 9490 C had its air-con compressor and condenser replaced on 16 Dec at the same air-con shop that repaired it in November, with the whole system and its piping flushed. The expense is on record with the bill, the payment slip and the workshop’s photos, and shows on the car’s history.',
+        link: '/admin/expenses',
+      },
+      {
+        kind: 'data',
         title: 'Perodua Alza PRE 4166: booked for 18–19 Dec',
         text: "KkWana's customer has the Alza for one day, from Fri 18 Dec, 8am, to Sat 19 Dec, 8am. The rent is RM200, KkWana's price, and the RM100 deposit is still to be paid. He is added as a walk-in customer with his IC, licence and phone, so he can sign the agreement online.",
         link: '/admin/bookings/507fadb9-cee4-48a1-a183-989b7d300e58',
