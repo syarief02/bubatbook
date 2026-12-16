@@ -20,13 +20,13 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Perodua Alza PRE 4166: booked for 18–19 Dec',
-        text: "KkWana's customer has the Alza for one day, from Fri 18 Dec, 8am, to Sat 19 Dec. The rent is RM180 for now, until KkWana confirms her price, and the RM100 deposit is still to be paid. He is added as a walk-in customer with his IC and licence. His phone number is still to come.",
+        text: "KkWana's customer has the Alza for one day, from Fri 18 Dec, 8am, to Sat 19 Dec, 8am. The rent is RM200, KkWana's price, and the RM100 deposit is still to be paid. He is added as a walk-in customer with his IC, licence and phone, so he can sign the agreement online.",
         link: '/admin/bookings/507fadb9-cee4-48a1-a183-989b7d300e58',
       },
       {
-        kind: 'data',
-        title: 'Perodua Alza PRE 4166, 22–27 Jul 2027: deposit recorded',
-        text: 'The July 2027 Alza booking now shows his RM100 deposit. It is from his earlier Veloz rental in January and is held by KkWana, with that rental’s agreement attached as proof.',
+        kind: 'fixed',
+        title: 'Perodua Alza PRE 4166: Sharulmiza’s booking moved to 22–27 Dec 2026',
+        text: 'This booking was entered for 22–27 July 2027, but the customer meant December: he picks up on the night of Tue 22 Dec and returns by 1pm on Sun 27 Dec, before the next customer collects the Alza at 8pm. The booking also now shows his RM100 deposit, which KkWana holds from his Veloz rental in January, with that rental’s agreement attached as proof.',
         link: '/admin/bookings/dd1e5def-6d73-4c2a-80a0-951b1bb9d986',
       },
     ],
