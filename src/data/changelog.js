@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Gran Max VEY 3830: dent repair now taken from the deposit, RM150 left to pay',
+        text: 'The 7 Dec renter’s RM100 deposit, which was on hold, now goes towards the RM250 dent repair, so RM150 is left to pay and no deposit comes back. On the booking the deposit is settled with the same Damage charge, now showing RM100 from the deposit. The updated invoice went to KkWana on WhatsApp for the customer. Record his RM150 payment on the booking when the slip comes in.',
+        link: '/admin/bookings/341f851c-4edf-47b1-a33f-f476b3a3f083',
+      },
+      {
+        kind: 'data',
         title: 'Toyota Vellfire VJC 5290: booked for 8–15 Jan 2027',
         text: "KkWana's customer has the Vellfire for 7 days, from Fri 8 Jan to Fri 15 Jan 2027, at KkWana's price of RM290 a day. The deposit and the pick-up and return times are still to come. He is added as a walk-in customer with his IC, licence and phone. He already signed up with Google, so the site will ask him for his IC once to link the two, then he can sign the agreement online.",
         link: '/admin/bookings/6544f2bc-70f2-406c-9feb-5e4882dac615',
