@@ -49,7 +49,7 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Perodua Alza PRE 4166: booked for 18–19 Dec',
-        text: "KkWana's customer has the Alza for one day, from Fri 18 Dec, 8am, to Sat 19 Dec, 8am. The rent is RM200, KkWana's price, and the RM100 deposit is still to be paid. He is added as a walk-in customer with his IC, licence and phone, so he can sign the agreement online.",
+        text: "KkWana's customer has the Alza for one day, from Fri 18 Dec, 8am, to Sat 19 Dec, 8am. The rent is RM200, KkWana's price. He has paid RM50 of the RM100 deposit by DuitNow QR on 16 Dec, with the slip on the booking; the other RM50 is collected at pick-up, so the booking shows RM50 deposit still to pay. He is added as a walk-in customer with his IC, licence and phone, so he can sign the agreement online.",
         link: '/admin/bookings/507fadb9-cee4-48a1-a183-989b7d300e58',
       },
       {
