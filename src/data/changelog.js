@@ -19,8 +19,8 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
-        title: 'Records: new rear left tyre for the Alza PRE 4166',
-        text: 'The Perodua Alza PRE 4166 had its rear left tyre replaced on 17 Dec. The expense is on record with the payment slip and shows on the car’s history.',
+        title: 'Records: rear tyre replaced and front tyre plugged on the Alza PRE 4166',
+        text: 'The Perodua Alza PRE 4166 had its rear left tyre replaced and its front left tyre plugged (cacing tampal) after a puncture on 17 Dec. The expense is on record with the payment slip and shows on the car’s history.',
         link: '/admin/expenses',
       },
     ],
