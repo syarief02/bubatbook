@@ -185,7 +185,7 @@ export default function Invoice() {
         {/* Invoice Content */}
         <div className="bg-white text-gray-900 rounded-2xl shadow-xl p-8 sm:p-10 print:rounded-none print:shadow-none print:p-0">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-8 pb-6 border-b-2 border-gray-200">
+          <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-8 print:mb-4 pb-6 print:pb-4 border-b-2 border-gray-200">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">{companyName}</h1>
               {/* The fleet's own registration and address, when known */}
@@ -227,7 +227,7 @@ export default function Invoice() {
           </div>
 
           {/* Customer Info */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8 print:mb-4">
             <div>
               <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                 Bil Kepada / Bill To
@@ -264,7 +264,7 @@ export default function Invoice() {
           </div>
 
           {/* Line Items Table */}
-          <div className="mb-8">
+          <div className="mb-8 print:mb-4">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b-2 border-gray-200">
@@ -353,7 +353,7 @@ export default function Invoice() {
           </div>
 
           {/* Totals */}
-          <div className="flex justify-end mb-8">
+          <div className="flex justify-end mb-8 print:mb-4">
             <div className="w-full sm:w-72 space-y-2">
               <div className="flex justify-between text-sm">
                 <span className="text-gray-500">Jumlah Sewa / Subtotal</span>
@@ -414,7 +414,7 @@ export default function Invoice() {
 
           {/* Repairs the customer paid the workshop for, on our behalf */}
           {workshop.length > 0 && (
-            <div className="mb-8">
+            <div className="mb-8 print:mb-4">
               <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                 Dibayar kepada Bengkel bagi Pihak Kami / Paid to the Workshop on Our Behalf
               </p>
@@ -464,7 +464,7 @@ export default function Invoice() {
 
           {/* Charges after the rental (late return, cleaning, fuel, damage) */}
           {charges.length > 0 && (
-            <div className="mb-8">
+            <div className="mb-8 print:mb-4">
               <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                 Caj Selepas Sewaan / Charges After the Rental
               </p>
@@ -528,7 +528,7 @@ export default function Invoice() {
 
           {/* Where to pay: the fleet's bank account, the reference and its DuitNow QR */}
           {account && (
-            <div className="mb-8 rounded-xl border border-gray-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 break-inside-avoid">
+            <div className="mb-8 print:mb-4 rounded-xl border border-gray-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 break-inside-avoid">
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                   Maklumat Bayaran / Payment Details
@@ -560,7 +560,7 @@ export default function Invoice() {
                 <img
                   src={account.qr}
                   alt={`DuitNow QR ${account.holder}`}
-                  className="shrink-0 h-40 w-auto self-center"
+                  className="shrink-0 h-40 print:h-32 w-auto self-center"
                 />
               )}
             </div>
@@ -568,7 +568,7 @@ export default function Invoice() {
 
           {/* Payment Status Badge: paid in full, partly paid, or nothing yet */}
           {hasVerifiedPayment && (paidInFull || cancelled) && (
-            <div className="text-center p-4 rounded-xl bg-green-50 border border-green-200 mb-8">
+            <div className="text-center p-4 rounded-xl bg-green-50 border border-green-200 mb-8 print:mb-4">
               <p className="text-green-700 font-bold text-lg">
                 {cancelled
                   ? '✓ BAYARAN DISAHKAN / PAYMENT VERIFIED'
@@ -581,7 +581,7 @@ export default function Invoice() {
           )}
 
           {hasVerifiedPayment && !paidInFull && !cancelled && (
-            <div className="text-center p-4 rounded-xl bg-red-50 border-2 border-red-300 mb-8">
+            <div className="text-center p-4 rounded-xl bg-red-50 border-2 border-red-300 mb-8 print:mb-4">
               <p className="text-red-700 font-bold text-lg">
                 ⚠ BAYARAN BELUM SELESAI / PAYMENT NOT COMPLETE
               </p>
@@ -607,7 +607,7 @@ export default function Invoice() {
           )}
 
           {!hasVerifiedPayment && (
-            <div className="text-center p-4 rounded-xl bg-amber-50 border border-amber-200 mb-8">
+            <div className="text-center p-4 rounded-xl bg-amber-50 border border-amber-200 mb-8 print:mb-4">
               <p className="text-amber-700 font-bold">
                 ⏳ MENUNGGU PENGESAHAN / PENDING VERIFICATION
               </p>
@@ -618,7 +618,7 @@ export default function Invoice() {
           )}
 
           {/* Footer */}
-          <div className="border-t border-gray-200 pt-6 text-center text-xs text-gray-400">
+          <div className="border-t border-gray-200 pt-6 print:pt-3 text-center text-xs text-gray-400">
             <p className="font-medium text-gray-500 mb-1">
               Terima kasih kerana memilih {companyName}!
             </p>
