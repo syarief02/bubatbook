@@ -15,6 +15,23 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-18',
+    items: [
+      {
+        kind: 'data',
+        title: 'Perodua Alza PRE 4166: 18–19 Dec rental fully paid and picked up',
+        text: 'The rent and the rest of the deposit were paid at pick-up on 18 Dec and are on the booking with the payment slip, along with the mileage from the dashboard photo. The booking is marked Picked Up. The signed agreement and the paid invoice went to the customer and KkWana on WhatsApp. Return is Sat 19 Dec, 8:00am.',
+        link: '/admin/bookings/507fadb9-cee4-48a1-a183-989b7d300e58',
+      },
+      {
+        kind: 'data',
+        title: 'Toyota Vellfire VJC 5290: deposit for 8–15 Jan 2027 is RM100',
+        text: 'The booking had the automatic 30% deposit. It now has the RM100 agreed with KkWana, and the invoice shows the same. The deposit is not paid yet. Record it on the booking when the slip comes in.',
+        link: '/admin/bookings/6544f2bc-70f2-406c-9feb-5e4882dac615',
+      },
+    ],
+  },
+  {
     date: '2026-12-17',
     items: [
       {
