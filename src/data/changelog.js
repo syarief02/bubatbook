@@ -18,6 +18,11 @@ export const CHANGELOG = [
     date: '2026-12-18',
     items: [
       {
+        kind: 'improved',
+        title: 'Invoices show where to pay',
+        text: 'Invoices for cars in a fleet with its own bank account on the site now end with Maklumat Bayaran / Payment Details: the account name, bank, account number, the booking code to use as the transfer reference, and the DuitNow QR. BuBat Resources’ invoices show its RHB account. Fleets without an account on the site print none, as before. Asked for by KkWana so customers can pay straight from the invoice.',
+      },
+      {
         kind: 'data',
         title: 'GPS renewed for the NV200 W 9490 C and Gran Max VEY 3830',
         text: 'Both trackers were renewed with Syafiq GPS Tracker on 18 Dec, with the new SIM card a renewal now needs. Each van has the expense with the payment slip on its history, and Car Documents shows the GPS valid to 19 Dec 2027. The GPS expiry of these two vans and the NV200 VEY 3516 was corrected from 10 Dec to 19 Dec 2026. VEY 3516 is not renewed yet.',

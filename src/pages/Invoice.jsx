@@ -19,6 +19,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import { useToast } from '../components/Toast';
 import { Printer, ArrowLeft } from 'lucide-react';
 import { BUBAT_NAME, companyDetails } from '../data/company';
+import { bookingReference, formatAccountNumber, paymentAccountFor } from '../data/paymentAccounts';
 
 export default function Invoice() {
   const { id } = useParams();
@@ -149,6 +150,9 @@ export default function Invoice() {
   const paidInFull = !cancelled && balanceDue === 0 && chargesOwed === 0;
   const receiptInReview = booking.full_payment_status === 'uploaded';
   const beforePickup = ['HOLD', 'DEPOSIT_PAID', 'PAID', 'CONFIRMED'].includes(booking.status);
+  // The fleet's own bank account, for fleets with one on the site; others
+  // print none rather than another fleet's account
+  const account = paymentAccountFor(booking.fleet_group_id);
 
   return (
     <div className="min-h-screen py-8 px-4">
@@ -519,6 +523,46 @@ export default function Invoice() {
                   )}
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* Where to pay: the fleet's bank account, the reference and its DuitNow QR */}
+          {account && (
+            <div className="mb-8 rounded-xl border border-gray-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 break-inside-avoid">
+              <div className="space-y-1">
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                  Maklumat Bayaran / Payment Details
+                </p>
+                <p className="text-xs text-gray-500">
+                  Nama Akaun / Account Name:{' '}
+                  <span className="text-gray-900 font-semibold">{account.holder}</span>
+                </p>
+                <p className="text-xs text-gray-500">
+                  Bank: <span className="text-gray-900 font-medium">{account.bank}</span>
+                </p>
+                <p className="text-xs text-gray-500">
+                  No. Akaun / Account No.:{' '}
+                  <span className="text-gray-900 font-mono font-bold text-base tracking-wide">
+                    {formatAccountNumber(account.accountNumber)}
+                  </span>
+                </p>
+                <p className="text-xs text-gray-500">
+                  Rujukan / Reference:{' '}
+                  <span className="text-gray-900 font-mono font-medium">
+                    {bookingReference(booking.id)}
+                  </span>
+                </p>
+                <p className="text-xs text-gray-400 pt-1">
+                  Bayar hanya kepada {account.holder}. / Pay only to {account.holder}.
+                </p>
+              </div>
+              {account.qr && (
+                <img
+                  src={account.qr}
+                  alt={`DuitNow QR ${account.holder}`}
+                  className="shrink-0 h-40 w-auto self-center"
+                />
+              )}
             </div>
           )}
 
