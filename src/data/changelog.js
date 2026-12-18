@@ -19,6 +19,18 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'GPS renewed for the NV200 W 9490 C and Gran Max VEY 3830',
+        text: 'Both trackers were renewed with Syafiq GPS Tracker on 18 Dec, with the new SIM card a renewal now needs. Each van has the expense with the payment slip on its history, and Car Documents shows the GPS valid to 19 Dec 2027. The GPS expiry of these two vans and the NV200 VEY 3516 was corrected from 10 Dec to 19 Dec 2026. VEY 3516 is not renewed yet.',
+        link: '/admin/car-documents',
+      },
+      {
+        kind: 'data',
+        title: 'Records: November Android player instalment for the Alza PRE 4166',
+        text: 'The 22 Nov Android player + camera instalment was in the van sewa workbook but not here. It is now on the Alza’s history, like the earlier months.',
+        link: '/admin/expenses',
+      },
+      {
+        kind: 'data',
         title: 'Perodua Alza PRE 4166: 18–19 Dec rental fully paid and picked up',
         text: 'The rent and the rest of the deposit were paid at pick-up on 18 Dec and are on the booking with the payment slip, along with the mileage from the dashboard photo. The booking is marked Picked Up. The signed agreement and the paid invoice went to the customer and KkWana on WhatsApp. Return is Sat 19 Dec, 8:00am.',
         link: '/admin/bookings/507fadb9-cee4-48a1-a183-989b7d300e58',
