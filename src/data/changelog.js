@@ -20,7 +20,7 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Perodua Alza PRE 4166: 18–19 Dec rental returned with a dent',
-        text: 'The car came back on 19 Dec, about 9:05am, with a dent and scratches on the rear left door. The damage charge is on the booking, less the deposit. The customer paid the balance the same morning; the payment and its slip are on the booking. The workshop’s bill then came in higher than the first charge, so the difference was added as a second charge: the customer paid that too the same afternoon. The booking now shows nothing owed, and its invoice says Paid in Full. The repair is on the Alza’s history as an expense with the workshop’s invoice, under Pending until it is paid.',
+        text: 'The car came back on 19 Dec, about 9:05am, with a dent and scratches on the rear left door. The damage charge is on the booking, less the deposit. The customer paid the balance the same morning; the payment and its slip are on the booking. The workshop’s bill then came in higher than the first charge, so the difference was added as a second charge: the customer paid that too the same afternoon. The booking now shows nothing owed, and its invoice says Paid in Full. The repair is on the Alza’s history as an expense with the workshop’s invoice. It was paid to the workshop the same evening, so it is now under Completed with the payment slip attached.',
         link: '/admin/bookings/507fadb9-cee4-48a1-a183-989b7d300e58',
       },
       {
