@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Toyota Veloz VQB 5567: 9–11 Dec renter’s deposit refunded',
+        text: 'The RM100 deposit from the 9 to 11 Dec rental was paid back to the customer in full by transfer on 19 Dec. The transfer slip is in the booking’s Records as a Deposit refund, and the amount was taken off her rent2go credit. The deposit of the 11 to 14 Dec renter is still on hold.',
+        link: '/admin/bookings/622a91bb-5187-4317-b6d6-854366545e06',
+      },
+      {
+        kind: 'data',
         title: 'Toyota Vellfire VJC 5290: deposit received for 8–15 Jan 2027',
         text: 'The customer paid the RM100 deposit on 19 Dec. It is verified on the booking with his bank receipt, and the invoice now shows it as paid, with the rent still to pay before pick-up. The updated invoice and a confirmation message for the customer went to KkWana on WhatsApp. Still to come: his pick-up and return times, and the signed agreement.',
         link: '/admin/bookings/6544f2bc-70f2-406c-9feb-5e4882dac615',
