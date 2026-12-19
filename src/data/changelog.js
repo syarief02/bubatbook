@@ -37,7 +37,7 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Toyota Veloz VQB 5567: 30,000 km service',
-        text: 'The Veloz went in for its 30,000 km service at Toyota Laser Motor Services on 19 Dec, at 32,131 km, with an air-con service, cabin filter, alignment and balancing. The expense is under Pending with Toyota’s work order until the final invoice and payment slip are added.',
+        text: 'The Veloz went in for its 30,000 km service at Toyota Laser Motor Services on 19 Dec, at 32,131 km, with an air-con service, cabin filter, alignment and balancing. Toyota’s final invoice arrived the same afternoon and shows it paid in full, so the expense is now under Completed with the invoice attached. Next service: 22 Mar 2027 or 40,000 km, whichever comes first.',
         link: '/admin/expenses',
       },
     ],
