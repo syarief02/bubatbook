@@ -20,13 +20,25 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Perodua Alza PRE 4166: 18–19 Dec rental returned with a dent',
-        text: 'The car came back on 19 Dec, about 9:05am, with a dent and scratches on the rear left door. The damage charge is on the booking, less the deposit. The customer paid the balance the same morning; the payment and its slip are on the booking, and the invoice shows Paid in Full.',
+        text: 'The car came back on 19 Dec, about 9:05am, with a dent and scratches on the rear left door. The damage charge is on the booking, less the deposit. The customer paid the balance the same morning; the payment and its slip are on the booking. The workshop’s bill then came in higher than the first charge, so the difference was added as a second charge: the booking shows a balance owed again, and the updated invoice went to the customer on WhatsApp.',
         link: '/admin/bookings/507fadb9-cee4-48a1-a183-989b7d300e58',
       },
       {
         kind: 'fixed',
         title: 'Invoices with charges print on one page',
-        text: 'An invoice with a charge after the rental ran onto a second page when printed or saved as PDF. The printed layout is now tighter, so a usual rental with a charge fits on one page.',
+        text: 'An invoice with a charge after the rental ran onto a second page when printed or saved as PDF. The printed layout is now tighter, so a usual rental with one or two charges fits on one page.',
+      },
+      {
+        kind: 'data',
+        title: 'GPS expiry of the NV200 W 9490 C and Gran Max VEY 3830: 18 Dec 2027',
+        text: 'Syafiq GPS Tracker sent the Tracksolid renewal notice for both vans: the service runs from 19 Dec 2026 to 18 Dec 2027, one day earlier than first recorded. Car Documents has the corrected date, the new SIM numbers and the notice. The NV200 VEY 3516 is still not renewed and its GPS expires on 19 Dec 2026.',
+        link: '/admin/car-documents',
+      },
+      {
+        kind: 'data',
+        title: 'Toyota Veloz VQB 5567: 30,000 km service',
+        text: 'The Veloz went in for its 30,000 km service at Toyota Laser Motor Services on 19 Dec, at 32,131 km, with an air-con service, cabin filter, alignment and balancing. The expense is under Pending with Toyota’s work order until the final invoice and payment slip are added.',
+        link: '/admin/expenses',
       },
     ],
   },

@@ -268,23 +268,23 @@ export default function Invoice() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b-2 border-gray-200">
-                  <th className="text-left py-3 text-xs font-semibold text-gray-400 uppercase">
+                  <th className="text-left py-3 print:py-1.5 text-xs font-semibold text-gray-400 uppercase">
                     Keterangan / Description
                   </th>
-                  <th className="text-center py-3 text-xs font-semibold text-gray-400 uppercase">
+                  <th className="text-center py-3 print:py-1.5 text-xs font-semibold text-gray-400 uppercase">
                     Kuantiti
                   </th>
-                  <th className="text-right py-3 text-xs font-semibold text-gray-400 uppercase">
+                  <th className="text-right py-3 print:py-1.5 text-xs font-semibold text-gray-400 uppercase">
                     Harga / Rate
                   </th>
-                  <th className="text-right py-3 text-xs font-semibold text-gray-400 uppercase">
+                  <th className="text-right py-3 print:py-1.5 text-xs font-semibold text-gray-400 uppercase">
                     Jumlah / Amount
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-gray-100">
-                  <td className="py-3 print:py-2">
+                  <td className="py-3 print:py-1">
                     <p className="font-medium text-gray-900">Sewa Kenderaan / Vehicle Rental</p>
                     <p className="text-xs text-gray-400">
                       {firstCar
@@ -292,31 +292,31 @@ export default function Invoice() {
                         : `${car?.brand} ${car?.model} (${car?.plate_number})`}
                     </p>
                   </td>
-                  <td className="py-3 print:py-2 text-center text-gray-600">{bookedLength}</td>
-                  <td className="py-3 print:py-2 text-right text-gray-600">
+                  <td className="py-3 print:py-1 text-center text-gray-600">{bookedLength}</td>
+                  <td className="py-3 print:py-1 text-right text-gray-600">
                     {bookedLength === `${bookedDays} hari`
                       ? formatMYR(Math.round((bookedBase / bookedDays) * 100) / 100)
                       : '—'}
                   </td>
-                  <td className="py-3 print:py-2 text-right font-medium text-gray-900">
+                  <td className="py-3 print:py-1 text-right font-medium text-gray-900">
                     {formatMYR(bookedBase)}
                   </td>
                 </tr>
                 {Number(booking.long_rental_discount) > 0 && (
                   <tr className="border-b border-gray-100">
-                    <td className="py-3 print:py-2" colSpan={3}>
+                    <td className="py-3 print:py-1" colSpan={3}>
                       <p className="font-medium text-gray-900">
                         Diskaun sewa panjang / Long-rental discount
                       </p>
                     </td>
-                    <td className="py-3 print:py-2 text-right font-medium text-gray-900">
+                    <td className="py-3 print:py-1 text-right font-medium text-gray-900">
                       -{formatMYR(booking.long_rental_discount)}
                     </td>
                   </tr>
                 )}
                 {changes.map((c) => (
                   <tr key={c.id} className="border-b border-gray-100">
-                    <td className="py-3 print:py-2" colSpan={3}>
+                    <td className="py-3 print:py-1" colSpan={3}>
                       <p className="font-medium text-gray-900">
                         {c.kind === 'car_change'
                           ? 'Kenderaan ganti / Replacement vehicle'
@@ -324,7 +324,7 @@ export default function Invoice() {
                       </p>
                       <p className="text-xs text-gray-400">{changeText(c, { you: true })}</p>
                     </td>
-                    <td className="py-3 print:py-2 text-right font-medium text-gray-900">
+                    <td className="py-3 print:py-1 text-right font-medium text-gray-900">
                       {Number(c.amount) === 0
                         ? '—'
                         : `${Number(c.amount) < 0 ? '-' : '+'}${formatMYR(Math.abs(Number(c.amount)))}`}
@@ -332,7 +332,7 @@ export default function Invoice() {
                   </tr>
                 ))}
                 <tr className="border-b border-gray-100">
-                  <td className="py-3 print:py-2">
+                  <td className="py-3 print:py-1">
                     <p className="font-medium text-gray-900">
                       Deposit Keselamatan / Security Deposit
                     </p>
@@ -340,11 +340,11 @@ export default function Invoice() {
                       Dikembalikan jika tiada kerosakan / Refundable
                     </p>
                   </td>
-                  <td className="py-3 print:py-2 text-center text-gray-600">1</td>
-                  <td className="py-3 print:py-2 text-right text-gray-600">
+                  <td className="py-3 print:py-1 text-center text-gray-600">1</td>
+                  <td className="py-3 print:py-1 text-right text-gray-600">
                     {formatMYR(booking.deposit_amount)}
                   </td>
-                  <td className="py-3 print:py-2 text-right font-medium text-gray-900">
+                  <td className="py-3 print:py-1 text-right font-medium text-gray-900">
                     {formatMYR(booking.deposit_amount)}
                   </td>
                 </tr>
@@ -354,7 +354,7 @@ export default function Invoice() {
 
           {/* Totals */}
           <div className="flex justify-end mb-8 print:mb-3">
-            <div className="w-full sm:w-72 space-y-2">
+            <div className="w-full sm:w-72 space-y-2 print:space-y-0.5">
               <div className="flex justify-between text-sm">
                 <span className="text-gray-500">Jumlah Sewa / Subtotal</span>
                 <span className="text-gray-900 font-medium">{formatMYR(booking.total_price)}</span>
@@ -418,17 +418,17 @@ export default function Invoice() {
               <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                 Dibayar kepada Bengkel bagi Pihak Kami / Paid to the Workshop on Our Behalf
               </p>
-              <table className="w-full text-sm mb-3">
+              <table className="w-full text-sm mb-3 print:mb-1.5">
                 <tbody>
                   {workshop.map((w) => (
                     <tr key={w.id} className="border-b border-gray-100">
-                      <td className="py-2">
+                      <td className="py-2 print:py-1">
                         <p className="font-medium text-gray-900">{w.workshop}</p>
                         <p className="text-xs text-gray-400">
                           {w.description} · {formatDate(w.paid_on)}
                         </p>
                       </td>
-                      <td className="py-2 text-right font-medium text-gray-900">
+                      <td className="py-2 print:py-1 text-right font-medium text-gray-900">
                         {formatMYR(w.amount)}
                       </td>
                     </tr>
@@ -436,7 +436,7 @@ export default function Invoice() {
                 </tbody>
               </table>
               <div className="flex justify-end">
-                <div className="w-full sm:w-80 space-y-1 text-sm">
+                <div className="w-full sm:w-80 space-y-1 print:space-y-0 text-sm">
                   {workshopTotal('to_rent') > 0 && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">Ditolak daripada sewa / Off the rental</span>
@@ -468,15 +468,15 @@ export default function Invoice() {
               <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                 Caj Selepas Sewaan / Charges After the Rental
               </p>
-              <table className="w-full text-sm mb-3">
+              <table className="w-full text-sm mb-3 print:mb-1.5">
                 <tbody>
                   {charges.map((c) => (
                     <tr key={c.id} className="border-b border-gray-100">
-                      <td className="py-2">
+                      <td className="py-2 print:py-1">
                         <p className="font-medium text-gray-900">{chargeLabel(c.kind)}</p>
                         {c.description && <p className="text-xs text-gray-400">{c.description}</p>}
                       </td>
-                      <td className="py-2 text-right font-medium text-gray-900">
+                      <td className="py-2 print:py-1 text-right font-medium text-gray-900">
                         {formatMYR(c.amount)}
                       </td>
                     </tr>
@@ -484,7 +484,7 @@ export default function Invoice() {
                 </tbody>
               </table>
               <div className="flex justify-end">
-                <div className="w-full sm:w-80 space-y-1 text-sm">
+                <div className="w-full sm:w-80 space-y-1 print:space-y-0 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-500">Ditolak daripada deposit / From deposit</span>
                     <span className="text-gray-900">{formatMYR(chargesFromDeposit)}</span>
@@ -618,7 +618,7 @@ export default function Invoice() {
           )}
 
           {/* Footer */}
-          <div className="border-t border-gray-200 pt-6 print:pt-3 text-center text-xs text-gray-400">
+          <div className="border-t border-gray-200 pt-6 print:pt-2 text-center text-xs text-gray-400">
             <p className="font-medium text-gray-500 mb-1">
               Terima kasih kerana memilih {companyName}!
             </p>
