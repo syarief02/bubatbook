@@ -19,9 +19,9 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
-        title: 'Toyota Veloz VQB 5567: 9–11 Dec renter’s deposit refunded',
-        text: 'The RM100 deposit from the 9 to 11 Dec rental was paid back to the customer in full by transfer on 19 Dec. The transfer slip is in the booking’s Records as a Deposit refund, and the amount was taken off her rent2go credit. The deposit of the 11 to 14 Dec renter is still on hold.',
-        link: '/admin/bookings/622a91bb-5187-4317-b6d6-854366545e06',
+        title: 'Three deposits refunded: Veloz VQB 5567 (two rentals) and Alza PRE 4166',
+        text: 'The deposits from the Veloz rentals of 9–11 Dec (RM100) and 11–14 Dec (RM100) and the Alza rental of 10–13 Dec (RM162) were paid back to the customers in full by transfer on 19 Dec. Each transfer slip is in its booking’s Records as a Deposit refund. The holds on the 11–14 Dec Veloz and the 10–13 Dec Alza deposits are settled with no charges, so both are off the On Hold list.',
+        link: '/admin/bookings',
       },
       {
         kind: 'data',
