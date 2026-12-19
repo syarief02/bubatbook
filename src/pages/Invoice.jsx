@@ -155,7 +155,7 @@ export default function Invoice() {
   const account = paymentAccountFor(booking.fleet_group_id);
 
   return (
-    <div className="min-h-screen py-8 px-4">
+    <div className="min-h-screen py-8 px-4 print:min-h-0 print:py-0 print:px-1">
       {/* Also the file name of Print / Save PDF */}
       <title>
         {documentTitle(
@@ -185,7 +185,7 @@ export default function Invoice() {
         {/* Invoice Content */}
         <div className="bg-white text-gray-900 rounded-2xl shadow-xl p-8 sm:p-10 print:rounded-none print:shadow-none print:p-0">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-8 print:mb-4 pb-6 print:pb-4 border-b-2 border-gray-200">
+          <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-8 print:mb-3 pb-6 print:pb-4 border-b-2 border-gray-200">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">{companyName}</h1>
               {/* The fleet's own registration and address, when known */}
@@ -227,7 +227,7 @@ export default function Invoice() {
           </div>
 
           {/* Customer Info */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8 print:mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8 print:mb-3">
             <div>
               <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                 Bil Kepada / Bill To
@@ -264,7 +264,7 @@ export default function Invoice() {
           </div>
 
           {/* Line Items Table */}
-          <div className="mb-8 print:mb-4">
+          <div className="mb-8 print:mb-3">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b-2 border-gray-200">
@@ -284,7 +284,7 @@ export default function Invoice() {
               </thead>
               <tbody>
                 <tr className="border-b border-gray-100">
-                  <td className="py-3">
+                  <td className="py-3 print:py-2">
                     <p className="font-medium text-gray-900">Sewa Kenderaan / Vehicle Rental</p>
                     <p className="text-xs text-gray-400">
                       {firstCar
@@ -292,31 +292,31 @@ export default function Invoice() {
                         : `${car?.brand} ${car?.model} (${car?.plate_number})`}
                     </p>
                   </td>
-                  <td className="py-3 text-center text-gray-600">{bookedLength}</td>
-                  <td className="py-3 text-right text-gray-600">
+                  <td className="py-3 print:py-2 text-center text-gray-600">{bookedLength}</td>
+                  <td className="py-3 print:py-2 text-right text-gray-600">
                     {bookedLength === `${bookedDays} hari`
                       ? formatMYR(Math.round((bookedBase / bookedDays) * 100) / 100)
                       : '—'}
                   </td>
-                  <td className="py-3 text-right font-medium text-gray-900">
+                  <td className="py-3 print:py-2 text-right font-medium text-gray-900">
                     {formatMYR(bookedBase)}
                   </td>
                 </tr>
                 {Number(booking.long_rental_discount) > 0 && (
                   <tr className="border-b border-gray-100">
-                    <td className="py-3" colSpan={3}>
+                    <td className="py-3 print:py-2" colSpan={3}>
                       <p className="font-medium text-gray-900">
                         Diskaun sewa panjang / Long-rental discount
                       </p>
                     </td>
-                    <td className="py-3 text-right font-medium text-gray-900">
+                    <td className="py-3 print:py-2 text-right font-medium text-gray-900">
                       -{formatMYR(booking.long_rental_discount)}
                     </td>
                   </tr>
                 )}
                 {changes.map((c) => (
                   <tr key={c.id} className="border-b border-gray-100">
-                    <td className="py-3" colSpan={3}>
+                    <td className="py-3 print:py-2" colSpan={3}>
                       <p className="font-medium text-gray-900">
                         {c.kind === 'car_change'
                           ? 'Kenderaan ganti / Replacement vehicle'
@@ -324,7 +324,7 @@ export default function Invoice() {
                       </p>
                       <p className="text-xs text-gray-400">{changeText(c, { you: true })}</p>
                     </td>
-                    <td className="py-3 text-right font-medium text-gray-900">
+                    <td className="py-3 print:py-2 text-right font-medium text-gray-900">
                       {Number(c.amount) === 0
                         ? '—'
                         : `${Number(c.amount) < 0 ? '-' : '+'}${formatMYR(Math.abs(Number(c.amount)))}`}
@@ -332,7 +332,7 @@ export default function Invoice() {
                   </tr>
                 ))}
                 <tr className="border-b border-gray-100">
-                  <td className="py-3">
+                  <td className="py-3 print:py-2">
                     <p className="font-medium text-gray-900">
                       Deposit Keselamatan / Security Deposit
                     </p>
@@ -340,11 +340,11 @@ export default function Invoice() {
                       Dikembalikan jika tiada kerosakan / Refundable
                     </p>
                   </td>
-                  <td className="py-3 text-center text-gray-600">1</td>
-                  <td className="py-3 text-right text-gray-600">
+                  <td className="py-3 print:py-2 text-center text-gray-600">1</td>
+                  <td className="py-3 print:py-2 text-right text-gray-600">
                     {formatMYR(booking.deposit_amount)}
                   </td>
-                  <td className="py-3 text-right font-medium text-gray-900">
+                  <td className="py-3 print:py-2 text-right font-medium text-gray-900">
                     {formatMYR(booking.deposit_amount)}
                   </td>
                 </tr>
@@ -353,7 +353,7 @@ export default function Invoice() {
           </div>
 
           {/* Totals */}
-          <div className="flex justify-end mb-8 print:mb-4">
+          <div className="flex justify-end mb-8 print:mb-3">
             <div className="w-full sm:w-72 space-y-2">
               <div className="flex justify-between text-sm">
                 <span className="text-gray-500">Jumlah Sewa / Subtotal</span>
@@ -414,7 +414,7 @@ export default function Invoice() {
 
           {/* Repairs the customer paid the workshop for, on our behalf */}
           {workshop.length > 0 && (
-            <div className="mb-8 print:mb-4">
+            <div className="mb-8 print:mb-3">
               <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                 Dibayar kepada Bengkel bagi Pihak Kami / Paid to the Workshop on Our Behalf
               </p>
@@ -436,7 +436,7 @@ export default function Invoice() {
                 </tbody>
               </table>
               <div className="flex justify-end">
-                <div className="w-full sm:w-72 space-y-1 text-sm">
+                <div className="w-full sm:w-80 space-y-1 text-sm">
                   {workshopTotal('to_rent') > 0 && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">Ditolak daripada sewa / Off the rental</span>
@@ -464,7 +464,7 @@ export default function Invoice() {
 
           {/* Charges after the rental (late return, cleaning, fuel, damage) */}
           {charges.length > 0 && (
-            <div className="mb-8 print:mb-4">
+            <div className="mb-8 print:mb-3">
               <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                 Caj Selepas Sewaan / Charges After the Rental
               </p>
@@ -484,7 +484,7 @@ export default function Invoice() {
                 </tbody>
               </table>
               <div className="flex justify-end">
-                <div className="w-full sm:w-72 space-y-1 text-sm">
+                <div className="w-full sm:w-80 space-y-1 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-500">Ditolak daripada deposit / From deposit</span>
                     <span className="text-gray-900">{formatMYR(chargesFromDeposit)}</span>
@@ -528,7 +528,7 @@ export default function Invoice() {
 
           {/* Where to pay: the fleet's bank account, the reference and its DuitNow QR */}
           {account && (
-            <div className="mb-8 print:mb-4 rounded-xl border border-gray-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 break-inside-avoid">
+            <div className="mb-8 print:mb-3 rounded-xl border border-gray-200 p-4 print:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 break-inside-avoid">
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                   Maklumat Bayaran / Payment Details
@@ -560,7 +560,7 @@ export default function Invoice() {
                 <img
                   src={account.qr}
                   alt={`DuitNow QR ${account.holder}`}
-                  className="shrink-0 h-40 print:h-32 w-auto self-center"
+                  className="shrink-0 h-40 print:h-28 w-auto self-center"
                 />
               )}
             </div>
@@ -568,7 +568,7 @@ export default function Invoice() {
 
           {/* Payment Status Badge: paid in full, partly paid, or nothing yet */}
           {hasVerifiedPayment && (paidInFull || cancelled) && (
-            <div className="text-center p-4 rounded-xl bg-green-50 border border-green-200 mb-8 print:mb-4">
+            <div className="text-center p-4 print:p-2 break-inside-avoid rounded-xl bg-green-50 border border-green-200 mb-8 print:mb-3">
               <p className="text-green-700 font-bold text-lg">
                 {cancelled
                   ? '✓ BAYARAN DISAHKAN / PAYMENT VERIFIED'
@@ -581,7 +581,7 @@ export default function Invoice() {
           )}
 
           {hasVerifiedPayment && !paidInFull && !cancelled && (
-            <div className="text-center p-4 rounded-xl bg-red-50 border-2 border-red-300 mb-8 print:mb-4">
+            <div className="text-center p-4 print:p-2 break-inside-avoid rounded-xl bg-red-50 border-2 border-red-300 mb-8 print:mb-3">
               <p className="text-red-700 font-bold text-lg">
                 ⚠ BAYARAN BELUM SELESAI / PAYMENT NOT COMPLETE
               </p>
@@ -607,7 +607,7 @@ export default function Invoice() {
           )}
 
           {!hasVerifiedPayment && (
-            <div className="text-center p-4 rounded-xl bg-amber-50 border border-amber-200 mb-8 print:mb-4">
+            <div className="text-center p-4 print:p-2 break-inside-avoid rounded-xl bg-amber-50 border border-amber-200 mb-8 print:mb-3">
               <p className="text-amber-700 font-bold">
                 ⏳ MENUNGGU PENGESAHAN / PENDING VERIFICATION
               </p>

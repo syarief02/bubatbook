@@ -15,6 +15,22 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-19',
+    items: [
+      {
+        kind: 'data',
+        title: 'Perodua Alza PRE 4166: 18–19 Dec rental returned with a dent',
+        text: 'The car came back on 19 Dec, about 9:05am, with a dent and scratches on the rear left door. The damage charge is on the booking, less the deposit, and the updated invoice shows the balance. Record the customer’s payment on the booking when the slip comes in.',
+        link: '/admin/bookings/507fadb9-cee4-48a1-a183-989b7d300e58',
+      },
+      {
+        kind: 'fixed',
+        title: 'Invoices with charges print on one page',
+        text: 'An invoice with a charge after the rental ran onto a second page when printed or saved as PDF. The printed layout is now tighter, so a usual rental with a charge fits on one page.',
+      },
+    ],
+  },
+  {
     date: '2026-12-18',
     items: [
       {
