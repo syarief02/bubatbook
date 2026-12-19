@@ -19,6 +19,18 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Toyota Vellfire VJC 5290: deposit received for 8–15 Jan 2027',
+        text: 'The customer paid the RM100 deposit on 19 Dec. It is verified on the booking with his bank receipt, and the invoice now shows it as paid, with the rent still to pay before pick-up. The updated invoice and a confirmation message for the customer went to KkWana on WhatsApp. Still to come: his pick-up and return times, and the signed agreement.',
+        link: '/admin/bookings/6544f2bc-70f2-406c-9feb-5e4882dac615',
+      },
+      {
+        kind: 'data',
+        title: 'Nissan NV200 VEY 3516: monthly rental continues to 13 Jan 2027',
+        text: 'The monthly renter keeps the van for another 30 days, 14 Dec 2026 to 13 Jan 2027. This is a new booking, not paid yet, and its invoice went to KkWana on WhatsApp. The 13 Nov – 14 Dec booking is now marked Returned. The renter’s name is not on record, so the invoice says “Penyewa Bulanan VEY 3516” until KkWana sends it.',
+        link: '/admin/bookings/bc4cad0c-a983-4460-88d4-e98efa357796',
+      },
+      {
+        kind: 'data',
         title: 'Perodua Alza PRE 4166: 18–19 Dec rental returned with a dent',
         text: 'The car came back on 19 Dec, about 9:05am, with a dent and scratches on the rear left door. The damage charge is on the booking, less the deposit. The customer paid the balance the same morning; the payment and its slip are on the booking. The workshop’s bill then came in higher than the first charge, so the difference was added as a second charge: the customer paid that too the same afternoon. The booking now shows nothing owed, and its invoice says Paid in Full. The repair is on the Alza’s history as an expense with the workshop’s invoice. It was paid to the workshop the same evening, so it is now under Completed with the payment slip attached.',
         link: '/admin/bookings/507fadb9-cee4-48a1-a183-989b7d300e58',
