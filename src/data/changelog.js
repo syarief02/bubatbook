@@ -20,7 +20,7 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Nissan NV200 VEY 3516: rent paid to 13 Jan 2027, 9 Oct – 13 Nov not settled',
-        text: 'The monthly renter pays in advance, so the two December payments were each moved one month later. The 4 Dec payment now covers 13 Nov – 14 Dec, and the 13 Dec payment covers 14 Dec 2026 – 13 Jan 2027. The 9 Oct – 13 Nov booking is back to unpaid, like the three months before it (7 Jul – 9 Oct). The slips moved with the payments, and each booking has a screenshot of KkWana’s explanation in its Records.',
+        text: 'The monthly renter pays in advance, so the two December payments were each moved one month later. The 4 Dec payment now covers 13 Nov – 14 Dec, and the 13 Dec payment covers 14 Dec 2026 – 13 Jan 2027. The 9 Oct – 13 Nov booking is back to unpaid, like the three months before it (7 Jul – 9 Oct). The slips moved with the payments, and each booking has a screenshot of KkWana’s explanation in its Records. The two paid invoices went to KkWana on WhatsApp. The invoices of all six months since July say “Penyewa Bulanan VEY 3516” until the renter’s name is known.',
         link: '/admin/bookings/bc4cad0c-a983-4460-88d4-e98efa357796',
       },
     ],
