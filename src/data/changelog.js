@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-21',
+    items: [
+      {
+        kind: 'data',
+        title: 'NV200 W 9490 C: road tax renewed to 3 Mar 2027',
+        text: 'The runner renewed the NV200 W 9490 C road tax at JPJ on 21 Dec, valid 21 Dec 2026 to 3 Mar 2027, the same day its insurance ends. Car Documents shows it with the road tax photo and the JPJ receipt, so the van is no longer listed with expired road tax. The expense, with the runner’s receipt and the payment slip, is on the car’s history. Next renewal is due with the insurance, before 3 Mar 2027.',
+        link: '/admin/car-documents',
+      },
+    ],
+  },
+  {
     date: '2026-12-20',
     items: [
       {
