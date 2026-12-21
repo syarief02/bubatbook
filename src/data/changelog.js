@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Toyota Vellfire VJC 5290: one-month rental returned',
+        text: 'The Vellfire’s one-month rental (21 Nov – 21 Dec) came back at 1:00pm on Mon 21 Dec, shortly after its 12:42pm return time. The booking is marked Returned with the rent paid in full. The car has not been checked yet: anything found at the check goes on the booking under Return & Charges. No deposit was taken on this rental.',
+        link: '/admin/bookings/29cc0e1f-c231-4c80-947d-7056119630c4',
+      },
+      {
+        kind: 'data',
         title: 'NV200 W 9490 C: Puspakom valid to 12 Apr 2027',
         text: 'The NV200 W 9490 C passed its Puspakom inspection at Bandar Tun Razak on 12 Oct 2026. The certificate is valid to 12 Apr 2027, when the next inspection is due. Car Documents now shows it with the certificate photo, so the van is no longer listed with expired Puspakom.',
         link: '/admin/car-documents',
