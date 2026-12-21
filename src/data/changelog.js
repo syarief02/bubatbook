@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'NV200 W 9490 C: Puspakom valid to 12 Apr 2027',
+        text: 'The NV200 W 9490 C passed its Puspakom inspection at Bandar Tun Razak on 12 Oct 2026. The certificate is valid to 12 Apr 2027, when the next inspection is due. Car Documents now shows it with the certificate photo, so the van is no longer listed with expired Puspakom.',
+        link: '/admin/car-documents',
+      },
+      {
+        kind: 'data',
         title: 'NV200 W 9490 C: road tax renewed to 3 Mar 2027',
         text: 'The runner renewed the NV200 W 9490 C road tax at JPJ on 21 Dec, valid 21 Dec 2026 to 3 Mar 2027, the same day its insurance ends. Car Documents shows it with the road tax photo and the JPJ receipt, so the van is no longer listed with expired road tax. The expense, with the runner’s receipt and the payment slip, is on the car’s history. Next renewal is due with the insurance, before 3 Mar 2027.',
         link: '/admin/car-documents',
