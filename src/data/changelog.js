@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-22',
+    items: [
+      {
+        kind: 'data',
+        title: 'NV200 W 9490 C and WA 5202 F: road tax discs on the way by post',
+        text: 'The runner posted the printed road tax discs of both vans on 22 Dec by Pos Laju, tracking number EHE323601797MY. Put each disc in its van when the parcel arrives. The postage is on each van’s history as an expense, with the postage label and the payment slip.',
+        link: '/admin/car-documents',
+      },
+    ],
+  },
+  {
     date: '2026-12-21',
     items: [
       {
