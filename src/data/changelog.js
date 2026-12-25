@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-26',
+    items: [
+      {
+        kind: 'data',
+        title: 'Toyota Vellfire VJC 5290: 25 – 26 Dec rental added',
+        text: 'KkWana’s customer has the Vellfire from 8:00am on Fri 25 Dec to 8:00pm on Sat 26 Dec. It was missing from the website, so those dates showed as free. It is now a booking marked Picked Up, with KkWana’s WhatsApp messages and the customer’s driving licence attached. Still to come from KkWana: the payment slip, the deposit, the customer’s phone number and IC. The rental agreement is not signed yet.',
+        link: '/admin/bookings/deae7559-c946-4586-8790-fae68b28d184',
+      },
+    ],
+  },
+  {
     date: '2026-12-23',
     items: [
       {
