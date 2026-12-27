@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-27',
+    items: [
+      {
+        kind: 'data',
+        title: 'Toyota Vellfire VJC 5290: 25 – 26 Dec rental returned',
+        text: 'KkWana says the Vellfire came back on the night of Sat 26 Dec, and the booking is now marked Returned. The car has not been checked yet, so any deposit stays on hold: anything found at the check goes on the booking under Return & Charges. The rent is still not marked as paid, because KkWana will transfer it later. Also still to come from KkWana: the deposit details, the customer’s phone number and IC.',
+        link: '/admin/bookings/deae7559-c946-4586-8790-fae68b28d184',
+      },
+    ],
+  },
+  {
     date: '2026-12-26',
     items: [
       {
