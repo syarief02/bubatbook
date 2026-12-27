@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Perodua Alza PRE 4166: picked up for 27 – 30 Dec',
+        text: 'The next customer picked up the Alza at about 8:15pm on Sun 27 Dec, and the booking is marked Picked Up. The rent is paid in full, with the payment slip on the booking, and the handover photos are under Records. The customer got the return details, the paid invoice and the signed rental agreement on WhatsApp. The Alza is due back at 8:00pm on Wed 30 Dec.',
+        link: '/admin/bookings/972de8a0-9624-4534-8a48-1024b66558bc',
+      },
+      {
+        kind: 'data',
         title: 'Perodua Alza PRE 4166: 22 – 27 Dec rental returned',
         text: 'The Alza came back at 2:00pm on Sun 27 Dec, an hour after the booked 1:00pm, and the booking is now marked Returned. No late charge has been added. The car has not been checked yet, so the deposit stays on hold: anything found at the check goes on the booking under Return & Charges. The next customer picks up this Alza at 8:00pm today.',
         link: '/admin/bookings/dd1e5def-6d73-4c2a-80a0-951b1bb9d986',
