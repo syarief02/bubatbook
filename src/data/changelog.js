@@ -19,6 +19,18 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Perodua Alza PRE 4166: 22 – 27 Dec rental returned',
+        text: 'The Alza came back at 2:00pm on Sun 27 Dec, an hour after the booked 1:00pm, and the booking is now marked Returned. No late charge has been added. The car has not been checked yet, so the deposit stays on hold: anything found at the check goes on the booking under Return & Charges. The next customer picks up this Alza at 8:00pm today.',
+        link: '/admin/bookings/dd1e5def-6d73-4c2a-80a0-951b1bb9d986',
+      },
+      {
+        kind: 'data',
+        title: 'Toyota Veloz VQB 5567: owner’s 19 – 27 Dec use ended',
+        text: 'The Veloz came back at 2:00pm on Sun 27 Dec. The owner’s booking that held these dates is now marked Returned, so the Veloz is free to book from Mon 28 Dec.',
+        link: '/admin/bookings/921d6ebd-0afd-4fba-a415-e3391264935b',
+      },
+      {
+        kind: 'data',
         title: 'Toyota Vellfire VJC 5290: 25 – 26 Dec rental returned',
         text: 'KkWana says the Vellfire came back on the night of Sat 26 Dec, and the booking is now marked Returned. The car has not been checked yet, so any deposit stays on hold: anything found at the check goes on the booking under Return & Charges. The rent is still not marked as paid, because KkWana will transfer it later. Also still to come from KkWana: the deposit details, the customer’s phone number and IC.',
         link: '/admin/bookings/deae7559-c946-4586-8790-fae68b28d184',
