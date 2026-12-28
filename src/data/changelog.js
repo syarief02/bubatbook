@@ -20,7 +20,7 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Daihatsu Gran Max VEY 3830: booked for 28 – 29 Dec',
-        text: 'A customer KkWana passed on has the Gran Max from 10:00am on Mon 28 Dec to 10:00am on Tue 29 Dec, so those dates are now blocked on the website. The rent and deposit are not paid yet. The customer was sent the booking details and the invoice with the payment QR on WhatsApp, and KkWana was told. The customer’s IC and driving licence are on the booking, and the rental agreement will be signed at pick-up.',
+        text: 'A customer KkWana passed on has the Gran Max from 10:00am on Mon 28 Dec to 10:00am on Tue 29 Dec, so those dates are now blocked on the website. The rent and deposit are paid in full, with the payment slip on the booking. The customer got the booking details and the paid invoice on WhatsApp, and KkWana was told. The customer’s IC and driving licence are on the booking, and the rental agreement will be signed at pick-up.',
         link: '/admin/bookings/bf8b917e-3eea-4570-93cd-1c4169723e04',
       },
     ],
