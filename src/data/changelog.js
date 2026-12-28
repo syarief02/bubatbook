@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Toyota Veloz VQB 5567: booked for 31 Dec – 2 Jan',
+        text: 'A new customer who signed up on the website today has the Veloz from 10:30pm on Thu 31 Dec to 10:30pm on Sat 2 Jan, for a trip to Kuantan, so those dates are now blocked. Their account was verified against their IC and driving licence. The RM120 deposit is paid and verified, with the bank slip on the booking, and the RM400 rent is due before pick-up. The customer got the booking details, the agreement link and the invoice on WhatsApp, and KkWana was told.',
+        link: '/admin/bookings/3fd1edf6-6ebf-49ec-bef7-a1486cf2b669',
+      },
+      {
+        kind: 'data',
         title: 'Daihatsu Gran Max VEY 3830: picked up for 28 – 29 Dec',
         text: 'The customer picked up the Gran Max at 10:35am on Mon 28 Dec, and the booking is marked Picked Up. The rental agreement was not signed at the handover, so the booking was marked picked up before signing. The customer got the agreement PDF with the steps to sign it online, and KkWana got the pick-up details with the invoice and agreement so the van is not double-booked. The Gran Max is due back at 10:00am on Tue 29 Dec.',
         link: '/admin/bookings/bf8b917e-3eea-4570-93cd-1c4169723e04',
