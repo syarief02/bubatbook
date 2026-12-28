@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Daihatsu Gran Max VEY 3830: picked up for 28 – 29 Dec',
+        text: 'The customer picked up the Gran Max at 10:35am on Mon 28 Dec, and the booking is marked Picked Up. The rental agreement was not signed at the handover, so the booking was marked picked up before signing. The customer got the agreement PDF with the steps to sign it online, and KkWana got the pick-up details with the invoice and agreement so the van is not double-booked. The Gran Max is due back at 10:00am on Tue 29 Dec.',
+        link: '/admin/bookings/bf8b917e-3eea-4570-93cd-1c4169723e04',
+      },
+      {
+        kind: 'data',
         title: 'Daihatsu Gran Max VEY 3830: booked for 28 – 29 Dec',
         text: 'A customer KkWana passed on has the Gran Max from 10:00am on Mon 28 Dec to 10:00am on Tue 29 Dec, so those dates are now blocked on the website. The rent and deposit are paid in full, with the payment slip on the booking. The customer got the booking details and the paid invoice on WhatsApp, and KkWana was told. The customer’s IC and driving licence are on the booking, and the rental agreement will be signed at pick-up.',
         link: '/admin/bookings/bf8b917e-3eea-4570-93cd-1c4169723e04',
