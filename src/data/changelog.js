@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Toyota Vellfire VJC 5290: 25 – 26 Dec rental paid',
+        text: 'KkWana transferred the rent for the 25 – 26 Dec Vellfire rental on Mon 28 Dec, and the owner confirmed it reached the bank. The booking now shows the rent as paid in full, with the bank slip on the payment and the owner’s bank screenshot under Records. Still missing: whether the customer paid a deposit, their phone number and a photo of their IC. The car has not been checked yet, so the deposit stays on hold.',
+        link: '/admin/bookings/deae7559-c946-4586-8790-fae68b28d184',
+      },
+      {
+        kind: 'data',
         title: 'Toyota Veloz VQB 5567: booked for 31 Dec – 2 Jan',
         text: 'A new customer who signed up on the website today has the Veloz from 10:30pm on Thu 31 Dec to 10:30pm on Sat 2 Jan, for a trip to Kuantan, so those dates are now blocked. Their account was verified against their IC and driving licence. The RM120 deposit is paid and verified, with the bank slip on the booking, and the RM400 rent is due before pick-up. The customer got the booking details, the agreement link and the invoice on WhatsApp, and KkWana was told.',
         link: '/admin/bookings/3fd1edf6-6ebf-49ec-bef7-a1486cf2b669',
