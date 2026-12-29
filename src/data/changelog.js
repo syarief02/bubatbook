@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-29',
+    items: [
+      {
+        kind: 'data',
+        title: 'Toyota Vellfire VJC 5290: 25 – 26 Dec rental details complete',
+        text: 'KkWana confirmed there was no deposit for the 25 – 26 Dec Vellfire rental, and that the car came back on time at 8:00pm on Sat 26 Dec. The booking now shows no deposit to refund, and the customer’s phone number is on the booking and their account, so they can sign the agreement online. A photo of their IC is no longer available. The car is still with KkWana and hasn’t been checked yet: anything found goes under Return & Charges. Her messages are under Records.',
+        link: '/admin/bookings/deae7559-c946-4586-8790-fae68b28d184',
+      },
+    ],
+  },
+  {
     date: '2026-12-28',
     items: [
       {
