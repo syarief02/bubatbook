@@ -18,6 +18,18 @@ export const CHANGELOG = [
     date: '2026-12-29',
     items: [
       {
+        kind: 'rule',
+        title: 'The return time follows the pick-up time',
+        text: 'A rental is due back 24 hours (times the number of days) after the car was actually picked up, not the booked time. When a car goes out later than booked, set the return time to the same time as the pick-up under Edit Times on the booking, and count any late return from then. The User Manual (7.6 and 7.9) says the same.',
+        link: '/admin/manual',
+      },
+      {
+        kind: 'data',
+        title: 'Daihatsu Gran Max VEY 3830: 28 – 29 Dec late return settled',
+        text: 'The Gran Max was picked up at 10:35am, so it was due back at 10:35am on Tue 29 Dec; the booking’s return time now says so. It came back about 4 hours late. The late-return charge agreed with the customer was taken from her deposit and shows on her invoice under Charges After the Rental, and she got the updated invoice on WhatsApp. The rest of the deposit is refunded after the owner checks the van.',
+        link: '/admin/bookings/bf8b917e-3eea-4570-93cd-1c4169723e04',
+      },
+      {
         kind: 'data',
         title: 'Daihatsu Gran Max VEY 3830: 28 – 29 Dec rental returned',
         text: 'The customer brought the Gran Max back at about 2:43pm on Tue 29 Dec, later than the booked 10:00am, and put the key back in the owner’s post box. The booking is marked Returned, and her photos of the parked van and the key are under Records. The van hasn’t been checked yet, so the deposit stays on hold: anything found goes under Return & Charges. The late-return charge is still to be confirmed by the owner.',

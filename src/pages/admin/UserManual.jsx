@@ -1186,7 +1186,8 @@ export default function UserManual() {
                 <li>
                   <strong>Late return:</strong> RM10 an hour under 1300cc, RM15 an hour for 1300 to
                   1699cc, RM20 an hour for 1700cc and above. More than 5 hours late counts as a full
-                  extra day&apos;s rent.
+                  extra day&apos;s rent. Count from the return time, which is 24 hours after the
+                  actual pick-up (7.9).
                 </li>
                 <li>
                   <strong>Fuel:</strong> what it costs to fill it back to the pick-up level.{' '}
@@ -1328,6 +1329,13 @@ export default function UserManual() {
               day), set the times here and the total with <B>Change price</B>.
             </li>
           </Bullets>
+          <p className="mt-2">
+            <B>The return time follows the pick-up.</B> A rental is due back 24 hours (times the
+            number of days) after the car was actually picked up, not the booked time. When a car
+            goes out later than booked, for example booked for 10:00am and picked up at 10:35am, set
+            both the pick-up and the return time to 10:35am under <B>Edit Times</B>, and count any
+            late return from then (7.6).
+          </p>
           <Note tone="warn">
             Edit Dates moves a booking and does not recalculate the price. To make a rental longer
             or shorter, use <B>Extend</B> or <B>End early</B> under <B>Change Rental</B> (7.14):
