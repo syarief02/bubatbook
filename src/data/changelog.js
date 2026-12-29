@@ -19,6 +19,18 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Daihatsu Gran Max VEY 3830: 28 – 29 Dec rental returned',
+        text: 'The customer brought the Gran Max back at about 2:43pm on Tue 29 Dec, later than the booked 10:00am, and put the key back in the owner’s post box. The booking is marked Returned, and her photos of the parked van and the key are under Records. The van hasn’t been checked yet, so the deposit stays on hold: anything found goes under Return & Charges. The late-return charge is still to be confirmed by the owner.',
+        link: '/admin/bookings/bf8b917e-3eea-4570-93cd-1c4169723e04',
+      },
+      {
+        kind: 'data',
+        title: 'Nissan NV200 WA 5202 F: 31 Dec – 1 Jan customer’s phone added',
+        text: 'KkWana sent the customer’s phone number, so it is now on the booking and the customer’s account, and the customer can sign the agreement online. KkWana also forwarded a deposit slip; it will be recorded once the owner confirms the money arrived. The rest is paid at pick-up.',
+        link: '/admin/bookings/ea8539a7-7a84-40b2-baf4-dbcb9cad1d1c',
+      },
+      {
+        kind: 'data',
         title: 'Nissan NV200 WA 5202 F: booked for 31 Dec – 1 Jan',
         text: 'A customer KkWana passed on has the NV200 from 12:00pm on Thu 31 Dec to 12:00pm on Fri 1 Jan, so those dates are now blocked on the website. The customer was added from the IC and driving licence KkWana sent, which are on the booking. The RM100 deposit and the RM200 rent aren’t paid yet. KkWana got the booking details, a message to forward to the customer with the agreement link, and the invoice, and was asked for her price, the deposit slip, the return time, the customer’s phone number and GDL.',
         link: '/admin/bookings/ea8539a7-7a84-40b2-baf4-dbcb9cad1d1c',
