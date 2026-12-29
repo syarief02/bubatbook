@@ -11,7 +11,14 @@ import { uploadFileRobust } from '../../lib/uploadHelper';
 import { expireStaleHolds } from '../../hooks/useBookings';
 import { friendlyDbError } from '../../utils/dbErrors';
 import { useToast } from '../../components/Toast';
-import { formatDate, formatDateAndTime, formatDateTime } from '../../utils/dates';
+import {
+  formatDate,
+  formatDateAndTime,
+  formatDateTime,
+  formatTime,
+  returnFollowingPickup,
+  suggestedPickupTime,
+} from '../../utils/dates';
 import { formatMYR } from '../../utils/pricing';
 import { maskSensitive } from '../../utils/format';
 import {
@@ -151,12 +158,16 @@ export default function AdminBookingDetail() {
   // Times as HH:MM; '' = not set (the whole day counts as booked)
   const [editPickupTime, setEditPickupTime] = useState('');
   const [editReturnTime, setEditReturnTime] = useState('');
+  // The admin changed the return in the form: it no longer follows the pick-up
+  const [editReturnTouched, setEditReturnTouched] = useState(false);
   const [reactivateReason, setReactivateReason] = useState('');
   const [showReactivate, setShowReactivate] = useState(false);
-  // Mark Picked Up when the car went out before the agreement was signed
-  const [showUnsignedPickup, setShowUnsignedPickup] = useState(false);
+  // Mark Picked Up: the time the car went out (the return follows it), and a
+  // reason when the agreement isn't signed yet
+  const [showPickup, setShowPickup] = useState(false);
+  const [pickupAt, setPickupAt] = useState('');
   const [unsignedPickupReason, setUnsignedPickupReason] = useState('');
-  const [markingUnsignedPickup, setMarkingUnsignedPickup] = useState(false);
+  const [markingPickup, setMarkingPickup] = useState(false);
   const [reactivating, setReactivating] = useState(false);
   const [savingDates, setSavingDates] = useState(false);
   const [showReturn, setShowReturn] = useState(false);
@@ -288,9 +299,10 @@ export default function AdminBookingDetail() {
       );
       return;
     }
-    // Not signed yet: the admin says why the car went out anyway
-    if (newStatus === 'PICKUP' && !agreement) {
-      setShowUnsignedPickup(true);
+    // Picked up: ask the time it went out (and why, if not signed yet)
+    if (newStatus === 'PICKUP') {
+      setPickupAt(suggestedPickupTime(booking));
+      setShowPickup(true);
       return;
     }
 
@@ -312,6 +324,49 @@ export default function AdminBookingDetail() {
       }
     } catch (err) {
       toast.error(friendlyDbError(err));
+    }
+  }
+
+  // Where the return goes if the car goes out at `time` (24 hours a day after
+  // the pick-up); the database moves it the same way
+  function returnIfPickedUpAt(time) {
+    return returnFollowingPickup({
+      oldPickupTime: booking.pickup_time?.slice(0, 5) || '',
+      newPickupTime: time,
+      returnDate: booking.return_date,
+      returnTime: booking.return_time?.slice(0, 5) || '',
+    });
+  }
+
+  async function handleMarkPickedUp() {
+    setMarkingPickup(true);
+    try {
+      const time = pickupAt || null;
+      const due = returnIfPickedUpAt(pickupAt);
+      if (agreement) {
+        const { error } = await supabase
+          .from('bubatrent_booking_bookings')
+          .update(time ? { status: 'PICKUP', pickup_time: time } : { status: 'PICKUP' })
+          .eq('id', id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase.rpc('bubatrent_admin_pickup_before_signing', {
+          p_booking_id: booking.id,
+          p_reason: unsignedPickupReason.trim(),
+          p_pickup_time: time,
+        });
+        if (error) throw error;
+      }
+      await reloadBooking();
+      toast.success(
+        `Marked as Picked Up${time ? ` at ${formatTime(time)}` : ''}. Due back ${formatDateAndTime(due.returnDate, due.returnTime)}.${agreement ? '' : ' The agreement is still to be signed.'}`
+      );
+      setShowPickup(false);
+      setUnsignedPickupReason('');
+    } catch (err) {
+      toast.error(friendlyDbError(err));
+    } finally {
+      setMarkingPickup(false);
     }
   }
 
@@ -684,58 +739,60 @@ export default function AdminBookingDetail() {
         />
       )}
 
-      {/* Picked up before the agreement was signed */}
-      {showUnsignedPickup && (
+      {/* Mark Picked Up: the time the car went out; the return follows it */}
+      {showPickup && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-          onClick={() => setShowUnsignedPickup(false)}
+          onClick={() => setShowPickup(false)}
         >
           <div
             className="glass-card w-full max-w-md animate-fade-in"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-lg font-semibold text-white mb-2">
-              Mark Picked Up Without a Signed Agreement
+              {agreement ? 'Mark Picked Up' : 'Mark Picked Up Without a Signed Agreement'}
             </h3>
-            <p className="text-sm text-slate-400 mb-4">
-              The customer has not signed the rental agreement yet. Mark it picked up only if the
-              car is already with them. They can still sign afterwards, online or at the counter.
-              Say why the car went out unsigned; it goes into the booking history.
-            </p>
-            <textarea
-              value={unsignedPickupReason}
-              onChange={(e) => setUnsignedPickupReason(e.target.value)}
-              className="input-field mb-4"
-              rows={3}
-              placeholder="e.g. Collected at 1pm before signing; signs online or at the return (required)"
+            {!agreement && (
+              <p className="text-sm text-slate-400 mb-4">
+                The customer has not signed the rental agreement yet. Mark it picked up only if the
+                car is already with them. They can still sign afterwards, online or at the counter.
+                Say why the car went out unsigned; it goes into the booking history.
+              </p>
+            )}
+            <label className="block text-xs text-slate-500 mb-1" htmlFor="picked-up-at">
+              Picked up at ({formatDate(booking.pickup_date)})
+            </label>
+            <input
+              id="picked-up-at"
+              type="time"
+              value={pickupAt}
+              onChange={(e) => setPickupAt(e.target.value)}
+              className="input-field mb-1"
             />
+            <p className="text-xs text-slate-500 mb-4">
+              {pickupAt
+                ? `Due back ${formatDateAndTime(returnIfPickedUpAt(pickupAt).returnDate, returnIfPickedUpAt(pickupAt).returnTime)}: the return follows the pick-up time (24 hours a day). Change the time if the car went out at another time.`
+                : 'Leave it empty if you don’t know the time: the booked times stay.'}
+            </p>
+            {!agreement && (
+              <textarea
+                value={unsignedPickupReason}
+                onChange={(e) => setUnsignedPickupReason(e.target.value)}
+                className="input-field mb-4"
+                rows={3}
+                placeholder="e.g. Collected at 1pm before signing; signs online or at the return (required)"
+              />
+            )}
             <div className="flex flex-col sm:flex-row gap-2">
-              <button onClick={() => setShowUnsignedPickup(false)} className="btn-secondary flex-1">
+              <button onClick={() => setShowPickup(false)} className="btn-secondary flex-1">
                 Cancel
               </button>
               <button
-                disabled={!unsignedPickupReason.trim() || markingUnsignedPickup}
-                onClick={async () => {
-                  setMarkingUnsignedPickup(true);
-                  try {
-                    const { error: pickupErr } = await supabase.rpc(
-                      'bubatrent_admin_pickup_before_signing',
-                      { p_booking_id: booking.id, p_reason: unsignedPickupReason.trim() }
-                    );
-                    if (pickupErr) throw pickupErr;
-                    await reloadBooking();
-                    toast.success('Marked as Picked Up. The agreement is still to be signed.');
-                    setShowUnsignedPickup(false);
-                    setUnsignedPickupReason('');
-                  } catch (err) {
-                    toast.error(friendlyDbError(err));
-                  } finally {
-                    setMarkingUnsignedPickup(false);
-                  }
-                }}
+                disabled={(!agreement && !unsignedPickupReason.trim()) || markingPickup}
+                onClick={handleMarkPickedUp}
                 className="btn-primary flex-1"
               >
-                {markingUnsignedPickup ? 'Saving...' : 'Mark Picked Up'}
+                {markingPickup ? 'Saving...' : 'Mark Picked Up'}
               </button>
             </div>
           </div>
@@ -839,7 +896,10 @@ export default function AdminBookingDetail() {
               {!editingDates &&
                 ['HOLD', 'DEPOSIT_PAID', 'CONFIRMED', 'PICKUP'].includes(booking.status) && (
                   <button
-                    onClick={() => setEditingDates(true)}
+                    onClick={() => {
+                      setEditReturnTouched(false);
+                      setEditingDates(true);
+                    }}
                     className="flex items-center gap-1 text-xs text-violet-400 hover:text-violet-300"
                   >
                     <Edit3 className="w-3.5 h-3.5" />{' '}
@@ -884,7 +944,22 @@ export default function AdminBookingDetail() {
                     <input
                       type="time"
                       value={editPickupTime}
-                      onChange={(e) => setEditPickupTime(e.target.value)}
+                      onChange={(e) => {
+                        const next = e.target.value;
+                        setEditPickupTime(next);
+                        // Same rule as the database: measured from the saved
+                        // booking, unless the date moved or the return was edited
+                        if (next && !editReturnTouched && editPickup === booking.pickup_date) {
+                          const moved = returnFollowingPickup({
+                            oldPickupTime: booking.pickup_time?.slice(0, 5) || '',
+                            newPickupTime: next,
+                            returnDate: booking.return_date,
+                            returnTime: booking.return_time?.slice(0, 5) || '',
+                          });
+                          setEditReturn(moved.returnDate);
+                          setEditReturnTime(moved.returnTime);
+                        }
+                      }}
                       aria-label="Pick-up time"
                       className="input-field !py-1.5 text-sm"
                     />
@@ -902,14 +977,20 @@ export default function AdminBookingDetail() {
                     <input
                       type="date"
                       value={editReturn}
-                      onChange={(e) => setEditReturn(e.target.value)}
+                      onChange={(e) => {
+                        setEditReturn(e.target.value);
+                        setEditReturnTouched(true);
+                      }}
                       disabled={booking.status === 'PICKUP'}
                       className="input-field !py-1.5 text-sm disabled:opacity-60"
                     />
                     <input
                       type="time"
                       value={editReturnTime}
-                      onChange={(e) => setEditReturnTime(e.target.value)}
+                      onChange={(e) => {
+                        setEditReturnTime(e.target.value);
+                        setEditReturnTouched(true);
+                      }}
                       aria-label="Return time"
                       className="input-field !py-1.5 text-sm"
                     />
@@ -934,8 +1015,10 @@ export default function AdminBookingDetail() {
                 {booking.status === 'PICKUP'
                   ? 'The car is out: change the return date with Extend or End early below; times can change here.'
                   : 'Leave a time empty if it is not known yet: the whole day then counts as booked.'}{' '}
-                With both times set, the car can go back and out again on the same day (e.g. back
-                2am, out 10am). The price doesn&apos;t change here; use Change price.
+                The return follows the pick-up time: change the pick-up and the return moves with
+                it, so the rental keeps its length (24 hours a day). Change the return afterwards if
+                it is different. With both times set, the car can go back and out again on the same
+                day (e.g. back 2am, out 10am). The price doesn&apos;t change here; use Change price.
               </p>
             )}
             {editingDates && (

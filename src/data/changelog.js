@@ -18,9 +18,9 @@ export const CHANGELOG = [
     date: '2026-12-29',
     items: [
       {
-        kind: 'rule',
-        title: 'The return time follows the pick-up time',
-        text: 'A rental is due back 24 hours (times the number of days) after the car was actually picked up, not the booked time. When a car goes out later than booked, set the return time to the same time as the pick-up under Edit Times on the booking, and count any late return from then. The User Manual (7.6 and 7.9) says the same.',
+        kind: 'improved',
+        title: 'The return time follows the pick-up time automatically',
+        text: 'A rental is due back 24 hours (times the number of days) after the car actually went out, not the booked time, and the site now keeps the return in step. Mark Picked Up asks the time the car went out (it suggests the time now on the pick-up day) and shows the new return before you save. Changing the pick-up time under Edit Times moves the return by the same amount too: booked 10:00am to 10:00am and picked up at 10:35am, it is due back at 10:35am. A part-day rental keeps its length. If the return is different, change it afterwards in the same form. Count any late return from the return time. See the User Manual, 7.5 and 7.9.',
         link: '/admin/manual',
       },
       {

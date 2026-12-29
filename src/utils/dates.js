@@ -93,6 +93,63 @@ export function formatDateAndTime(dateStr, time) {
   return at ? `${day}, ${at}` : day;
 }
 
+/** Today's date (YYYY-MM-DD) and the time (HH:MM) in Malaysia. */
+export function malaysiaNow() {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kuala_Lumpur',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    })
+      .formatToParts(new Date())
+      .map((p) => [p.type, p.value])
+  );
+  return {
+    date: `${parts.year}-${parts.month}-${parts.day}`,
+    time: `${parts.hour}:${parts.minute}`,
+  };
+}
+
+/**
+ * Where the return goes when the pick-up time changes: a rental is due back
+ * 24 hours (times the days) after the car goes out, so the return moves by
+ * the same amount and keeps the rental's length. Without both old times the
+ * return is at the pick-up time on the return day. The database does the
+ * same (bubatrent_sync_return_time) when only the pick-up time is saved.
+ */
+export function returnFollowingPickup({ oldPickupTime, newPickupTime, returnDate, returnTime }) {
+  const toMinutes = (t) => {
+    const [h, m] = String(t).split(':').map(Number);
+    return h * 60 + m;
+  };
+  if (!newPickupTime) return { returnDate, returnTime };
+  if (!oldPickupTime || !returnTime || !returnDate)
+    return { returnDate, returnTime: newPickupTime };
+  const total = toMinutes(returnTime) + toMinutes(newPickupTime) - toMinutes(oldPickupTime);
+  const dayShift = Math.floor(total / (24 * 60));
+  const minutes = total - dayShift * 24 * 60;
+  return {
+    returnDate: dayShift
+      ? format(addDays(parseISO(returnDate), dayShift), 'yyyy-MM-dd')
+      : returnDate,
+    returnTime: `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`,
+  };
+}
+
+/**
+ * The time to suggest when marking a car picked up: now, if it is the
+ * pick-up day; otherwise the booked pick-up time.
+ */
+export function suggestedPickupTime(booking) {
+  const now = malaysiaNow();
+  if (booking?.pickup_date === now.date) return now.time;
+  return booking?.pickup_time?.slice(0, 5) || '';
+}
+
 /**
  * The pick-up times customers can choose: every half hour, 7:00am to 11:00pm
  * (the database accepts the same).

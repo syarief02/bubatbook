@@ -1158,6 +1158,14 @@ export default function UserManual() {
             what is missing.
           </p>
           <p className="mt-2">
+            <B>Picked up at.</B> Mark Picked Up asks the time the car went out. On the pick-up day
+            it suggests the time now; on another day, the booked time. Change it if the car went out
+            at another time. The return time moves with it, so the rental keeps its length (24 hours
+            a day): booked 10:00am to 10:00am the next day and picked up at 10:35am, it is due back
+            at 10:35am. The dialog shows the new return before you save. Leave the time empty if you
+            don&apos;t know it: the booked times stay.
+          </p>
+          <p className="mt-2">
             If the agreement isn&apos;t signed, <B>Mark Picked Up</B> opens{' '}
             <B>Mark Picked Up Without a Signed Agreement</B>. Before the handover, cancel it and
             have the customer sign first: send <B>Copy Agreement + Terms Links</B> or use{' '}
@@ -1331,10 +1339,13 @@ export default function UserManual() {
           </Bullets>
           <p className="mt-2">
             <B>The return time follows the pick-up.</B> A rental is due back 24 hours (times the
-            number of days) after the car was actually picked up, not the booked time. When a car
-            goes out later than booked, for example booked for 10:00am and picked up at 10:35am, set
-            both the pick-up and the return time to 10:35am under <B>Edit Times</B>, and count any
-            late return from then (7.6).
+            number of days) after the car was actually picked up, not the booked time. The site does
+            this for you: change the pick-up time (here, or with Mark Picked Up, 7.5) and the return
+            moves by the same amount, so 10:00am to 10:00am picked up at 10:35am becomes 10:35am to
+            10:35am, and 2pm to 2am picked up at 2:30pm becomes 2:30pm to 2:30am. If the return is
+            different, change it afterwards in the same form: once you change the return yourself,
+            it stays as you set it. Moving the pick-up date leaves the return alone. Count any late
+            return from the return time (7.6).
           </p>
           <Note tone="warn">
             Edit Dates moves a booking and does not recalculate the price. To make a rental longer
@@ -2155,7 +2166,7 @@ export default function UserManual() {
               ],
               [
                 'Mark Picked Up asks why the car goes out without a signed agreement',
-                'The customer hasn’t signed yet. Before the handover, press Cancel, then Copy Agreement + Terms Links on the booking page and send that message (agreement link and rent2go.my/terms together), or use Sign at Counter with the customer present (7.3). If the car is already with them, type why and press Mark Picked Up (7.5); they can still sign afterwards.',
+                'The customer hasn’t signed yet. Before the handover, press Cancel, then Copy Agreement + Terms Links on the booking page and send that message (agreement link and rent2go.my/terms together), or use Sign at Counter with the customer present (7.3). If the car is already with them, check the Picked up at time, type why and press Mark Picked Up (7.5); they can still sign afterwards.',
               ],
               [
                 '"Cannot mark as Picked Up — the full rental payment (RM …) has not been verified yet"',
