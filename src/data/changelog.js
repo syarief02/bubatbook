@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Nissan NV200 WA 5202 F: booked for 31 Dec – 1 Jan',
+        text: 'A customer KkWana passed on has the NV200 from 12:00pm on Thu 31 Dec to 12:00pm on Fri 1 Jan, so those dates are now blocked on the website. The customer was added from the IC and driving licence KkWana sent, which are on the booking. The RM100 deposit and the RM200 rent aren’t paid yet. KkWana got the booking details, a message to forward to the customer with the agreement link, and the invoice, and was asked for her price, the deposit slip, the return time, the customer’s phone number and GDL.',
+        link: '/admin/bookings/ea8539a7-7a84-40b2-baf4-dbcb9cad1d1c',
+      },
+      {
+        kind: 'data',
         title: 'Toyota Vellfire VJC 5290: 25 – 26 Dec rental details complete',
         text: 'KkWana confirmed there was no deposit for the 25 – 26 Dec Vellfire rental, and that the car came back on time at 8:00pm on Sat 26 Dec. The booking now shows no deposit to refund, and the customer’s phone number is on the booking and their account, so they can sign the agreement online. A photo of their IC is no longer available. The car is still with KkWana and hasn’t been checked yet: anything found goes under Return & Charges. Her messages are under Records.',
         link: '/admin/bookings/deae7559-c946-4586-8790-fae68b28d184',
