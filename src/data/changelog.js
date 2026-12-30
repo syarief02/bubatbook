@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2026-12-30',
+    items: [
+      {
+        kind: 'data',
+        title: 'Perodua Alza PRE 4166: 27 – 30 Dec rental returned',
+        text: 'The customer brought the Alza back to Villaria at about 7:00pm on Wed 30 Dec, an hour before the 8:00pm return time, so there is no late charge. The booking is marked Returned, and the owner’s six return photos, including the dashboard, are under Records. The car hasn’t been checked yet, so the deposit stays on hold: anything found goes under Return & Charges. The customer was told on WhatsApp that the deposit is refunded within 7 days after the check.',
+        link: '/admin/bookings/972de8a0-9624-4534-8a48-1024b66558bc',
+      },
+    ],
+  },
+  {
     date: '2026-12-29',
     items: [
       {
