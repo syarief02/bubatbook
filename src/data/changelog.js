@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Perodua Alza PRE 4166: booked for 1 – 3 Jan',
+        text: 'A customer who enquired on WhatsApp has the Alza from 6:00am on Fri 1 Jan to 6:00am on Sun 3 Jan 2027, so those dates are now blocked on the website. He was added as a customer from the IC and driving licence he sent, which are under Records. His deposit is paid and verified, with the slip attached; the 2 days’ rent is paid at or before pick-up. He got the confirmation, the agreement link and the invoice on WhatsApp, and KkWana was told the Alza is taken those days.',
+        link: '/admin/bookings/a0dd8bce-f3a3-40cb-ad86-cf9a557be902',
+      },
+      {
+        kind: 'data',
         title: 'Perodua Alza PRE 4166: 27 – 30 Dec rental returned',
         text: 'The customer brought the Alza back to Villaria at about 7:00pm on Wed 30 Dec, an hour before the 8:00pm return time, so there is no late charge. The booking is marked Returned, and the owner’s six return photos, including the dashboard, are under Records. The car hasn’t been checked yet, so the deposit stays on hold: anything found goes under Return & Charges. The customer was told on WhatsApp that the deposit is refunded within 7 days after the check.',
         link: '/admin/bookings/972de8a0-9624-4534-8a48-1024b66558bc',
