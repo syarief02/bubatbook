@@ -263,7 +263,7 @@ export default function Receipt() {
 
           {/* Amount, how it was paid, what is left */}
           <div className="flex justify-end mb-8 print:mb-4">
-            <div className="w-full sm:w-80 space-y-2 print:space-y-1">
+            <div className="w-full sm:w-96 space-y-2 print:space-y-1">
               <div className="flex justify-between items-baseline border-b-2 border-gray-200 pb-2">
                 <span className="font-bold text-gray-900">
                   {isRefund ? 'JUMLAH DIBAYAR BALIK / REFUNDED' : 'JUMLAH DITERIMA / RECEIVED'}
@@ -290,9 +290,9 @@ export default function Receipt() {
                       : 'Baki selepas bayaran ini / Balance after this payment'}
                   </span>
                   <span
-                    className={`font-semibold ${balance > 0 ? 'text-red-600' : 'text-green-700'}`}
+                    className={`font-semibold whitespace-nowrap ${balance > 0 ? 'text-red-600' : 'text-green-700'}`}
                   >
-                    {balance > 0 ? formatMYR(balance) : 'RM 0 (selesai / settled)'}
+                    {formatMYR(balance)}
                   </span>
                 </div>
               )}
