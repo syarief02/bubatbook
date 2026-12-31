@@ -1798,8 +1798,11 @@ export default function UserManual() {
               it). Open them from <B>Invoice &amp; Receipts</B> on the booking page, or{' '}
               <B>Official Receipt</B> and <B>Refund</B> in the customer&apos;s My Bookings.{' '}
               <B>Print / Save PDF</B> names the file after it, e.g.{' '}
-              <i>Rent2Go Receipt RCP-5FBF54EB VQB5567 Jeffri bin Abd. Aziz.pdf</i>. Send the
-              customer the invoice before they pay and the receipt after each payment.
+              <i>Rent2Go Receipt RCP-5FBF54EB VQB5567 Jeffri bin Abd. Aziz.pdf</i>. Which to send
+              (since 31 Dec 2026): the invoice before the customer pays; at pick-up, the rent
+              receipt with the signed agreement (KkWana still gets the paid invoice and agreement);
+              a receipt for each payment of charges. Deposit receipts and refund records stay on the
+              site for anyone who asks.
             </li>
             <li>
               Customers can also print a simple booking receipt from <B>View Details</B> →{' '}
