@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Toyota Veloz VQB 5567: picked up for 31 Dec – 2 Jan',
+        text: 'The owner’s customer took the Veloz at about 10:35pm on Thu 31 Dec, after paying the 2 days’ rent and signing the agreement in person, so it is due back by 10:35pm on Sat 2 Jan 2027. The booking and the signed agreement now show the actual pick-up and return times. The payment, the dashboard photo before pick-up and the handover photo are under Records. He and KkWana got the paid invoice and the signed agreement on WhatsApp.',
+        link: '/admin/bookings/3fd1edf6-6ebf-49ec-bef7-a1486cf2b669',
+      },
+      {
+        kind: 'data',
         title: 'Nissan NV200 WA 5202 F: picked up for 31 Dec – 1 Jan',
         text: 'KkWana’s customer took the van at 12:24pm on Thu 31 Dec, so it is due back by 12:24pm on Fri 1 Jan 2027. The owner agreed the day rate with her at the handover; the booking, invoice and signed agreement now show that rate and the actual times. The rent and the rest of the deposit are paid, with the slip under Records. Her husband drives: his GDL is on her customer profile and in Records, and the owner is checking that it was renewed, because the card shows an earlier expiry. She and KkWana got the paid invoice and the signed agreement on WhatsApp.',
         link: '/admin/bookings/ea8539a7-7a84-40b2-baf4-dbcb9cad1d1c',
