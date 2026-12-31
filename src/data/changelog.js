@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2027-01-01',
+    items: [
+      {
+        kind: 'data',
+        title: 'Perodua Alza PRE 4166: picked up for 1 Jan – 3 Jan',
+        text: 'The owner’s customer took the Alza at 6:30am on Fri 1 Jan, after paying the 2 days’ rent and signing the agreement in person, so it is due back by 6:30am on Sun 3 Jan 2027. The booking and the signed agreement now show the actual pick-up and return times. The payment and the handover photo are under Records; there was no dashboard photo this time. The customer got the rent receipt and the signed agreement on WhatsApp; KkWana got the paid invoice and the agreement.',
+        link: '/admin/bookings/a0dd8bce-f3a3-40cb-ad86-cf9a557be902',
+      },
+    ],
+  },
+  {
     date: '2026-12-31',
     items: [
       {
