@@ -48,6 +48,7 @@ const UserManual = lazy(() => import('./pages/admin/UserManual'));
 const UploadLogs = lazy(() => import('./pages/admin/UploadLogs'));
 const RentalAgreement = lazy(() => import('./pages/RentalAgreement'));
 const Invoice = lazy(() => import('./pages/Invoice'));
+const Receipt = lazy(() => import('./pages/Receipt'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -159,6 +160,14 @@ function AppRoutes() {
               element={
                 <ProtectedRoute>
                   <Invoice />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/booking/:id/receipt/:receiptId"
+              element={
+                <ProtectedRoute>
+                  <Receipt />
                 </ProtectedRoute>
               }
             />

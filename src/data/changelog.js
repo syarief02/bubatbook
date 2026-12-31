@@ -18,6 +18,13 @@ export const CHANGELOG = [
     date: '2026-12-31',
     items: [
       {
+        kind: 'new',
+        title: 'Official receipts for every payment and refund',
+        text: 'The invoice asks for payment; a receipt proves it was paid. Every payment a customer makes now has its own receipt (RCP-…): the deposit, the rent, an extension’s rent and charges after the rental. It shows the date paid, what it was for, the amount, bank transfer or cash, the invoice number and the balance left after that payment. Refunds you pay back get a refund record (RFD-…) too: record them on the booking page with Record Refund instead of Deduct Credit, with the transfer reference and slip. The booking page’s Invoice & Receipts card lists them all, and customers find them in My Bookings. The invoice now keeps the date the booking was made, so every copy of it shows the same date.',
+        link: '/admin/manual#documents',
+        linkLabel: 'Read: Agreements, receipts & invoices',
+      },
+      {
         kind: 'data',
         title: 'Toyota Veloz VQB 5567: picked up for 31 Dec – 2 Jan',
         text: 'The owner’s customer took the Veloz at about 10:35pm on Thu 31 Dec, after paying the 2 days’ rent and signing the agreement in person, so it is due back by 10:35pm on Sat 2 Jan 2027. The booking and the signed agreement now show the actual pick-up and return times. The payment, the dashboard photo before pick-up and the handover photo are under Records. He and KkWana got the paid invoice and the signed agreement on WhatsApp.',

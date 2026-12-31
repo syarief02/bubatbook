@@ -17,6 +17,7 @@ import { formatDate, formatDateAndTime, formatDateTime } from '../utils/dates';
 import { formatMYR } from '../utils/pricing';
 import { chargeLabel } from '../utils/charges';
 import { workshopPayments, workshopSplit } from '../utils/workshop';
+import { bookingReceipts } from '../utils/receipts';
 import {
   changeText,
   rentDue,
@@ -434,6 +435,19 @@ export default function MyBookings() {
                           <Receipt className="w-3 h-3" /> {t('Invoice')}
                         </Link>
                       )}
+
+                      {/* An official receipt for each payment, and for each refund */}
+                      {bookingReceipts(booking, booking.refunds).map((r) => (
+                        <Link
+                          key={r.id}
+                          to={`/booking/${booking.id}/receipt/${r.id}`}
+                          className="text-xs text-emerald-500/70 hover:text-emerald-400 flex items-center gap-1"
+                        >
+                          <Receipt className="w-3 h-3" />
+                          {r.kind === 'refund' ? t('Refund') : t('Official Receipt')} (
+                          {formatMYR(r.amount)})
+                        </Link>
+                      ))}
 
                       {canCancel(booking.status) && (
                         <>

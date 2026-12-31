@@ -1260,10 +1260,13 @@ export default function UserManual() {
             <li>
               Refund the rest of the deposit as the customer prefers: transfer it to their bank
               account, shown on the booking page under <B>Customer</B> (press <B>Copy</B> for the
-              account number), and record that with <B>Deduct Credit</B> (&quot;Deposit refunded by
-              transfer&quot;) on their customer page: <B>Open in Customers</B> under the bank
-              account opens it straight away. Or leave it as credit for their next booking. The
-              agreement promises the refund within 7 working days.
+              account number), then record it on the booking page under{' '}
+              <B>Invoice &amp; Receipts</B> → <B>Record Refund</B>: the amount, bank transfer or
+              cash, the transfer reference and the slip (kept under Records). It comes off their
+              credit and gives the customer a refund receipt. Use <B>Deduct Credit</B> on the
+              customer page only for anything that isn&apos;t money paid back to them. Or leave it
+              as credit for their next booking. The agreement promises the refund within 7 working
+              days.
             </li>
           </Bullets>
 
@@ -1387,7 +1390,10 @@ export default function UserManual() {
               customer&apos;s credit.
             </li>
             <li>
-              <B>Official Invoice / Receipt</B>: <B>View Invoice</B>.
+              <B>Invoice &amp; Receipts</B>: <B>View Invoice</B>, then every official receipt: one
+              per payment received (RCP-…) and one per refund paid back (RFD-…), each with its own
+              link. When the customer holds credit with your fleet, <B>Record Refund</B> records
+              money you paid back to them (7.6, section 10).
             </li>
             <li>
               <B>Identity Documents</B>: the customer&apos;s IC and licence.
@@ -1727,12 +1733,13 @@ export default function UserManual() {
         >
           <Bullets>
             <li>
-              <B>Receipts</B> (deposit and full payment) open from the booking page (
-              <B>View Receipt</B>) and from the customer&apos;s My Bookings (<B>Deposit Receipt</B>,{' '}
-              <B>Payment Receipt</B>, one per rent payment after an extension: Payment Receipt 1,
-              2…). The customer can also open receipts you uploaded for their booking. Nobody else
-              can. Links work for an hour; reload the page if one stops working. Each payment in{' '}
-              <B>Payment Records</B> also has its own receipt link.
+              <B>Payment slips</B> the customer sent (deposit and full payment; the site calls them
+              receipts) open from the booking page (<B>View Receipt</B>) and from the
+              customer&apos;s My Bookings (<B>Deposit Receipt</B>, <B>Payment Receipt</B>, one per
+              rent payment after an extension: Payment Receipt 1, 2…). The customer can also open
+              receipts you uploaded for their booking. Nobody else can. Links work for an hour;
+              reload the page if one stops working. Each payment in <B>Payment Records</B> also has
+              its own receipt link.
             </li>
             <li>
               <B>Records</B> on the booking page keep any other proof: the WhatsApp chat that
@@ -1774,7 +1781,25 @@ export default function UserManual() {
               email and phone; a counter customer&apos;s placeholder login email (…@bubatrent.local)
               is left out. <B>Print / Save PDF</B> makes a PDF named after the invoice, e.g.{' '}
               <i>Rent2Go Invoice INV-29CC0E1F VJC5290 Muhammad Ikram bin Roslan.pdf</i>. The Terms
-              page saves as <i>Rent2Go Terms and Conditions.pdf</i>.
+              page saves as <i>Rent2Go Terms and Conditions.pdf</i>. Its date is the day the booking
+              was made (since 31 Dec 2026), so every copy of the same invoice shows the same date.
+            </li>
+            <li>
+              <B>Official receipts</B> (since 31 Dec 2026): the invoice asks for payment; a receipt
+              proves one payment was received. Every payment gets its own{' '}
+              <B>Resit / Official Receipt</B> numbered RCP-… (deposit, rent, an extension&apos;s
+              rent, charges after the rental), dated the day it was paid, with what it was for, the
+              amount, how it was paid (bank transfer or cash), the invoice number and booking
+              reference, and the <B>balance after this payment</B> (rent and deposit, or charges for
+              a charge payment). The balance uses the agreed rent, so it never shows an earlier
+              price. Every refund recorded with <B>Record Refund</B> gets a{' '}
+              <B>Bayaran Balik / Refund</B> record numbered RFD-…, with how it was paid back and the
+              reference. A partner&apos;s settlement gets no receipt (the customer didn&apos;t pay
+              it). Open them from <B>Invoice &amp; Receipts</B> on the booking page, or{' '}
+              <B>Official Receipt</B> and <B>Refund</B> in the customer&apos;s My Bookings.{' '}
+              <B>Print / Save PDF</B> names the file after it, e.g.{' '}
+              <i>Rent2Go Receipt RCP-5FBF54EB VQB5567 Jeffri bin Abd. Aziz.pdf</i>. Send the
+              customer the invoice before they pay and the receipt after each payment.
             </li>
             <li>
               Customers can also print a simple booking receipt from <B>View Details</B> →{' '}

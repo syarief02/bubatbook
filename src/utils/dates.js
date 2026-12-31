@@ -93,6 +93,22 @@ export function formatDateAndTime(dateStr, time) {
   return at ? `${day}, ${at}` : day;
 }
 
+/**
+ * The date on a document (invoice, receipt) as dd/mm/yyyy in Malaysia:
+ * the day it was issued or paid, so it stays the same whenever it is opened.
+ */
+export function documentDate(timestamp) {
+  if (!timestamp) return '';
+  const d = new Date(timestamp);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-GB', {
+    timeZone: 'Asia/Kuala_Lumpur',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  });
+}
+
 /** Today's date (YYYY-MM-DD) and the time (HH:MM) in Malaysia. */
 export function malaysiaNow() {
   const parts = Object.fromEntries(

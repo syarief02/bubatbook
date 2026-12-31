@@ -3,7 +3,13 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { supabase } from '../lib/supabase';
 import { formatMYR } from '../utils/pricing';
-import { bookingDuration, formatDate, formatDateAndTime, formatDurationMs } from '../utils/dates';
+import {
+  bookingDuration,
+  documentDate,
+  formatDate,
+  formatDateAndTime,
+  formatDurationMs,
+} from '../utils/dates';
 import { compactPlate, documentTitle, formatPhone, realEmail } from '../utils/format';
 import { useCarContact } from '../hooks/useCars';
 import { chargeLabel } from '../utils/charges';
@@ -206,8 +212,9 @@ export default function Invoice() {
             <div className="text-left sm:text-right">
               <p className="text-3xl font-bold text-violet-600">INVOIS</p>
               <p className="text-sm text-gray-500 font-mono mt-1">{invoiceNumber}</p>
+              {/* Issued when the booking was made: the same date every time it is opened */}
               <p className="text-xs text-gray-400 mt-2">
-                Tarikh / Date: {new Date().toLocaleDateString('ms-MY')}
+                Tarikh / Date: {documentDate(booking.created_at)}
               </p>
               {/* Paid or not, at a glance (also on the PDF) */}
               {!cancelled && (

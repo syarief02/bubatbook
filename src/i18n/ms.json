@@ -359,6 +359,8 @@
   "Payment Receipt {{i}}": "Resit Bayaran {{i}}",
   "Payment Receipt": "Resit Bayaran",
   "Invoice": "Invois",
+  "Official Receipt": "Resit Rasmi",
+  "Refund": "Bayaran Balik",
   "Cancel this booking?": "Batalkan tempahan ini?",
   "Yes, Cancel": "Ya, Batal",
   "No": "Tidak",
