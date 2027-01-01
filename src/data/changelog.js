@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Nissan NV200 WA 5202 F: 31 Dec – 1 Jan rental returned',
+        text: 'The customer brought the van back to Villaria at 12:10pm on Fri 1 Jan, before the 12:24pm return time, so there is no late charge. The owner refunded the deposit in full straight after, so the booking is marked Returned and the refund is recorded as paid out by bank transfer, with its refund receipt. The owner’s seven return photos and the refund slip are under Records. The dashboard photo is too blurry to read the mileage; it will be added from the owner’s Drive photos.',
+        link: '/admin/bookings/ea8539a7-7a84-40b2-baf4-dbcb9cad1d1c',
+      },
+      {
+        kind: 'data',
         title: 'Perodua Alza PRE 4166: picked up for 1 Jan – 3 Jan',
         text: 'The owner’s customer took the Alza at 6:30am on Fri 1 Jan, after paying the 2 days’ rent and signing the agreement in person, so it is due back by 6:30am on Sun 3 Jan 2027. The booking and the signed agreement now show the actual pick-up and return times. The payment and the handover photo are under Records; there was no dashboard photo this time. The customer got the rent receipt and the signed agreement on WhatsApp; KkWana got the paid invoice and the agreement.',
         link: '/admin/bookings/a0dd8bce-f3a3-40cb-ad86-cf9a557be902',
