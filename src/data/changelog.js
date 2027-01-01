@@ -20,7 +20,7 @@ export const CHANGELOG = [
       {
         kind: 'data',
         title: 'Nissan NV200 WA 5202 F: 31 Dec – 1 Jan rental returned',
-        text: 'The customer brought the van back to Villaria at 12:10pm on Fri 1 Jan, before the 12:24pm return time, so there is no late charge. The owner refunded the deposit in full straight after, so the booking is marked Returned and the refund is recorded as paid out by bank transfer, with its refund receipt. The owner’s seven return photos and the refund slip are under Records. The dashboard photo is too blurry to read the mileage; it will be added from the owner’s Drive photos.',
+        text: 'The customer brought the van back to Villaria at 12:10pm on Fri 1 Jan, before the 12:24pm return time, so there is no late charge. The owner refunded the deposit in full straight after, so the booking is marked Returned and the refund is recorded as paid out by bank transfer, with its refund receipt. The owner’s seven return photos and the refund slip are under Records, and the return mileage from the owner is in the booking notes.',
         link: '/admin/bookings/ea8539a7-7a84-40b2-baf4-dbcb9cad1d1c',
       },
       {
