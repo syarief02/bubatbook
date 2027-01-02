@@ -19,6 +19,12 @@ export const CHANGELOG = [
     items: [
       {
         kind: 'data',
+        title: 'Daihatsu Gran Max VEY 3830: booked for tonight, 2 – 3 Jan',
+        text: 'A new customer of the owner’s takes the Gran Max tonight for 1 day. His account was verified against his IC, licence and GDL, and its name changed to the name on his IC so the agreement matches. The booking is confirmed with the rent and deposit still to pay; the pick-up time goes on when the van goes out, and the return is due 24 hours after it. The owner has the agreement signed in person at the handover. The customer got the booking details and the invoice on WhatsApp.',
+        link: '/admin/bookings/36f28aa8-1d87-4659-aa27-c5dab135ae89',
+      },
+      {
+        kind: 'data',
         title: 'Toyota Veloz VQB 5567: 31 Dec – 2 Jan rental returned',
         text: 'The customer brought the Veloz back to Villaria at 9:35pm on Sat 2 Jan, an hour before the 10:35pm return time, so there is no late charge. The booking is marked Returned with the deposit on hold until the owner has checked the car; after that it is refunded within 7 days, or any charges come off it. The owner’s five return photos are under Records, and the return mileage is in the booking notes.',
         link: '/admin/bookings/3fd1edf6-6ebf-49ec-bef7-a1486cf2b669',
