@@ -13,6 +13,7 @@ import {
 } from '../utils/rent';
 import RentalAgreementForm from '../components/RentalAgreementForm';
 import { AgreementTerms } from '../components/AgreementTerms';
+import AgreementDriver from '../components/AgreementDriver';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { useToast } from '../components/Toast';
 import { CheckCircle, Printer, UserCheck } from 'lucide-react';
@@ -191,6 +192,8 @@ export default function RentalAgreement() {
               </div>
             </div>
           </div>
+
+          <AgreementDriver booking={booking} agreedAt={existingAgreement.agreed_at} />
 
           {/* Extensions, early return, replacement car or a new agreed price after
               signing. An agreed price shows only as the rental now, never the

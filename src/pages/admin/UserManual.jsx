@@ -1107,6 +1107,19 @@ export default function UserManual() {
               returns to the booking page.
             </li>
             <li>
+              <B>Someone else drives</B> (since 2 Jan 2027): when the person who signs is not the
+              one who drives, for example a son signs and his father drives, use the <B>Driver</B>{' '}
+              card under the agreement on the booking page. Press <B>Add Driver</B>, enter the
+              driver&apos;s name as on his IC, his IC number and his licence (e.g.{' '}
+              <i>Lesen D + GDL D, sah hingga 30/07/2027</i>), then <B>Save Driver</B>. The agreement
+              then shows a <B>Pemandu Yang Dibenarkan / Authorised Driver</B> section under the
+              renter, before and after signing. A driver added after the agreement was signed shows
+              there as added after signing, with the date. Check the driver&apos;s licence (and GDL
+              for a van) as you would the renter&apos;s. The renter who signs stays the one on the
+              agreement. <B>Remove Driver</B> goes back to the renter driving. Changes are in the
+              booking history.
+            </li>
+            <li>
               Once signed you see the signature and <B>View Full Agreement</B>, which has a{' '}
               <B>Print / Save PDF</B> button. The printout leaves out the website&apos;s top bar and
               keeps each clause on one page. The PDF is named after the booking, e.g.{' '}

@@ -6,6 +6,7 @@ import SignatureCanvas from './SignatureCanvas';
 import { useToast } from './Toast';
 import { FileText, AlertTriangle } from 'lucide-react';
 import { AgreementTerms } from './AgreementTerms';
+import AgreementDriver from './AgreementDriver';
 import { useTranslation } from 'react-i18next';
 
 // Renter and vehicle details, the terms and the signature pad. Used at checkout
@@ -79,6 +80,8 @@ export default function RentalAgreementForm({ booking, car, renter, disabled = f
           </div>
         </div>
       </div>
+
+      <AgreementDriver booking={booking} />
 
       <div className="glass-card mb-6">
         <h2 className="text-lg font-semibold text-white mb-4">

@@ -49,6 +49,7 @@ import AltPhone from '../../components/AltPhone';
 import { SignedLink, SignedImage } from '../../components/SignedFile';
 import { ChargesCard, ReturnCarDialog } from '../../components/ReturnCharges';
 import { ReceiveDepositDialog } from '../../components/ReceiveDeposit';
+import { BookingDriverCard } from '../../components/BookingDriver';
 import { WorkshopPaymentsCard } from '../../components/WorkshopPayments';
 import { ReceiptsCard } from '../../components/Receipts';
 import { RentalChangesCard } from '../../components/RentalChanges';
@@ -109,6 +110,7 @@ const AUDIT_LABELS = {
   AUTO_RELEASE_UNVERIFIED_DEPOSIT: 'Released: deposit not verified in 48 hours',
   ADMIN_CREATE_BOOKING: 'Booking created by admin',
   SIGN_AGREEMENT: 'Rental agreement signed',
+  SET_DRIVER: 'Driver changed',
   VIEW_DOCUMENTS: 'Documents viewed',
 };
 
@@ -133,6 +135,7 @@ function auditDetail({ action, details = {} }) {
   if (action === 'WORKSHOP_PAYMENT_REMOVED')
     return `${d.workshop} ${formatMYR(d.amount)} — ${d.reason}`;
   if (action === 'SIGN_AGREEMENT') return d.in_person ? 'in person at the counter' : null;
+  if (action === 'SET_DRIVER') return d.to?.name || 'removed: the renter drives';
   const amount = d.amount ?? d.credit_returned;
   return Number(amount) > 0 ? formatMYR(amount) : null;
 }
@@ -717,6 +720,11 @@ export default function AdminBookingDetail() {
             )}
           </div>
         )}
+
+      {/* Someone other than the renter drives: shown on the agreement */}
+      {['DEPOSIT_PAID', 'CONFIRMED', 'PICKUP', 'RETURNED'].includes(booking.status) && (
+        <BookingDriverCard booking={booking} onSaved={reloadBooking} />
+      )}
 
       {receivingDeposit && (
         <ReceiveDepositDialog

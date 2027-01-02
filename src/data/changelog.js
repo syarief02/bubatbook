@@ -18,9 +18,15 @@ export const CHANGELOG = [
     date: '2027-01-02',
     items: [
       {
+        kind: 'new',
+        title: 'A driver other than the renter, on the agreement',
+        text: 'When the person who signs the agreement is not the one who drives (for example a son signs and his father drives), add the driver on the booking page: the new Driver card under the agreement takes the driver’s name, IC number and licence. The agreement then shows an Authorised Driver section under the renter, before and after signing; a driver added after signing shows as added later, with the date. Remove Driver goes back to the renter driving. See User Manual 7.3.',
+        link: '/admin/manual#documents',
+      },
+      {
         kind: 'data',
         title: 'Daihatsu Gran Max VEY 3830: booked for tonight, 2 – 3 Jan',
-        text: 'A new customer of the owner’s takes the Gran Max tonight for 1 day. His account was verified against his IC, licence and GDL, and its name changed to the name on his IC so the agreement matches. The booking is confirmed with the rent and deposit still to pay; the pick-up time goes on when the van goes out, and the return is due 24 hours after it. The owner has the agreement signed in person at the handover. The customer got the booking details and the invoice on WhatsApp.',
+        text: 'A new customer of the owner’s takes the Gran Max tonight for 1 day. His account was verified against his IC, licence and GDL. The booking is confirmed with the rent and deposit still to pay; the pick-up time goes on when the van goes out, and the return is due 24 hours after it. His son collects the van and signs the agreement in person at the handover, and the customer himself drives, so he is on the agreement as the authorised driver. The customer and his son got the booking details and the invoice on WhatsApp.',
         link: '/admin/bookings/36f28aa8-1d87-4659-aa27-c5dab135ae89',
       },
       {
