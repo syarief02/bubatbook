@@ -18,6 +18,12 @@ export const CHANGELOG = [
     date: '2027-01-02',
     items: [
       {
+        kind: 'data',
+        title: 'Daihatsu Gran Max VEY 3830: picked up for 2 – 3 Jan',
+        text: 'The customer’s son took the Gran Max at 11:00pm on Sat 2 Jan, after paying the rent and the deposit and signing the agreement in person, so it is due back by 11:00pm on Sun 3 Jan 2027. The booking and the signed agreement show the actual pick-up and return times. Both payment slips, the owner’s screenshot of the money received, the handover photo and the 9 before-pick-up photos (with the dashboard mileage) are under Records. The customer and his son got the rent receipt and the paid invoice on WhatsApp; KkWana got the pick-up details and the paid invoice. The signed agreement goes out once it carries the son’s own IC number, which he has been asked for.',
+        link: '/admin/bookings/36f28aa8-1d87-4659-aa27-c5dab135ae89',
+      },
+      {
         kind: 'new',
         title: 'A driver other than the renter, on the agreement',
         text: 'When the person who signs the agreement is not the one who drives (for example a son signs and his father drives), add the driver on the booking page: the new Driver card under the agreement takes the driver’s name, IC number and licence. The agreement then shows an Authorised Driver section under the renter, before and after signing; a driver added after signing shows as added later, with the date. Remove Driver goes back to the renter driving. See User Manual 7.3.',
