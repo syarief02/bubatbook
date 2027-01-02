@@ -15,6 +15,17 @@
 
 export const CHANGELOG = [
   {
+    date: '2027-01-02',
+    items: [
+      {
+        kind: 'data',
+        title: 'Toyota Veloz VQB 5567: 31 Dec – 2 Jan rental returned',
+        text: 'The customer brought the Veloz back to Villaria at 9:35pm on Sat 2 Jan, an hour before the 10:35pm return time, so there is no late charge. The booking is marked Returned with the deposit on hold until the owner has checked the car; after that it is refunded within 7 days, or any charges come off it. The owner’s five return photos are under Records, and the return mileage is in the booking notes.',
+        link: '/admin/bookings/3fd1edf6-6ebf-49ec-bef7-a1486cf2b669',
+      },
+    ],
+  },
+  {
     date: '2027-01-01',
     items: [
       {
